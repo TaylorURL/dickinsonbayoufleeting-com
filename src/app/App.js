@@ -18,11 +18,14 @@ import RouteBoundary, {
 } from "../components/shell/RouteBoundary";
 import HomeView from "../views/HomeView";
 import { RouterProvider, useRouter, normalisePath } from "./router/Router";
-import { findRoute } from "./router/routes";
-import { MAIN_ID } from "./constants/landmarks";
+import { findRoute } from "../constants/routes/RouteConstants";
+import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
 import { submitInquiry } from "../lib/inquiryForm";
 import { INQUIRY_OPEN } from "./openInquiry";
-import { PHONE_NUMBER, telHref } from "./content/phoneNumber";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../constants/contact/PhoneNumberConstants";
 import { PhoneIcon } from "../components/ui/Icons";
 import { useClickRipple } from "./hooks/useClickRipple";
 import { useSearchShortcut } from "./hooks/useSearchShortcut";

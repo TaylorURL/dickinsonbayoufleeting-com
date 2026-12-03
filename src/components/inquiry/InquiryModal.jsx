@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { PHONE_NUMBER, telHref } from "../../app/content/phoneNumber";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../../constants/contact/PhoneNumberConstants";
 import InquiryFields from "./InquiryFields";
 import InquiryErrorSummary from "./InquiryErrorSummary";
 import Button from "../ui/Button";
 import Confirmation from "../ui/Confirmation";
 import { Dialog } from "../ui/Dialog";
-import { FIELD } from "../ui/Field";
+import { FIELD } from "../../constants/themes/FieldStyleConstants";
 import { Eyebrow } from "../ui/Layout";
 import { MESSAGE_CAP } from "../../lib/inquiryForm";
 import { useInquiryForm } from "../../lib/useInquiryForm";

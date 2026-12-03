@@ -1,4 +1,4 @@
-import { PHONE_NUMBER } from "./phoneNumber";
+import { PHONE_NUMBER } from "../contact/PhoneNumberConstants";
 
 // The two yards, and every reading the site takes of them. The chart, the
 // spec sheet, the hero console, the footer and the structured data the build

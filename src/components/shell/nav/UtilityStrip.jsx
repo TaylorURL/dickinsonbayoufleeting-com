@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { FACILITIES } from "../../../app/content/facilities";
-import { HOURS_SHORT } from "../../../app/content/hours";
-import { PHONE_NUMBER, telHref } from "../../../app/content/phoneNumber";
+import { FACILITIES } from "../../../constants/facilities/FacilityConstants";
+import { HOURS_SHORT } from "../../../constants/hours/HoursConstants";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../../../constants/contact/PhoneNumberConstants";
 import { shortcutLabel } from "../../../app/hooks/useSearchShortcut";
 import { Link } from "../../../app/router/Link";
 import { PhoneIcon, SearchIcon } from "../../ui/Icons";
-import { CHROME_ROW } from "./chrome";
+import { CHROME_ROW } from "../../../constants/navigation/NavChromeConstants";
 
 // Two yards, a working day and a number are what a caller needs and what the
 // bar was carrying instead of destinations. They sit in a strip above it, so

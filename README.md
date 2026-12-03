@@ -11,7 +11,7 @@ Website for Dickinson Bayou Fleeting, a barge fleeting and dock leasing company 
 
 Lease rates for both yards, the services, the phone number and a quote form. Most business starts with a phone call from a dock with one bar of signal, so the page has to draw fast.
 
-It's Create React App with a prerender step bolted on. After `react-scripts build`, `scripts/prerender.js` bundles a Node copy of the app with esbuild and writes each route's markup and head into its own file, and `vercel.json` points each path at it. Titles and descriptions live in the route table (`src/app/router/routes.js`), next to a small hand-rolled router with its own `Link`.
+It's Create React App with a prerender step bolted on. After `react-scripts build`, `scripts/prerender.js` bundles a Node copy of the app with esbuild and writes each route's markup and head into its own file, and `vercel.json` points each path at it. Titles and descriptions live in the route table (`src/constants/routes/RouteConstants.js`), next to a small hand-rolled router with its own `Link`.
 
 Yards, rates, services, hours, the FAQ and the phone number are modules in `src/app/content/`. The pages read them, the search palette reads them, and `scripts/build-jsonld.js` builds the Schema.org graph and geo meta from the same facility records, so the coordinates are written down once.
 
@@ -24,7 +24,7 @@ Every route already has its first screen in the HTML, so the bundle only has to 
 ## Gotchas
 
 - Tailwind's scales are replaced, not extended. A class naming a step that doesn't exist compiles to nothing with no warning, so `scripts/check-spacing-scale.js` runs with lint and fails on one.
-- Google tags are off while their IDs in `src/app/tracking/config.js` are blank.
+- Google tags are off while their IDs in `src/constants/tracking/TrackingConfig.js` are blank.
 - The sitemap is dated with the build day, since the build writes every document.
 
 ```bash

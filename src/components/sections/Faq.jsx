@@ -1,6 +1,9 @@
 import { useId, useState } from "react";
-import { FAQ_ITEMS } from "../../app/content/faq";
-import { PHONE_NUMBER, telHref } from "../../app/content/phoneNumber";
+import { FAQ_ITEMS } from "../../constants/faqs/FAQConstants";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../../constants/contact/PhoneNumberConstants";
 import { Container, Eyebrow, Section } from "../ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../ui/Reveal";
 

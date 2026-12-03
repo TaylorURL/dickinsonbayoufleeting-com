@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { FACILITIES } from "../../app/content/facilities";
+import { FACILITIES } from "../../constants/facilities/FacilityConstants";
 import {
   buildEmbedSrc,
   buildMapsHref,
   telHref,
-} from "../../app/content/phoneNumber";
+} from "../../constants/contact/PhoneNumberConstants";
 import { openInquiry } from "../../app/openInquiry";
 import Button from "../ui/Button";
 import { CODE, Container, MICRO, Section, SectionHead } from "../ui/Layout";

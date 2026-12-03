@@ -4,9 +4,9 @@ import LeasePackage from "../components/sections/LeasePackage";
 import Faq from "../components/sections/Faq";
 import CtaStrip from "../components/page/CtaStrip";
 import Button from "../components/ui/Button";
-import { MAIN_ID } from "../app/constants/landmarks";
+import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
 import { useSeoMeta } from "../app/hooks/useSeoMeta";
-import { ROUTE_META } from "../app/router/routes";
+import { ROUTE_META } from "../constants/routes/RouteConstants";
 
 function ServicesView() {
   useSeoMeta(ROUTE_META.services);

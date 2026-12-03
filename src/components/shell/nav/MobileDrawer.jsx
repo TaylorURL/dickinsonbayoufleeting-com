@@ -1,6 +1,9 @@
 import { useEffect } from "react";
-import { NAV_LINKS } from "../../../app/content/navLinks";
-import { PHONE_NUMBER, telHref } from "../../../app/content/phoneNumber";
+import { NAV_LINKS } from "../../../constants/navigation/NavLinkConstants";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../../../constants/contact/PhoneNumberConstants";
 import { Link } from "../../../app/router/Link";
 import { normalisePath } from "../../../app/router/Router";
 import Button from "../../ui/Button";

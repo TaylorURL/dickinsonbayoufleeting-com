@@ -1,11 +1,11 @@
-import { NAV_LINKS } from "../../app/content/navLinks";
-import { FACILITIES } from "../../app/content/facilities";
+import { NAV_LINKS } from "../../constants/navigation/NavLinkConstants";
+import { FACILITIES } from "../../constants/facilities/FacilityConstants";
 import {
   buildMapsHref,
   PHONE_NUMBER,
   telHref,
-} from "../../app/content/phoneNumber";
-import { HOURS } from "../../app/content/hours";
+} from "../../constants/contact/PhoneNumberConstants";
+import { HOURS } from "../../constants/hours/HoursConstants";
 import { Link } from "../../app/router/Link";
 import Button from "../ui/Button";
 import { Container, MICRO } from "../ui/Layout";

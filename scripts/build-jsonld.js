@@ -53,9 +53,9 @@ async function content() {
   await esbuild.build({
     stdin: {
       contents: [
-        'export { FACILITIES } from "../src/app/content/facilities";',
-        'export { PHONE_NUMBER, buildMapsHref } from "../src/app/content/phoneNumber";',
-        'export { HOURS } from "../src/app/content/hours";',
+        'export { FACILITIES } from "../src/constants/facilities/FacilityConstants";',
+        'export { PHONE_NUMBER, buildMapsHref } from "../src/constants/contact/PhoneNumberConstants";',
+        'export { HOURS } from "../src/constants/hours/HoursConstants";',
       ].join("\n"),
       resolveDir: __dirname,
       loader: "js",

@@ -2,7 +2,7 @@ import {
   ABOUT_STORY,
   ABOUT_TIMELINE,
   ABOUT_VALUES,
-} from "../../app/content/about";
+} from "../../constants/about/AboutConstants";
 import { CODE, Container, Section } from "../ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../ui/Reveal";
 

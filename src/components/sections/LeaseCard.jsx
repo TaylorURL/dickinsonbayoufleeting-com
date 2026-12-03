@@ -1,4 +1,4 @@
-import { FACILITY_SPEC_ROWS } from "../../app/content/facilities";
+import { FACILITY_SPEC_ROWS } from "../../constants/facilities/FacilityConstants";
 import Button from "../ui/Button";
 import { CODE, MICRO } from "../ui/Layout";
 

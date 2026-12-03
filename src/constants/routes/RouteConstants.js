@@ -1,4 +1,4 @@
-import { SITE_ORIGIN } from "../constants/site";
+import { SITE_ORIGIN } from "../site/SiteConstants";
 
 // The public pages, and the head each one carries. The head lives here rather
 // than in the view because the build has to reach it: one document is stamped

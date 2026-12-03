@@ -1,4 +1,7 @@
-import { FACILITIES, FACILITY_SPEC_ROWS } from "../../app/content/facilities";
+import {
+  FACILITIES,
+  FACILITY_SPEC_ROWS,
+} from "../../constants/facilities/FacilityConstants";
 import Button from "../ui/Button";
 import { CODE, Container, MICRO, Section } from "../ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../ui/Reveal";

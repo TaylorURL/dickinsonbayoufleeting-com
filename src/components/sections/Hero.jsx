@@ -2,7 +2,7 @@ import Film, { HERO_FILM } from "../ui/Film";
 import Button from "../ui/Button";
 import { Container, Eyebrow } from "../ui/Layout";
 import { rise } from "../ui/Reveal";
-import { FACILITIES } from "../../app/content/facilities";
+import { FACILITIES } from "../../constants/facilities/FacilityConstants";
 import { openInquiry } from "../../app/openInquiry";
 
 const HERO_EYEBROW = "Barge fleeting & dock leases · Texas Gulf Coast";

@@ -1,7 +1,13 @@
-import { PHONE_NUMBER, telHref } from "../../../app/content/phoneNumber";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../../../constants/contact/PhoneNumberConstants";
 import { Link } from "../../../app/router/Link";
 import { ArrowRightIcon, PhoneIcon } from "../../ui/Icons";
-import { CHROME_ROW, PANEL_HEADING } from "./chrome";
+import {
+  CHROME_ROW,
+  PANEL_HEADING,
+} from "../../../constants/navigation/NavChromeConstants";
 
 // The panel runs the full width of the bar and drops from its lower edge, so
 // it reads as the bar opening rather than as a box hung off one word. Laid out

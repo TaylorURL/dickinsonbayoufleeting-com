@@ -3,9 +3,9 @@ import AboutStory from "../components/sections/AboutStory";
 import ServiceArea from "../components/sections/ServiceArea";
 import CtaStrip from "../components/page/CtaStrip";
 import Button from "../components/ui/Button";
-import { MAIN_ID } from "../app/constants/landmarks";
+import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
 import { useSeoMeta } from "../app/hooks/useSeoMeta";
-import { ROUTE_META } from "../app/router/routes";
+import { ROUTE_META } from "../constants/routes/RouteConstants";
 
 function AboutView() {
   useSeoMeta(ROUTE_META.about);

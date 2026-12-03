@@ -1,17 +1,20 @@
 import { useEffect, useState } from "react";
-import { NAV_LINKS } from "../../app/content/navLinks";
+import { NAV_LINKS } from "../../constants/navigation/NavLinkConstants";
 import { openInquiry } from "../../app/openInquiry";
 import { useScrolled } from "../../app/hooks/useScrolled";
 import { useRouter, normalisePath } from "../../app/router/Router";
 import { Link } from "../../app/router/Link";
-import { PHONE_NUMBER, telHref } from "../../app/content/phoneNumber";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../../constants/contact/PhoneNumberConstants";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
 import { PhoneIcon } from "../ui/Icons";
 import MobileDrawer from "./nav/MobileDrawer";
 import NavMenuPanel from "./nav/NavMenuPanel";
 import UtilityStrip from "./nav/UtilityStrip";
-import { CHROME_ROW } from "./nav/chrome";
+import { CHROME_ROW } from "../../constants/navigation/NavChromeConstants";
 
 // A slab: solid ground, a hairline for an edge, the wordmark hard left, the
 // destinations set in the body face, and one filled action hard right. It is

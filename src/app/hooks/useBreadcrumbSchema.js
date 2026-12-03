@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { SITE_ORIGIN } from "../constants/site";
+import { SITE_ORIGIN } from "../../constants/site/SiteConstants";
 
 // One island, replaced as the reader moves between routes, so the markup
 // always describes the trail currently on the page. A route with no trail

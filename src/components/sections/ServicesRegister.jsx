@@ -1,4 +1,4 @@
-import { SERVICES } from "../../app/content/services";
+import { SERVICES } from "../../constants/services/ServiceConstants";
 import { Container, Section, SectionHead } from "../ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../ui/Reveal";
 import ServiceRow from "./ServiceRow";

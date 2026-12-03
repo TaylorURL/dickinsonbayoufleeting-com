@@ -1,4 +1,4 @@
-import { FACILITIES } from "./facilities";
+import { FACILITIES } from "../facilities/FacilityConstants";
 
 // Routes and the section anchors inside them, not the Home page's own in-page
 // anchors, which the scroll rail owns separately.

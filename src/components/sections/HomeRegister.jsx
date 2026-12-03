@@ -1,4 +1,4 @@
-import { SERVICES } from "../../app/content/services";
+import { SERVICES } from "../../constants/services/ServiceConstants";
 import Button from "../ui/Button";
 import { Container, Section } from "../ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../ui/Reveal";

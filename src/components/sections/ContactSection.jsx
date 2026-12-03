@@ -1,12 +1,15 @@
-import { PHONE_NUMBER, telHref } from "../../app/content/phoneNumber";
-import { FACILITIES } from "../../app/content/facilities";
-import { HOURS } from "../../app/content/hours";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../../constants/contact/PhoneNumberConstants";
+import { FACILITIES } from "../../constants/facilities/FacilityConstants";
+import { HOURS } from "../../constants/hours/HoursConstants";
 import InquiryFields from "../inquiry/InquiryFields";
 import InquiryErrorSummary from "../inquiry/InquiryErrorSummary";
 import Button from "../ui/Button";
 import Confirmation from "../ui/Confirmation";
 import { CODE, Container, Eyebrow, MICRO, Section } from "../ui/Layout";
-import { FIELD } from "../ui/Field";
+import { FIELD } from "../../constants/themes/FieldStyleConstants";
 import { Reveal } from "../ui/Reveal";
 import { MESSAGE_CAP } from "../../lib/inquiryForm";
 import { useInquiryForm } from "../../lib/useInquiryForm";

@@ -3,9 +3,9 @@ import YardChart from "../components/sections/YardChart";
 import HomeRegister from "../components/sections/HomeRegister";
 import Standing from "../components/sections/Standing";
 import CtaStrip from "../components/page/CtaStrip";
-import { MAIN_ID } from "../app/constants/landmarks";
+import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
 import { useSeoMeta } from "../app/hooks/useSeoMeta";
-import { ROUTE_META } from "../app/router/routes";
+import { ROUTE_META } from "../constants/routes/RouteConstants";
 
 function HomeView() {
   useSeoMeta(ROUTE_META.home);

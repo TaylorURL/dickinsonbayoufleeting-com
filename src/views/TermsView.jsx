@@ -1,10 +1,13 @@
 import PagePlate from "../components/page/PagePlate";
 import LegalBody from "../components/sections/LegalBody";
 import CtaStrip from "../components/page/CtaStrip";
-import { TERMS_SECTIONS, TERMS_UPDATED } from "../app/content/legal";
-import { MAIN_ID } from "../app/constants/landmarks";
+import {
+  TERMS_SECTIONS,
+  TERMS_UPDATED,
+} from "../constants/legal/LegalConstants";
+import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
 import { useSeoMeta } from "../app/hooks/useSeoMeta";
-import { ROUTE_META } from "../app/router/routes";
+import { ROUTE_META } from "../constants/routes/RouteConstants";
 
 function TermsView() {
   useSeoMeta(ROUTE_META.terms);

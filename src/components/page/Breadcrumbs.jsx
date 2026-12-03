@@ -1,5 +1,5 @@
 import { Link } from "../../app/router/Link";
-import { ROUTES } from "../../app/router/routes";
+import { ROUTES } from "../../constants/routes/RouteConstants";
 import { useRouter, normalisePath } from "../../app/router/Router";
 import { useBreadcrumbSchema } from "../../app/hooks/useBreadcrumbSchema";
 

@@ -1,4 +1,7 @@
-import { PHONE_NUMBER, telHref } from "../../app/content/phoneNumber";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../../constants/contact/PhoneNumberConstants";
 import Button from "../ui/Button";
 import { Container, MICRO, Section } from "../ui/Layout";
 import { Reveal } from "../ui/Reveal";

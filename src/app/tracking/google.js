@@ -14,7 +14,7 @@ import {
   GA4_MEASUREMENT_ID,
   GOOGLE_ADS_ID,
   INQUIRY_VALUE,
-} from "./config";
+} from "../../constants/tracking/TrackingConfig";
 
 const GTAG_SRC = "https://www.googletagmanager.com/gtag/js";
 

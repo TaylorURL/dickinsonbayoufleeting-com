@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { FACILITIES } from "../../app/content/facilities";
+import { FACILITIES } from "../../constants/facilities/FacilityConstants";
 import { Container, Section, SectionHead } from "../ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../ui/Reveal";
 import LeaseCard from "./LeaseCard";

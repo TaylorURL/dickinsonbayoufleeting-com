@@ -1,5 +1,5 @@
-import { SERVICE_AREA_CITIES } from "../../app/content/serviceArea";
-import { PHONE_NUMBER } from "../../app/content/phoneNumber";
+import { SERVICE_AREA_CITIES } from "../../constants/areas/ServiceAreaConstants";
+import { PHONE_NUMBER } from "../../constants/contact/PhoneNumberConstants";
 import { CODE, Container, Section } from "../ui/Layout";
 import { Reveal } from "../ui/Reveal";
 
