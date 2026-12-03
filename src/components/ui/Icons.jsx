@@ -32,14 +32,6 @@ export function SearchIcon({ size = DEFAULT_SIZE, className }) {
   );
 }
 
-export function ArrowUpIcon({ size = DEFAULT_SIZE, className }) {
-  return (
-    <svg {...BASE} className={className} width={size} height={size}>
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
-  );
-}
-
 export function PhoneIcon({ size = 18, className }) {
   return (
     <svg
