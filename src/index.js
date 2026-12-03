@@ -4,15 +4,12 @@ import "./styles/tailwind.css";
 import App from "./App";
 import { initGoogleTracking } from "./services/tracking/GoogleTrackingService";
 
-// Ahead of the render, because the click identifier an ad arrives with is read
-// from the address bar and the router rewrites it on the first navigation.
+// Before the render: the ad click ID is read from the address bar, which the
+// router rewrites on the first navigation.
 initGoogleTracking();
 
-// The browser chrome takes the same ground the page does. A meta tag cannot
-// read a custom property, so the value is written from the token once the
-// stylesheet is in rather than typed a second time into the document, where it
-// would be a colour no theme voted for the moment the palette moved. Until this
-// runs, color-scheme carries the chrome.
+// A meta tag can't read a CSS variable, so theme-color is copied from the token
+// once the stylesheet is in. Until then, color-scheme colors the browser chrome.
 function paintBrowserChrome() {
   const ground = getComputedStyle(document.documentElement)
     .getPropertyValue("--color-app-bg")
@@ -31,10 +28,8 @@ paintBrowserChrome();
 
 const container = document.getElementById("root");
 
-// The build writes each route's first screen into the document it serves, so
-// the page is on the glass before this file has been fetched. React adopts that
-// markup rather than drawing it a second time. The development server sends the
-// empty shell, so both paths have to work.
+// Prerendered pages are hydrated. The dev server sends an empty shell, so both
+// paths must work.
 if (container.firstElementChild) {
   ReactDOM.hydrateRoot(container, <App />);
 } else {

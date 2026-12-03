@@ -34,15 +34,8 @@ import { PhoneIcon } from "./components/ui/Icons";
 import { useClickRipple } from "./hooks/effects/useClickRipple";
 import { useSearchShortcut } from "./hooks/search/useSearchShortcut";
 
-// A visitor to any one route downloads that route and no other. The shell —
-// bar, footer and inquiry panel — is in the entry because every route shows it.
-//
-// Home is the exception, and it is in the entry too. A split route is not on
-// the page until a second file has been asked for, fetched and run, and the
-// browser cannot even ask until the entry has been read, so the one route
-// almost everybody arrives on paid a whole round trip to show a placeholder
-// before it showed itself. It is the smallest of the six, and carrying it
-// costs the other five a few kilobytes they download once.
+// Each route is its own chunk, except Home: most visitors land there, and a split
+// route costs an extra round trip before it shows.
 const ServicesView = lazy(() => import("./views/services/ServicesView"));
 const AboutView = lazy(() => import("./views/about/AboutView"));
 const ContactView = lazy(() => import("./views/contact/ContactView"));
@@ -50,14 +43,11 @@ const PrivacyView = lazy(() => import("./views/legal/PrivacyView"));
 const TermsView = lazy(() => import("./views/legal/TermsView"));
 const NotFound = lazy(() => import("./views/errors/NotFoundView"));
 
-// Sample point sits a few pixels below the rendered nav so the surface
-// reading reflects the section the nav is overlapping — never the nav
-// itself. The rendered height is taken live (not parsed from a clamp()
-// CSS token) so the probe stays correct across breakpoints.
+// Probe a few pixels below the nav's live height, so the reading is the band
+// under the nav and never the nav itself.
 const NAV_SURFACE_PROBE_OFFSET = 6;
 
-// Used only before the bar has been laid out, which is the one moment its
-// measured height is not available.
+// Used only before the bar has been laid out.
 const NAV_HEIGHT_FALLBACK = 72;
 
 function readSurfaceUnderNav() {
@@ -101,15 +91,8 @@ function viewFor(path) {
   }
 }
 
-// Mounts alongside the resolved view rather than beside the placeholder, so
-// firing it is the shell's signal that the route's markup is on the page. The
-// shell needs that: a route whose chunk is still in flight has no bands for
-// the bar to read and no main element for focus to land on.
-//
-// Asking the document whether the page has landed does not work, because a
-// boundary that suspends a second time keeps the outgoing route mounted and
-// hidden. The old main is still findable at that moment, and focusing a
-// hidden element drops focus on the body.
+// Fires when the route's view mounts, not its placeholder. Checking the document
+// fails: a re-suspending boundary keeps the old main mounted but hidden.
 function RouteLanded({ path, onLanded }) {
   useEffect(() => {
     onLanded(path);
@@ -122,22 +105,8 @@ function PageOutlet({ onLanded }) {
   const View = viewFor(normalisePath(path));
   const hasActions = Boolean(findRoute(normalisePath(path)).actions);
 
-  // Whether the reader has asked for a page yet, which decides how the page
-  // under this comes in.
-  //
-  // The entrance holds a route at nothing for six delay steps before bringing
-  // it up. That hold is the length of a cached chunk's arrival and it is what
-  // stops a fast route flashing its placeholder on the way past. The route the
-  // document was stamped for has no chunk coming: its markup is in the file
-  // the reader was served, so the hold is spent on a page that is already
-  // drawn, and everything in it - the plate, the headline, the lede - is
-  // withheld from the screen while a round trip that never happens is waited
-  // out. It comes up on the same fade over the same length instead, starting
-  // as soon as the stylesheet has been read.
-  //
-  // The build renders every route from the path the browser opens on, so the
-  // served markup and the first client render agree here and hydration has
-  // nothing to reconcile.
+  // The page the document was prerendered for is already drawn, so it skips the
+  // entrance hold. Hydration still matches: the build renders from the same path.
   const openedOn = useRef(path);
   const navigated = useRef(false);
   if (path !== openedOn.current) navigated.current = true;
@@ -146,11 +115,7 @@ function PageOutlet({ onLanded }) {
   return (
     <RouteBoundary path={path}>
       <Suspense fallback={<RouteFallback actions={hasActions} />}>
-        {/* The page that replaces the placeholder arrives on the same entrance
-            the placeholder itself came in on, keyed to the route so it plays
-            once per landing rather than once per session. A route that simply
-            appears is the one moment the whole site is otherwise animated
-            through. */}
+        {/* Keyed to the route so the entrance plays once per landing. */}
         <div key={path} className={`${entrance} motion-reduce:animate-none`}>
           <View />
         </div>
@@ -164,20 +129,17 @@ function AppShell() {
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [navSurface, setNavSurface] = useState("dark");
-  // Bumped each time a route's markup reaches the page. Everything that has to
-  // measure the page reads this rather than the path, because the path changes
-  // when the reader clicks and the markup arrives when its chunk does.
+  // Counts route landings. Page measurements key on this, not the path, because
+  // the markup arrives after the click, when its chunk does.
   const [landings, setLandings] = useState(0);
   const { path } = useRouter();
 
-  // A route change replaces everything under the bar. Without moving the mark
-  // the reader on a screen reader or a keyboard is left wherever the last link
-  // was, on a page that no longer contains it. Arriving is not a change, so
-  // the path the page opened on is recorded as already handled.
+  // Focus moves to main on each route change for keyboard and screen-reader
+  // users. The opening path counts as already handled.
   const focusedPath = useRef(path);
 
   const onRouteLanded = useCallback((landedPath) => {
-    // A route that loads is the proof the tab is on the current build again.
+    // A route that loads proves the tab is on the current build again.
     clearChunkReloadFlag();
     setLandings((n) => n + 1);
     if (focusedPath.current === landedPath) return;
@@ -189,9 +151,7 @@ function AppShell() {
   useClickRipple();
   useSearchShortcut(() => setSearchOpen(true));
 
-  // The page is a fixed dark theme. The browser chrome is painted from the
-  // same token before the render, in src/index.js, so it is not written a
-  // second time here.
+  // src/index.js paints the browser chrome from the same theme token.
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", "dark");
   }, []);
@@ -206,10 +166,8 @@ function AppShell() {
     setNavSurface(readSurfaceUnderNav());
   }, []);
 
-  // Which band the nav is over changes only when a band edge crosses the probe
-  // line, so that is what gets watched: a one-pixel observer window pinned to
-  // the nav's lower edge, with every surface section reporting into it. The
-  // effect is keyed on the landing because a new page mounts new bands.
+  // The surface under the nav changes only when a band edge crosses the probe
+  // line, so a 1px observer watches that line. New pages mount new bands.
   useEffect(() => {
     recomputeSurface();
     if (typeof IntersectionObserver === "undefined") return undefined;
@@ -243,12 +201,6 @@ function AppShell() {
 
   const isHome = normalisePath(path) === "/";
 
-  // The shell exists to hang the bar, the outlet and the footer off. It sets
-  // no type, no colour and no alignment - every band decides those for itself.
-  //
-  // The skip link is off screen until it is tabbed to, which is the only time
-  // it is wanted. It lands over the bar rather than under it, because the bar
-  // is what it exists to get past.
   return (
     <div className="isolate">
       <a
@@ -264,11 +216,8 @@ function AppShell() {
         <SplitRail />
       </Footer>
 
-      {/* The phone is the thing this trade reaches for, and on a handset the bar is at
-          the far end of a thumb's reach. The one filled action on a small
-          screen sits on the bottom edge instead, clear of the device inset. The
-          shell reserves its height below the footer, so it never covers the end
-          of the page. */}
+      {/* The shell reserves this bar's height below the footer, so it never
+          covers the end of the page. */}
       <a
         href={telHref()}
         className="fixed inset-x-0 bottom-0 z-rail inline-flex min-h-control-lg select-none items-center justify-center gap-3 bg-highlight px-5 pb-[env(safe-area-inset-bottom)] font-body text-small font-medium text-on-highlight no-underline transition-colors duration-quick ease-settle hover:bg-highlight-hover focus-visible:shadow-focus focus-visible:outline-none active:bg-highlight-hover md:hidden"
@@ -286,9 +235,8 @@ function AppShell() {
   );
 }
 
-// The build stamps each route into a document of its own and hands the path in,
-// because there is no address bar at that point. The browser passes nothing and
-// the router reads the location itself.
+// The build passes the path, since a prerender has no address bar; in the
+// browser the router reads the location itself.
 function App({ path }) {
   return (
     <RouterProvider path={path}>
