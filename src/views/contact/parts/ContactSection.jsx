@@ -8,13 +8,10 @@ import InquiryFields from "../../../components/inquiries/InquiryFields";
 import InquiryErrorSummary from "../../../components/inquiries/InquiryErrorSummary";
 import Button from "../../../components/ui/Button";
 import Confirmation from "../../../components/ui/Confirmation";
-import {
-  CODE,
-  Container,
-  Eyebrow,
-  MICRO,
-  Section,
-} from "../../../components/ui/Layout";
+import { CODE, MICRO } from "../../../constants/ui/LayoutConstants";
+import { Container } from "../../../components/ui/Container";
+import { Eyebrow } from "../../../components/ui/Eyebrow";
+import { Section } from "../../../components/ui/Section";
 import { FIELD } from "../../../constants/themes/FieldStyleConstants";
 import { Reveal } from "../../../components/ui/Reveal";
 import { MESSAGE_CAP } from "../../../services/inquiries/InquiryFormService";

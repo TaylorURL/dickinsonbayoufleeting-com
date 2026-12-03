@@ -4,7 +4,9 @@ import {
   PHONE_NUMBER,
   telHref,
 } from "../../../constants/contact/PhoneNumberConstants";
-import { Container, Eyebrow, Section } from "../../../components/ui/Layout";
+import { Container } from "../../../components/ui/Container";
+import { Eyebrow } from "../../../components/ui/Eyebrow";
+import { Section } from "../../../components/ui/Section";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 
 // One answer open at a time, the first open on arrival.

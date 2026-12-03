@@ -7,7 +7,8 @@ import {
 } from "../../../constants/contact/PhoneNumberConstants";
 import { shortcutLabel } from "../../../hooks/search/useSearchShortcut";
 import { Link } from "../../routes/Link";
-import { PhoneIcon, SearchIcon } from "../../ui/Icons";
+import { PhoneIcon } from "../../ui/PhoneIcon";
+import { SearchIcon } from "../../ui/SearchIcon";
 import { CHROME_ROW } from "../../../constants/navigation/NavChromeConstants";
 
 // Past the first scroll the header moves up by the strip's height. That is a

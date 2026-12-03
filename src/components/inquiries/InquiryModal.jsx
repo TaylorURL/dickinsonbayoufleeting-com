@@ -9,7 +9,7 @@ import Button from "../ui/Button";
 import Confirmation from "../ui/Confirmation";
 import { Dialog } from "../ui/Dialog";
 import { FIELD } from "../../constants/themes/FieldStyleConstants";
-import { Eyebrow } from "../ui/Layout";
+import { Eyebrow } from "../ui/Eyebrow";
 import { MESSAGE_CAP } from "../../services/inquiries/InquiryFormService";
 import { useInquiryForm } from "../../hooks/inquiries/useInquiryForm";
 

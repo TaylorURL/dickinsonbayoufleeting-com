@@ -1,6 +1,7 @@
 import Film, { HERO_FILM } from "../../../components/ui/Film";
 import Button from "../../../components/ui/Button";
-import { Container, Eyebrow } from "../../../components/ui/Layout";
+import { Container } from "../../../components/ui/Container";
+import { Eyebrow } from "../../../components/ui/Eyebrow";
 import { rise } from "../../../components/ui/Reveal";
 import { FACILITIES } from "../../../constants/facilities/FacilityConstants";
 import { openInquiry } from "../../../services/inquiries/InquiryOpenService";
@@ -50,7 +51,7 @@ function HeroDatum() {
   );
 }
 
-function HeroSection() {
+function Hero() {
   return (
     <section
       data-hero
@@ -102,4 +103,4 @@ function HeroSection() {
   );
 }
 
-export default HeroSection;
+export default Hero;

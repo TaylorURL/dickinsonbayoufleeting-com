@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { useRouter } from "../../context/routes/RouterContext";
+import { useRouter } from "../../hooks/routes/useRouter";
 
 // Modifier keys and middle clicks are left to the browser, so "open in new tab"
 // still works.

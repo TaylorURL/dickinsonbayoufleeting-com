@@ -1,4 +1,4 @@
-import { Container } from "../ui/Layout";
+import { Container } from "../ui/Container";
 
 // Stands in for a route while its chunk loads, matching the page header's size
 // so nothing moves when it lands. A full viewport tall so the footer stays off screen.

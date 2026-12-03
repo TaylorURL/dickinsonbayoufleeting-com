@@ -8,7 +8,8 @@ import {
 import { HOURS } from "../../constants/hours/HoursConstants";
 import { Link } from "../routes/Link";
 import Button from "../ui/Button";
-import { Container, MICRO } from "../ui/Layout";
+import { Container } from "../ui/Container";
+import { MICRO } from "../../constants/ui/LayoutConstants";
 import Logo from "../ui/Logo";
 import { currentYear } from "../../utils/time/LocalTimeUtility";
 

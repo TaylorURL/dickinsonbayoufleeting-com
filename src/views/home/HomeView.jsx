@@ -1,4 +1,4 @@
-import HeroSection from "./parts/Hero";
+import Hero from "./parts/Hero";
 import YardChart from "./parts/YardChart";
 import HomeRegister from "./parts/HomeRegister";
 import Standing from "./parts/Standing";
@@ -11,7 +11,7 @@ function HomeView() {
   useSEOMeta(ROUTE_META.home);
   return (
     <main id={MAIN_ID} tabIndex={-1}>
-      <HeroSection />
+      <Hero />
       <YardChart />
       <HomeRegister />
       <Standing />

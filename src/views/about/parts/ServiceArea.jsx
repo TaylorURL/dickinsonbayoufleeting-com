@@ -1,6 +1,8 @@
 import { SERVICE_AREA_CITIES } from "../../../constants/areas/ServiceAreaConstants";
 import { PHONE_NUMBER } from "../../../constants/contact/PhoneNumberConstants";
-import { CODE, Container, Section } from "../../../components/ui/Layout";
+import { CODE } from "../../../constants/ui/LayoutConstants";
+import { Container } from "../../../components/ui/Container";
+import { Section } from "../../../components/ui/Section";
 import { Reveal } from "../../../components/ui/Reveal";
 
 function ServiceArea() {

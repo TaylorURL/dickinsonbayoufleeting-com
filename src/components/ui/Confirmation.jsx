@@ -1,4 +1,4 @@
-import { CheckIcon } from "./Icons";
+import { CheckIcon } from "./CheckIcon";
 
 // Shared by the contact page form and the inquiry dialog, so both confirm the same way.
 function Confirmation({ phone, className = "" }) {

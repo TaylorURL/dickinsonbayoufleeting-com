@@ -1,7 +1,8 @@
 import Breadcrumbs from "../navigation/Breadcrumbs";
 import Film, { PLATE_FILM } from "../ui/Film";
 import { rise } from "../ui/Reveal";
-import { Container, Eyebrow } from "../ui/Layout";
+import { Container } from "../ui/Container";
+import { Eyebrow } from "../ui/Eyebrow";
 
 // Content is centered, not top-aligned, so pages with no buttons don't leave
 // empty film under the text.

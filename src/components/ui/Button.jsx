@@ -1,5 +1,5 @@
 import { Link } from "../routes/Link";
-import { ArrowRightIcon } from "./Icons";
+import { ArrowRightIcon } from "./ArrowRightIcon";
 
 // Use `primary` on one button per band: it is the only filled control, so two
 // of them compete.

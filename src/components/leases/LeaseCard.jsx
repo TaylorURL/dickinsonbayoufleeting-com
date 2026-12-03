@@ -1,6 +1,6 @@
 import { FACILITY_SPEC_ROWS } from "../../constants/facilities/FacilityConstants";
 import Button from "../ui/Button";
-import { CODE, MICRO } from "../ui/Layout";
+import { CODE, MICRO } from "../../constants/ui/LayoutConstants";
 
 // Rows read one character at a time get the mono face. FACILITY_SPEC_ROWS has
 // no font field, so the label decides.

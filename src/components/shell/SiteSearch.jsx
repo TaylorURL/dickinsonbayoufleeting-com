@@ -10,8 +10,9 @@ import {
   SEARCH_DEFAULTS,
   searchSite,
 } from "../../utils/search/SearchIndexUtility";
-import { useRouter } from "../../context/routes/RouterContext";
-import { ArrowRightIcon, SearchIcon } from "../ui/Icons";
+import { useRouter } from "../../hooks/routes/useRouter";
+import { ArrowRightIcon } from "../ui/ArrowRightIcon";
+import { SearchIcon } from "../ui/SearchIcon";
 import { Dialog } from "../ui/Dialog";
 
 // Bold text, not <mark>: <mark> brings a yellow ground the palette doesn't have.
