@@ -1,11 +1,5 @@
-// The one path measurement leaves the site by: the tag loader, the three
-// actions worth counting, and the click identifier that ties a lease signed
-// weeks later back to the ad that produced it.
-//
-// Nothing here reaches the network until an identifier in
-// ./config is filled in, and a missing conversion label silences
-// that one action rather than the module.
-
+// Sends nothing until an ID in TrackingConfig is filled in; an empty conversion
+// label turns off only that action.
 import {
   ADS_CONVERSION_LABELS,
   CALL_VALUE,
@@ -18,14 +12,10 @@ import {
 
 const GTAG_SRC = "https://www.googletagmanager.com/gtag/js";
 
-// Google identifies an ad click with gclid on the open web and with wbraid or
-// gbraid where the browser withholds it, so a visitor arriving without a gclid
-// has not necessarily arrived without an ad click.
+// Without gclid, a visit can still come from an ad: some browsers send wbraid or gbraid instead.
 const CLICK_ID_PARAMS = ["gclid", "wbraid", "gbraid"];
 
-// The router rewrites the address bar on the first in-site navigation and the
-// query string does not survive it, so the identifier is read once on arrival
-// and held for the length of the tab.
+// Kept for the tab because the router drops the query string on the first navigation.
 const CLICK_ID_KEY = "dbf.click_id";
 
 const MAPS_HREF =
@@ -34,9 +24,7 @@ const MAPS_HREF =
 let started = false;
 
 function gtag() {
-  // gtag reads its arguments object back out of the queue, so the call has to
-  // push `arguments` itself; an array assembled from a rest parameter is a
-  // different shape and the tag discards it.
+  // gtag needs the `arguments` object itself; an array from ...rest is dropped.
   window.dataLayer.push(arguments);
 }
 
@@ -48,7 +36,7 @@ function readClickId() {
       if (value) return `${name}:${value}`;
     }
   } catch (ignored) {
-    // An address the browser will not parse carries nothing worth keeping.
+    // An address the browser can't parse has no click ID.
   }
   return "";
 }
@@ -59,15 +47,11 @@ function captureClickId() {
   try {
     window.sessionStorage.setItem(CLICK_ID_KEY, found);
   } catch (ignored) {
-    // The value is only worth anything if it can be read back, and a browser
-    // refusing to store it will refuse to return it too.
+    // Storage is blocked, so there is nothing to keep it in.
   }
 }
 
-// The ad click that brought this visitor in, as "<parameter>:<value>", or an
-// empty string where there was none. A browser that refuses session storage
-// yields the same empty string as a visitor who arrived without a click, which
-// is the right answer in both cases: neither can be matched to a campaign.
+// The ad click as "<parameter>:<value>", or "" when there was none or storage is blocked.
 export function clickId() {
   try {
     return window.sessionStorage.getItem(CLICK_ID_KEY) || "";
@@ -76,9 +60,8 @@ export function clickId() {
   }
 }
 
-// Google drops a phone number that is not in E.164, and the form accepts
-// whatever the visitor typed. Ten digits are read as the US number they are;
-// anything longer is assumed to already carry its country code.
+// Google drops phone numbers not in E.164. Ten digits are read as US; longer
+// numbers are assumed to have a country code.
 function toE164(phone) {
   const digits = String(phone || "").replace(/[^0-9]/g, "");
   if (!digits) return "";
@@ -94,9 +77,7 @@ function sendAdsConversion(action, params) {
   });
 }
 
-// Addressed to the GA4 property by name. An event sent without `send_to`
-// reaches every configured tag, which would file a GA4 event name in the Ads
-// account as well.
+// send_to keeps a GA4 event out of the Ads account.
 function sendGa4Event(action, params) {
   if (!GA4_MEASUREMENT_ID) return;
   gtag("event", GA4_EVENTS[action], {
@@ -105,11 +86,8 @@ function sendGa4Event(action, params) {
   });
 }
 
-// Called once per inquiry the office actually received, never on a submission
-// that failed. The contact details go up ahead of the conversion so enhanced
-// conversions can match the lead to its click where the cookie alone cannot;
-// gtag normalises and hashes them in the browser, so the plain values do not
-// leave it.
+// Call only for an inquiry the office received. Contact details go up first for
+// enhanced conversions; gtag hashes them in the browser.
 export function trackInquiry(values) {
   if (!started) return;
   const email = String((values && values.email) || "")
@@ -134,18 +112,15 @@ function trackCall() {
   sendGa4Event("call", payload);
 }
 
-// Carries no value. A visitor opening the map has not reached the office, and a
-// secondary action priced like a lead teaches the bidder to buy map clicks.
+// No value: pricing map clicks like leads would teach the bidder to buy map clicks.
 function trackDirections() {
   if (!started) return;
   sendAdsConversion("directions", {});
   sendGa4Event("directions", {});
 }
 
-// One listener for every telephone and map link on the site, in the capture
-// phase so it runs before the browser hands the click to the dialler. Adding a
-// link anywhere in the tree is enough to have it counted, with no handler of
-// its own.
+// One capture-phase listener counts every tel: and map link, so links need no
+// handler of their own.
 function onDocumentClick(event) {
   const target = event.target;
   const link = target && target.closest ? target.closest("a[href]") : null;
@@ -158,9 +133,8 @@ function onDocumentClick(event) {
   }
 }
 
-// Runs before the first render so the click identifier is read while it is
-// still in the address bar. Calling it twice is harmless; the second call
-// returns without attaching anything.
+// Run before the first render, while the click ID is still in the address bar.
+// Safe to call twice.
 export function initGoogleTracking() {
   if (started || typeof window === "undefined") return;
   captureClickId();

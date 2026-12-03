@@ -1,11 +1,7 @@
 import { clickId, trackInquiry } from "../tracking/GoogleTrackingService";
 import { PHONE_NUMBER } from "../../constants/contact/PhoneNumberConstants";
 
-// The one shape both inquiry forms take: the panel in the modal and the form on
-// the contact page ask for the same five things, so the fields, the rules, the
-// words shown when a rule fails, and where a completed one is sent live here
-// rather than twice.
-
+// Fields, rules, error text and the send step for both inquiry forms.
 export const INQUIRY_FIELDS = [
   {
     key: "firstName",
@@ -43,17 +39,13 @@ export const INQUIRY_FIELDS = [
 
 const MESSAGE_MIN_CHARS = 5;
 
-// The ceiling on the note, held here with the floor rather than beside each
-// counter: a cap the field enforces and a number printed under it that came
-// from somewhere else is a counter that eventually lies.
+// Both the field limit and the counter read this, so they always agree.
 export const MESSAGE_CAP = 1200;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SEVEN_DIGITS = /[0-9]{7,}/;
 
-// Each message names the thing that is wrong and what to type instead, because
-// a field that only says "Invalid" leaves the reader guessing which half of the
-// address they got wrong.
+// Each message says what's wrong and what to type instead.
 export function validateInquiry(values) {
   const errors = {};
   if (!values.firstName.trim()) {
@@ -78,42 +70,34 @@ export function validateInquiry(values) {
 const INQUIRY_ENDPOINT =
   "https://gujgtjqqurildqurpffh.supabase.co/functions/v1/inquiry-service";
 
-// A request with no ceiling leaves the submit button reading "Sending" for as
-// long as the tab is open, so it gets one.
+// Without a timeout the button could say "Sending" forever.
 const INQUIRY_TIMEOUT_MS = 15000;
 
-// Throws on anything but a delivered inquiry, so a caller shows the reader a
-// failure rather than a confirmation. Both forms go through here: a visitor who
-// is told the message landed has to be right about that.
+// Throws unless the inquiry was delivered, so the form never shows a false success.
 export async function submitInquiry(data) {
   const response = await fetch(INQUIRY_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    // The click identifier rides along so a lease signed weeks after the
-    // inquiry can be uploaded back to Google Ads against the ad that earned
-    // it. The service reads the five named fields and ignores the rest, so it
-    // is only stored once a column and an insert exist to hold it.
+    // clickId lets a later lease be matched to its Google ad. The service
+    // ignores it until a column exists to store it.
     body: JSON.stringify({ ...data, clickId: clickId() }),
     signal: AbortSignal.timeout
       ? AbortSignal.timeout(INQUIRY_TIMEOUT_MS)
       : undefined,
   });
   if (!response.ok) throw new Error("Inquiry submission failed");
-  // After the throw, so a submission the office never received is never counted
-  // as a lead. Both forms come through here, which is why neither carries a
-  // conversion call of its own.
+  // Counted only after a successful send, and only here, so neither form tracks on its own.
   trackInquiry(data);
 }
 
-// What to tell the reader when `submitInquiry` throws. The direct line is in
-// both messages because a failed form is the moment the phone number matters.
+// What to show when submitInquiry throws. Both messages give the phone number.
 export function inquiryErrorMessage(error) {
   return error && error.name === "TimeoutError"
     ? `Nothing came back in time. Try again, or call ${PHONE_NUMBER}.`
     : `That did not send. Try again, or call ${PHONE_NUMBER}.`;
 }
 
-// US formatting up to ten digits, then a country code in front of the last ten.
+// US format up to ten digits; longer numbers get a country code before the last ten.
 export function formatPhone(value) {
   const digits = value.replace(/[^0-9]/g, "").slice(0, 15);
   if (digits.length < 4) return digits;
