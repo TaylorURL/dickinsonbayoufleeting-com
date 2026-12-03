@@ -2,11 +2,6 @@ import { forwardRef } from "react";
 
 const CONTAINER = "mx-auto w-full max-w-container px-gutter";
 
-// An outline, not a border, so the hairline takes no layout space.
-const PANEL =
-  "rounded-md bg-surface outline outline-1 -outline-offset-1 outline-border";
-export const PANEL_RAISED = `${PANEL} shadow-raise`;
-
 // One gap on the stack, not a margin per block, so the gaps stay equal.
 export const BAND = "flex flex-col gap-9";
 
