@@ -1,0 +1,10 @@
+{
+  "src": ["src", "api"],
+  "entry": ["src/index.js", "src/app/App.js"],
+  "acronyms": ["SEO", "FAQ", "CTA", "DBF", "JSONLD", "UI"],
+  "names": ["Trenton", "Trent", "Taylor"],
+  "keep": ["api"],
+  "keepWhy": {
+    "api": "Vercel only builds serverless functions from the api/ folder at the repo top and serves each file at the URL its path spells, so api/version.js must stay at api/version.js to be served at /api/version. Renaming it to PascalCase would change the public URL."
+  }
+}
