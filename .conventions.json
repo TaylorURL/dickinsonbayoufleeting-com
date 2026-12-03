@@ -1,6 +1,6 @@
 {
   "src": ["src", "api"],
-  "entry": ["src/index.js", "src/app/App.js"],
+  "entry": ["src/index.js", "src/App.js"],
   "acronyms": ["SEO", "FAQ", "CTA", "DBF", "JSONLD", "UI"],
   "names": ["Trenton", "Trent", "Taylor"],
   "keep": ["api"],
