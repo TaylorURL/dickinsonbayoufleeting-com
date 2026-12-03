@@ -1,7 +1,7 @@
-import { SERVICE_AREA_CITIES } from "../../constants/areas/ServiceAreaConstants";
-import { PHONE_NUMBER } from "../../constants/contact/PhoneNumberConstants";
-import { CODE, Container, Section } from "../ui/Layout";
-import { Reveal } from "../ui/Reveal";
+import { SERVICE_AREA_CITIES } from "../../../constants/areas/ServiceAreaConstants";
+import { PHONE_NUMBER } from "../../../constants/contact/PhoneNumberConstants";
+import { CODE, Container, Section } from "../../../components/ui/Layout";
+import { Reveal } from "../../../components/ui/Reveal";
 
 // The extent of one coastline, set as a run of town names with the county
 // attached to each. The two facts are different sizes, which is the whole of

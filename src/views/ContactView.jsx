@@ -1,7 +1,7 @@
-import PagePlate from "../components/page/PagePlate";
-import ContactSection from "../components/sections/ContactSection";
-import BeforeYouCall from "../components/sections/BeforeYouCall";
-import Location from "../components/sections/Location";
+import PagePlate from "../components/page-bands/PagePlate";
+import ContactSection from "./contact/parts/ContactSection";
+import BeforeYouCall from "./contact/parts/BeforeYouCall";
+import Location from "./contact/parts/Location";
 import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
 import { useSeoMeta } from "../hooks/seo/useSEOMeta";
 import { ROUTE_META } from "../constants/routes/RouteConstants";

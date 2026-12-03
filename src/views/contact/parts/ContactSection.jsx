@@ -1,18 +1,24 @@
 import {
   PHONE_NUMBER,
   telHref,
-} from "../../constants/contact/PhoneNumberConstants";
-import { FACILITIES } from "../../constants/facilities/FacilityConstants";
-import { HOURS } from "../../constants/hours/HoursConstants";
-import InquiryFields from "../inquiry/InquiryFields";
-import InquiryErrorSummary from "../inquiry/InquiryErrorSummary";
-import Button from "../ui/Button";
-import Confirmation from "../ui/Confirmation";
-import { CODE, Container, Eyebrow, MICRO, Section } from "../ui/Layout";
-import { FIELD } from "../../constants/themes/FieldStyleConstants";
-import { Reveal } from "../ui/Reveal";
-import { MESSAGE_CAP } from "../../services/inquiries/InquiryFormService";
-import { useInquiryForm } from "../../hooks/inquiries/useInquiryForm";
+} from "../../../constants/contact/PhoneNumberConstants";
+import { FACILITIES } from "../../../constants/facilities/FacilityConstants";
+import { HOURS } from "../../../constants/hours/HoursConstants";
+import InquiryFields from "../../../components/inquiries/InquiryFields";
+import InquiryErrorSummary from "../../../components/inquiries/InquiryErrorSummary";
+import Button from "../../../components/ui/Button";
+import Confirmation from "../../../components/ui/Confirmation";
+import {
+  CODE,
+  Container,
+  Eyebrow,
+  MICRO,
+  Section,
+} from "../../../components/ui/Layout";
+import { FIELD } from "../../../constants/themes/FieldStyleConstants";
+import { Reveal } from "../../../components/ui/Reveal";
+import { MESSAGE_CAP } from "../../../services/inquiries/InquiryFormService";
+import { useInquiryForm } from "../../../hooks/inquiries/useInquiryForm";
 
 const FORM_ID = "contactForm";
 

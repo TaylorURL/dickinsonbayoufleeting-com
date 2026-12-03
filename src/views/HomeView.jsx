@@ -1,8 +1,8 @@
-import HeroSection from "../components/sections/Hero";
-import YardChart from "../components/sections/YardChart";
-import HomeRegister from "../components/sections/HomeRegister";
-import Standing from "../components/sections/Standing";
-import CtaStrip from "../components/page/CtaStrip";
+import HeroSection from "./home/parts/Hero";
+import YardChart from "./home/parts/YardChart";
+import HomeRegister from "./home/parts/HomeRegister";
+import Standing from "./home/parts/Standing";
+import CtaStrip from "../components/page-bands/CTAStrip";
 import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
 import { useSeoMeta } from "../hooks/seo/useSEOMeta";
 import { ROUTE_META } from "../constants/routes/RouteConstants";

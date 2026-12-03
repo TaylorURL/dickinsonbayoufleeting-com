@@ -1,4 +1,4 @@
-import Breadcrumbs from "./Breadcrumbs";
+import Breadcrumbs from "../navigation/Breadcrumbs";
 import Film, { PLATE_FILM } from "../ui/Film";
 import { rise } from "../ui/Reveal";
 import { Container, Eyebrow } from "../ui/Layout";

@@ -1,7 +1,7 @@
-import { SERVICES } from "../../constants/services/ServiceConstants";
-import { Container, Section, SectionHead } from "../ui/Layout";
-import { Reveal, Stagger, staggerChild } from "../ui/Reveal";
-import ServiceRow from "./ServiceRow";
+import { SERVICES } from "../../../constants/services/ServiceConstants";
+import { Container, Section, SectionHead } from "../../../components/ui/Layout";
+import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
+import ServiceRow from "../../../components/services/ServiceRow";
 
 // The full register: the same seven rows the home page carries, opened out to
 // the reading that answers what the job actually involves and how often it is

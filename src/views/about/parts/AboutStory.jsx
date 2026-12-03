@@ -2,9 +2,9 @@ import {
   ABOUT_STORY,
   ABOUT_TIMELINE,
   ABOUT_VALUES,
-} from "../../constants/about/AboutConstants";
-import { CODE, Container, Section } from "../ui/Layout";
-import { Reveal, Stagger, staggerChild } from "../ui/Reveal";
+} from "../../../constants/about/AboutConstants";
+import { CODE, Container, Section } from "../../../components/ui/Layout";
+import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 
 // The three bands the about page is built from. They share a heading step and
 // a rule weight and nothing else, because each one is a different kind of

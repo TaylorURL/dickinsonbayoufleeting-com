@@ -1,9 +1,9 @@
-import Film, { HERO_FILM } from "../ui/Film";
-import Button from "../ui/Button";
-import { Container, Eyebrow } from "../ui/Layout";
-import { rise } from "../ui/Reveal";
-import { FACILITIES } from "../../constants/facilities/FacilityConstants";
-import { openInquiry } from "../../services/inquiries/InquiryOpenService";
+import Film, { HERO_FILM } from "../../../components/ui/Film";
+import Button from "../../../components/ui/Button";
+import { Container, Eyebrow } from "../../../components/ui/Layout";
+import { rise } from "../../../components/ui/Reveal";
+import { FACILITIES } from "../../../constants/facilities/FacilityConstants";
+import { openInquiry } from "../../../services/inquiries/InquiryOpenService";
 
 const HERO_EYEBROW = "Barge fleeting & dock leases · Texas Gulf Coast";
 const HERO_TITLE_LEAD = "Lease the yard.";

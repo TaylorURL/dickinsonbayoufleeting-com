@@ -1,8 +1,8 @@
 import { useId } from "react";
-import { FACILITIES } from "../../constants/facilities/FacilityConstants";
-import { Container, Section, SectionHead } from "../ui/Layout";
-import { Reveal, Stagger, staggerChild } from "../ui/Reveal";
-import LeaseCard from "./LeaseCard";
+import { FACILITIES } from "../../../constants/facilities/FacilityConstants";
+import { Container, Section, SectionHead } from "../../../components/ui/Layout";
+import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
+import LeaseCard from "../../../components/leases/LeaseCard";
 
 // The two yards, answered as one instrument. The schematic puts them in order
 // along the water with the reaches named, which is the question a dispatcher is

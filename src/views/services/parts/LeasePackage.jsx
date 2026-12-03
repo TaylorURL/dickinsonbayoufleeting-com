@@ -1,11 +1,14 @@
 import {
   FACILITIES,
   FACILITY_SPEC_ROWS,
-} from "../../constants/facilities/FacilityConstants";
-import Button from "../ui/Button";
-import { CODE, Container, MICRO, Section } from "../ui/Layout";
-import { Reveal, Stagger, staggerChild } from "../ui/Reveal";
-import LeaseCard, { IncludedItem, rate } from "./LeaseCard";
+} from "../../../constants/facilities/FacilityConstants";
+import Button from "../../../components/ui/Button";
+import { CODE, Container, MICRO, Section } from "../../../components/ui/Layout";
+import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
+import LeaseCard, {
+  IncludedItem,
+  rate,
+} from "../../../components/leases/LeaseCard";
 
 // The rate sheet: both yards in one table, in the columns a quote would put
 // them in. By the time somebody is on this page they are comparing, and five

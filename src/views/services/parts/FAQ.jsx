@@ -1,11 +1,11 @@
 import { useId, useState } from "react";
-import { FAQ_ITEMS } from "../../constants/faqs/FAQConstants";
+import { FAQ_ITEMS } from "../../../constants/faqs/FAQConstants";
 import {
   PHONE_NUMBER,
   telHref,
-} from "../../constants/contact/PhoneNumberConstants";
-import { Container, Eyebrow, Section } from "../ui/Layout";
-import { Reveal, Stagger, staggerChild } from "../ui/Reveal";
+} from "../../../constants/contact/PhoneNumberConstants";
+import { Container, Eyebrow, Section } from "../../../components/ui/Layout";
+import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 
 // Seven questions as a disclosure list, one open at a time. Printed open, the
 // seven answers are nine hundred words of body copy the page ends on, and the

@@ -9,7 +9,7 @@ import {
 import SplitRail from "@taylorurl/split-rail";
 import NavBar from "./components/shell/NavBar";
 import Footer from "./components/shell/Footer";
-import InquiryModal from "./components/inquiry/InquiryModal";
+import InquiryModal from "./components/inquiries/InquiryModal";
 import SiteSearch from "./components/shell/SiteSearch";
 import ScrollSpy from "./components/shell/ScrollSpy";
 import RouteFallback from "./components/shell/RouteFallback";

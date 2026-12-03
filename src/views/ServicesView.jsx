@@ -1,8 +1,8 @@
-import PagePlate from "../components/page/PagePlate";
-import ServicesRegister from "../components/sections/ServicesRegister";
-import LeasePackage from "../components/sections/LeasePackage";
-import Faq from "../components/sections/Faq";
-import CtaStrip from "../components/page/CtaStrip";
+import PagePlate from "../components/page-bands/PagePlate";
+import ServicesRegister from "./services/parts/ServicesRegister";
+import LeasePackage from "./services/parts/LeasePackage";
+import Faq from "./services/parts/FAQ";
+import CtaStrip from "../components/page-bands/CTAStrip";
 import Button from "../components/ui/Button";
 import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
 import { useSeoMeta } from "../hooks/seo/useSEOMeta";

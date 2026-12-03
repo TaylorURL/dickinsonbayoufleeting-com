@@ -1,5 +1,5 @@
-import PagePlate from "../components/page/PagePlate";
-import CtaStrip from "../components/page/CtaStrip";
+import PagePlate from "../components/page-bands/PagePlate";
+import CtaStrip from "../components/page-bands/CTAStrip";
 import { NAV_LINKS } from "../constants/navigation/NavLinkConstants";
 import { Link } from "../components/routes/Link";
 import { ArrowRightIcon } from "../components/ui/Icons";

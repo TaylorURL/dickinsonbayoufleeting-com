@@ -1,14 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { FACILITIES } from "../../constants/facilities/FacilityConstants";
+import { FACILITIES } from "../../../constants/facilities/FacilityConstants";
 import {
   buildEmbedSrc,
   buildMapsHref,
   telHref,
-} from "../../constants/contact/PhoneNumberConstants";
-import { openInquiry } from "../../services/inquiries/InquiryOpenService";
-import Button from "../ui/Button";
-import { CODE, Container, MICRO, Section, SectionHead } from "../ui/Layout";
-import { Reveal } from "../ui/Reveal";
+} from "../../../constants/contact/PhoneNumberConstants";
+import { openInquiry } from "../../../services/inquiries/InquiryOpenService";
+import Button from "../../../components/ui/Button";
+import {
+  CODE,
+  Container,
+  MICRO,
+  Section,
+  SectionHead,
+} from "../../../components/ui/Layout";
+import { Reveal } from "../../../components/ui/Reveal";
 
 // Google Maps iframes are heavy, so they stay unmounted until the section is in
 // view. Once mounted they stay mounted - remounting them on scroll costs far

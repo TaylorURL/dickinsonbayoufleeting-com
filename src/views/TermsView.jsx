@@ -1,6 +1,6 @@
-import PagePlate from "../components/page/PagePlate";
-import LegalBody from "../components/sections/LegalBody";
-import CtaStrip from "../components/page/CtaStrip";
+import PagePlate from "../components/page-bands/PagePlate";
+import LegalBody from "../components/legal/LegalBody";
+import CtaStrip from "../components/page-bands/CTAStrip";
 import {
   TERMS_SECTIONS,
   TERMS_UPDATED,

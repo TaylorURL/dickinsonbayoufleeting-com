@@ -1,7 +1,7 @@
-import PagePlate from "../components/page/PagePlate";
-import AboutStory from "../components/sections/AboutStory";
-import ServiceArea from "../components/sections/ServiceArea";
-import CtaStrip from "../components/page/CtaStrip";
+import PagePlate from "../components/page-bands/PagePlate";
+import AboutStory from "./about/parts/AboutStory";
+import ServiceArea from "./about/parts/ServiceArea";
+import CtaStrip from "../components/page-bands/CTAStrip";
 import Button from "../components/ui/Button";
 import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
 import { useSeoMeta } from "../hooks/seo/useSEOMeta";

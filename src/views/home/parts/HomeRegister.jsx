@@ -1,8 +1,8 @@
-import { SERVICES } from "../../constants/services/ServiceConstants";
-import Button from "../ui/Button";
-import { Container, Section } from "../ui/Layout";
-import { Reveal, Stagger, staggerChild } from "../ui/Reveal";
-import ServiceRow from "./ServiceRow";
+import { SERVICES } from "../../../constants/services/ServiceConstants";
+import Button from "../../../components/ui/Button";
+import { Container, Section } from "../../../components/ui/Layout";
+import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
+import ServiceRow from "../../../components/services/ServiceRow";
 
 // The seven jobs as the home page states them: the claim on the left, the
 // register beside it, and one way through to the page that carries the detail.
