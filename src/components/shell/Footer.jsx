@@ -6,11 +6,11 @@ import {
   telHref,
 } from "../../constants/contact/PhoneNumberConstants";
 import { HOURS } from "../../constants/hours/HoursConstants";
-import { Link } from "../../app/router/Link";
+import { Link } from "../routes/Link";
 import Button from "../ui/Button";
 import { Container, MICRO } from "../ui/Layout";
 import Logo from "../ui/Logo";
-import { currentYear } from "../../lib/localTime";
+import { currentYear } from "../../utils/time/LocalTimeUtility";
 
 // Four columns and two rules. The wordmark and what the operation is, the
 // destinations, both yards with the address and number a directory reads, and

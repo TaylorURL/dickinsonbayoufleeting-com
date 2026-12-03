@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { NAV_LINKS } from "../../constants/navigation/NavLinkConstants";
-import { openInquiry } from "../../app/openInquiry";
-import { useScrolled } from "../../app/hooks/useScrolled";
-import { useRouter, normalisePath } from "../../app/router/Router";
-import { Link } from "../../app/router/Link";
+import { openInquiry } from "../../services/inquiries/InquiryOpenService";
+import { useScrolled } from "../../hooks/scroll/useScrolled";
+import { useRouter, normalisePath } from "../../context/routes/RouterContext";
+import { Link } from "../routes/Link";
 import {
   PHONE_NUMBER,
   telHref,

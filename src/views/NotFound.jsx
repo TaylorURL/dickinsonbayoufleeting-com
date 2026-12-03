@@ -1,12 +1,12 @@
 import PagePlate from "../components/page/PagePlate";
 import CtaStrip from "../components/page/CtaStrip";
 import { NAV_LINKS } from "../constants/navigation/NavLinkConstants";
-import { Link } from "../app/router/Link";
+import { Link } from "../components/routes/Link";
 import { ArrowRightIcon } from "../components/ui/Icons";
 import Button from "../components/ui/Button";
 import { Container, Section, SectionHead } from "../components/ui/Layout";
 import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../app/hooks/useSeoMeta";
+import { useSeoMeta } from "../hooks/seo/useSEOMeta";
 import { NOT_FOUND_META } from "../constants/routes/RouteConstants";
 
 function NotFound() {

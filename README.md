@@ -15,7 +15,7 @@ It's Create React App with a prerender step bolted on. After `react-scripts buil
 
 Yards, rates, services, hours, the FAQ and the phone number are modules in `src/app/content/`. The pages read them, the search palette reads them, and `scripts/build-jsonld.js` builds the Schema.org graph and geo meta from the same facility records, so the coordinates are written down once.
 
-The quote modal and the contact page share one form definition (`src/lib/inquiryForm.js`) and post to a Supabase edge function.
+The quote modal and the contact page share one form definition (`src/services/inquiries/InquiryFormService.js`) and post to a Supabase edge function.
 
 ## Loading on a bad connection
 

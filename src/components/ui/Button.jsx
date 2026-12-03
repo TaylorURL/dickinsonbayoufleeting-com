@@ -1,4 +1,4 @@
-import { Link } from "../../app/router/Link";
+import { Link } from "../routes/Link";
 import { ArrowRightIcon } from "./Icons";
 
 // One button per band carries `primary`. With no hue in the palette the filled

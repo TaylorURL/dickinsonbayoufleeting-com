@@ -11,8 +11,8 @@ import Confirmation from "../ui/Confirmation";
 import { CODE, Container, Eyebrow, MICRO, Section } from "../ui/Layout";
 import { FIELD } from "../../constants/themes/FieldStyleConstants";
 import { Reveal } from "../ui/Reveal";
-import { MESSAGE_CAP } from "../../lib/inquiryForm";
-import { useInquiryForm } from "../../lib/useInquiryForm";
+import { MESSAGE_CAP } from "../../services/inquiries/InquiryFormService";
+import { useInquiryForm } from "../../hooks/inquiries/useInquiryForm";
 
 const FORM_ID = "contactForm";
 

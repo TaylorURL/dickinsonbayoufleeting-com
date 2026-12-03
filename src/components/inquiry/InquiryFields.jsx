@@ -1,4 +1,4 @@
-import { INQUIRY_FIELDS } from "../../lib/inquiryForm";
+import { INQUIRY_FIELDS } from "../../services/inquiries/InquiryFormService";
 import { FIELD } from "../../constants/themes/FieldStyleConstants";
 
 // The message box grows with what is in it, so a long note is read back whole

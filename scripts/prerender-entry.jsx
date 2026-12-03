@@ -13,7 +13,7 @@
  * in for it.
  */
 import { prerenderToNodeStream } from "react-dom/static";
-import App from "../src/app/App";
+import App from "../src/App";
 
 // The route table rides along on the same bundle. The head each route carries
 // is written in the application's own source, and this is the only way a Node

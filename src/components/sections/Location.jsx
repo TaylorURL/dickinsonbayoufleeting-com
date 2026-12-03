@@ -5,7 +5,7 @@ import {
   buildMapsHref,
   telHref,
 } from "../../constants/contact/PhoneNumberConstants";
-import { openInquiry } from "../../app/openInquiry";
+import { openInquiry } from "../../services/inquiries/InquiryOpenService";
 import Button from "../ui/Button";
 import { CODE, Container, MICRO, Section, SectionHead } from "../ui/Layout";
 import { Reveal } from "../ui/Reveal";

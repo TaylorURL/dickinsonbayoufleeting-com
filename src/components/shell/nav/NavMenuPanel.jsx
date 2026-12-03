@@ -2,7 +2,7 @@ import {
   PHONE_NUMBER,
   telHref,
 } from "../../../constants/contact/PhoneNumberConstants";
-import { Link } from "../../../app/router/Link";
+import { Link } from "../../routes/Link";
 import { ArrowRightIcon, PhoneIcon } from "../../ui/Icons";
 import {
   CHROME_ROW,

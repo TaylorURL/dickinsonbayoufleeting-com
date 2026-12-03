@@ -4,7 +4,7 @@ import HomeRegister from "../components/sections/HomeRegister";
 import Standing from "../components/sections/Standing";
 import CtaStrip from "../components/page/CtaStrip";
 import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../app/hooks/useSeoMeta";
+import { useSeoMeta } from "../hooks/seo/useSEOMeta";
 import { ROUTE_META } from "../constants/routes/RouteConstants";
 
 function HomeView() {

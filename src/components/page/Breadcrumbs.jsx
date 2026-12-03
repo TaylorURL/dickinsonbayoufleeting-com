@@ -1,7 +1,7 @@
-import { Link } from "../../app/router/Link";
+import { Link } from "../routes/Link";
 import { ROUTES } from "../../constants/routes/RouteConstants";
-import { useRouter, normalisePath } from "../../app/router/Router";
-import { useBreadcrumbSchema } from "../../app/hooks/useBreadcrumbSchema";
+import { useRouter, normalisePath } from "../../context/routes/RouterContext";
+import { useBreadcrumbSchema } from "../../hooks/seo/useBreadcrumbSchema";
 
 // Home, then the page. Two levels is the whole depth of this site, so a longer
 // trail would be describing a hierarchy that is not there.

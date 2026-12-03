@@ -5,8 +5,8 @@ import {
   PHONE_NUMBER,
   telHref,
 } from "../../../constants/contact/PhoneNumberConstants";
-import { shortcutLabel } from "../../../app/hooks/useSearchShortcut";
-import { Link } from "../../../app/router/Link";
+import { shortcutLabel } from "../../../hooks/search/useSearchShortcut";
+import { Link } from "../../routes/Link";
 import { PhoneIcon, SearchIcon } from "../../ui/Icons";
 import { CHROME_ROW } from "../../../constants/navigation/NavChromeConstants";
 

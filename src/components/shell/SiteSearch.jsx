@@ -6,8 +6,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { SEARCH_DEFAULTS, searchSite } from "../../lib/searchIndex";
-import { useRouter } from "../../app/router/Router";
+import {
+  SEARCH_DEFAULTS,
+  searchSite,
+} from "../../utils/search/SearchIndexUtility";
+import { useRouter } from "../../context/routes/RouterContext";
 import { ArrowRightIcon, SearchIcon } from "../ui/Icons";
 import { Dialog } from "../ui/Dialog";
 

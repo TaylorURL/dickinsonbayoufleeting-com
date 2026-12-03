@@ -10,8 +10,8 @@ import Confirmation from "../ui/Confirmation";
 import { Dialog } from "../ui/Dialog";
 import { FIELD } from "../../constants/themes/FieldStyleConstants";
 import { Eyebrow } from "../ui/Layout";
-import { MESSAGE_CAP } from "../../lib/inquiryForm";
-import { useInquiryForm } from "../../lib/useInquiryForm";
+import { MESSAGE_CAP } from "../../services/inquiries/InquiryFormService";
+import { useInquiryForm } from "../../hooks/inquiries/useInquiryForm";
 
 // The panel animates in; taking focus before it lands makes the browser scroll
 // to a field that is still moving.

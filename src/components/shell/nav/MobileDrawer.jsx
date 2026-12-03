@@ -4,8 +4,8 @@ import {
   PHONE_NUMBER,
   telHref,
 } from "../../../constants/contact/PhoneNumberConstants";
-import { Link } from "../../../app/router/Link";
-import { normalisePath } from "../../../app/router/Router";
+import { Link } from "../../routes/Link";
+import { normalisePath } from "../../../context/routes/RouterContext";
 import Button from "../../ui/Button";
 import { SearchIcon } from "../../ui/Icons";
 import { useDialog } from "../../ui/Dialog";

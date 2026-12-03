@@ -7,28 +7,32 @@ import {
   useState,
 } from "react";
 import SplitRail from "@taylorurl/split-rail";
-import NavBar from "../components/shell/NavBar";
-import Footer from "../components/shell/Footer";
-import InquiryModal from "../components/inquiry/InquiryModal";
-import SiteSearch from "../components/shell/SiteSearch";
-import ScrollSpy from "../components/shell/ScrollSpy";
-import RouteFallback from "../components/shell/RouteFallback";
+import NavBar from "./components/shell/NavBar";
+import Footer from "./components/shell/Footer";
+import InquiryModal from "./components/inquiry/InquiryModal";
+import SiteSearch from "./components/shell/SiteSearch";
+import ScrollSpy from "./components/shell/ScrollSpy";
+import RouteFallback from "./components/shell/RouteFallback";
 import RouteBoundary, {
   clearChunkReloadFlag,
-} from "../components/shell/RouteBoundary";
-import HomeView from "../views/HomeView";
-import { RouterProvider, useRouter, normalisePath } from "./router/Router";
-import { findRoute } from "../constants/routes/RouteConstants";
-import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
-import { submitInquiry } from "../lib/inquiryForm";
-import { INQUIRY_OPEN } from "./openInquiry";
+} from "./components/shell/RouteBoundary";
+import HomeView from "./views/HomeView";
+import {
+  RouterProvider,
+  useRouter,
+  normalisePath,
+} from "./context/routes/RouterContext";
+import { findRoute } from "./constants/routes/RouteConstants";
+import { MAIN_ID } from "./constants/landmarks/LandmarkConstants";
+import { submitInquiry } from "./services/inquiries/InquiryFormService";
+import { INQUIRY_OPEN } from "./services/inquiries/InquiryOpenService";
 import {
   PHONE_NUMBER,
   telHref,
-} from "../constants/contact/PhoneNumberConstants";
-import { PhoneIcon } from "../components/ui/Icons";
-import { useClickRipple } from "./hooks/useClickRipple";
-import { useSearchShortcut } from "./hooks/useSearchShortcut";
+} from "./constants/contact/PhoneNumberConstants";
+import { PhoneIcon } from "./components/ui/Icons";
+import { useClickRipple } from "./hooks/effects/useClickRipple";
+import { useSearchShortcut } from "./hooks/search/useSearchShortcut";
 
 // A visitor to any one route downloads that route and no other. The shell —
 // bar, footer and inquiry panel — is in the entry because every route shows it.
@@ -39,12 +43,12 @@ import { useSearchShortcut } from "./hooks/useSearchShortcut";
 // almost everybody arrives on paid a whole round trip to show a placeholder
 // before it showed itself. It is the smallest of the six, and carrying it
 // costs the other five a few kilobytes they download once.
-const ServicesView = lazy(() => import("../views/ServicesView"));
-const AboutView = lazy(() => import("../views/AboutView"));
-const ContactView = lazy(() => import("../views/ContactView"));
-const PrivacyView = lazy(() => import("../views/PrivacyView"));
-const TermsView = lazy(() => import("../views/TermsView"));
-const NotFound = lazy(() => import("../views/NotFound"));
+const ServicesView = lazy(() => import("./views/ServicesView"));
+const AboutView = lazy(() => import("./views/AboutView"));
+const ContactView = lazy(() => import("./views/ContactView"));
+const PrivacyView = lazy(() => import("./views/PrivacyView"));
+const TermsView = lazy(() => import("./views/TermsView"));
+const NotFound = lazy(() => import("./views/NotFound"));
 
 // Sample point sits a few pixels below the rendered nav so the surface
 // reading reflects the section the nav is overlapping — never the nav

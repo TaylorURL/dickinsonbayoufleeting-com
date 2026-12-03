@@ -1,8 +1,8 @@
 import ReactDOM from "react-dom/client";
-import "./app/styles/fonts.css";
-import "./app/styles/tailwind.css";
-import App from "./app/App";
-import { initGoogleTracking } from "./app/tracking/google";
+import "./styles/fonts.css";
+import "./styles/tailwind.css";
+import App from "./App";
+import { initGoogleTracking } from "./services/tracking/GoogleTrackingService";
 
 // Ahead of the render, because the click identifier an ad arrives with is read
 // from the address bar and the router rewrites it on the first navigation.

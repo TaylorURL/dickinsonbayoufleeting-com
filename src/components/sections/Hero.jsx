@@ -3,7 +3,7 @@ import Button from "../ui/Button";
 import { Container, Eyebrow } from "../ui/Layout";
 import { rise } from "../ui/Reveal";
 import { FACILITIES } from "../../constants/facilities/FacilityConstants";
-import { openInquiry } from "../../app/openInquiry";
+import { openInquiry } from "../../services/inquiries/InquiryOpenService";
 
 const HERO_EYEBROW = "Barge fleeting & dock leases · Texas Gulf Coast";
 const HERO_TITLE_LEAD = "Lease the yard.";

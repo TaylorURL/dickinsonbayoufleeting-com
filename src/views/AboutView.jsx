@@ -4,7 +4,7 @@ import ServiceArea from "../components/sections/ServiceArea";
 import CtaStrip from "../components/page/CtaStrip";
 import Button from "../components/ui/Button";
 import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../app/hooks/useSeoMeta";
+import { useSeoMeta } from "../hooks/seo/useSEOMeta";
 import { ROUTE_META } from "../constants/routes/RouteConstants";
 
 function AboutView() {

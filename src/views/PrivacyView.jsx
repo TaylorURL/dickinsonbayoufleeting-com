@@ -6,7 +6,7 @@ import {
   PRIVACY_UPDATED,
 } from "../constants/legal/LegalConstants";
 import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../app/hooks/useSeoMeta";
+import { useSeoMeta } from "../hooks/seo/useSEOMeta";
 import { ROUTE_META } from "../constants/routes/RouteConstants";
 
 function PrivacyView() {

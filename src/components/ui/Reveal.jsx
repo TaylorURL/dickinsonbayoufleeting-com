@@ -1,4 +1,4 @@
-import { useReveal } from "../../app/hooks/useReveal";
+import { useReveal } from "../../hooks/effects/useReveal";
 
 // One delay rhythm, six steps, counted off the step the config carries. The
 // first six children of a staggered block take one each and everything after

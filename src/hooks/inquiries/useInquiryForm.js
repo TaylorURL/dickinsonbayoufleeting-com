@@ -5,7 +5,7 @@ import {
   inquiryErrorMessage,
   submitInquiry,
   validateInquiry,
-} from "./inquiryForm";
+} from "../../services/inquiries/InquiryFormService";
 
 // The state machine behind an inquiry form, held once because the site asks
 // for the same five things in two places. The fields, their rules and their
