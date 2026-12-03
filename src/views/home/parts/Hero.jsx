@@ -14,12 +14,6 @@ const HERO_SUBTITLE =
 
 const ACRES = FACILITIES.reduce((sum, f) => sum + f.acres, 0);
 
-// The readings, ruled across the foot of the plate rather than boxed beside the
-// headline. A strip along the bottom edge reads as instrumentation on the
-// picture; the same facts in a panel read as a card sitting on top of it.
-//
-// Four cells across at desktop and two by two on a phone, divided by the one
-// rule weight the rest of the page is ruled at.
 function HeroDatum() {
   const cells = [
     ...FACILITIES.map((f) => ({
@@ -27,9 +21,6 @@ function HeroDatum() {
       label: `${f.shortName} Yard`,
       value: `${f.acreage} on ${f.waterway}`,
     })),
-    // Set as typed rather than counted up to. A number that animates on a page
-    // selling five acres of dock reads as a marketing device, and it is the
-    // one piece of motion that would carry a fact.
     { key: "acres", label: "Waterfront", value: `${ACRES} ac` },
     { key: "crew", label: "Shore Crew", value: "24 / 7 on site" },
   ];
@@ -73,17 +64,13 @@ function HeroSection() {
         <span className="absolute inset-0 bg-plate-scrim" />
       </div>
 
-      {/* The copy sits on the bottom edge of the plate, above the strip, so the
-          picture is read first and the words are read against it. */}
       <Container className="relative flex flex-1 flex-col items-start justify-end gap-5 pb-8 pt-plate-top md:gap-7 md:pb-9">
         <Eyebrow className={rise()}>{HERO_EYEBROW}</Eyebrow>
 
         <h1 className="m-0 min-w-0 text-hero-mobile text-primary md:text-hero">
           <span className={`block ${rise(1)}`}>{HERO_TITLE_LEAD}</span>
-          {/* With no hue in the palette the emphasis is carried by a rule under
-              the words rather than by a colour on them. It is laid out as an
-              inline block so the rule belongs to that line box; on a plain
-              inline span it hangs below one. */}
+          {/* inline-block, so the underline belongs to this line; on a plain
+              inline span it hangs too low. */}
           <span className={`block ${rise(2)}`}>
             <span className="inline-block border-b-3 border-highlight pb-1">
               {HERO_TITLE_RULED}

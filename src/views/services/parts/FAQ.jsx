@@ -7,15 +7,8 @@ import {
 import { Container, Eyebrow, Section } from "../../../components/ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 
-// Seven questions as a disclosure list, one open at a time. Printed open, the
-// seven answers are nine hundred words of body copy the page ends on, and the
-// questions themselves - which are the part a reader is scanning for - are
-// buried in it. The first is open on arrival so the shape of an answer is
-// visible without asking for one.
+// One answer open at a time, the first open on arrival.
 
-// The mark. A plus whose upright turns a quarter and fades as the row opens,
-// which leaves the crossbar behind rather than the cross a rotated plus would
-// give.
 function Mark({ open }) {
   const bar = "absolute bg-faint";
   return (
@@ -48,9 +41,6 @@ function Faq({ surface = "light" }) {
             </h2>
           </div>
 
-          {/* The line beside the head, for the question the list does not
-              answer. The number is set as a figure rather than as a link with
-              a label, because the number is the thing being offered. */}
           <div className="flex min-w-0 flex-col items-start gap-2 md:col-span-5 md:items-end md:text-right">
             <p className="m-0 text-small text-muted">
               Anything not here, ask on the line.
@@ -89,11 +79,8 @@ function Faq({ surface = "light" }) {
                   </button>
                 </h3>
 
-                {/* The panel is measured in grid rows rather than in pixels, so
-                    it can travel between nothing and its own height without
-                    anything having to read that height first. It is taken out
-                    of the tree while it is closed, because a collapsed row is
-                    not something a reader has asked for. */}
+                {/* Animated with grid rows, so no height is measured. inert
+                    keeps a closed answer out of the tab order. */}
                 <div
                   id={answerId}
                   role="region"

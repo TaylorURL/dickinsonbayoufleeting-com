@@ -6,14 +6,6 @@ import {
 import { CODE, Container, Section } from "../../../components/ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 
-// The three bands the about page is built from. They share a heading step and
-// a rule weight and nothing else, because each one is a different kind of
-// reading: an argument, a list of commitments, and a record of dates.
-
-// The one heading on the site that is not flush left. Set in the margin
-// against its own paragraph, it does the work a margin note does - naming the
-// passage beside it rather than opening a band - and the right edge is what
-// binds the two columns together across the gap.
 function Story() {
   return (
     <Section surface="light" id="story" aria-label="How we got here">
@@ -36,10 +28,6 @@ function Story() {
   );
 }
 
-// Four cards reading across rather than down, so the codes run 01, 02 along
-// the first row and 03, 04 along the second. Each opens on a rule of its own,
-// which is what makes the grid a set of four entries rather than two columns
-// of two.
 function Values() {
   return (
     <Section surface="dark" id="values" aria-label="How we work">
@@ -69,9 +57,6 @@ function Values() {
   );
 }
 
-// A ledger against one continuous rule. The period stands in a column of its
-// own so the four entries can be read down the left edge alone, and the square
-// on the rule is what fixes each entry to a point on it.
 function Timeline() {
   return (
     <Section surface="light" id="timeline" aria-label="The yards over time">

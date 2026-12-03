@@ -3,13 +3,6 @@ import { PHONE_NUMBER } from "../../../constants/contact/PhoneNumberConstants";
 import { CODE, Container, Section } from "../../../components/ui/Layout";
 import { Reveal } from "../../../components/ui/Reveal";
 
-// The extent of one coastline, set as a run of town names with the county
-// attached to each. The two facts are different sizes, which is the whole of
-// what separates them - a town on this coast is only unambiguous with its
-// county, and a middle dot between them made the pair read as two entries.
-//
-// The band is the sunken ground: a light band a step deeper than the one above
-// it, which is what sets the list apart without spending a third mode on it.
 function ServiceArea() {
   return (
     <Section
@@ -25,8 +18,7 @@ function ServiceArea() {
           </h2>
         </Reveal>
 
-        {/* A run at desktop and a column on a phone, where the county moves to
-            the right edge so the town names still start on one margin. */}
+        {/* On phones the county moves to the right edge so town names line up. */}
         <Reveal className="border-t border-border-strong pt-6 md:pt-7">
           <ul className="m-0 flex list-none flex-col gap-[10px] p-0 md:flex-row md:flex-wrap md:gap-x-7 md:gap-y-5">
             {SERVICE_AREA_CITIES.map((city) => (

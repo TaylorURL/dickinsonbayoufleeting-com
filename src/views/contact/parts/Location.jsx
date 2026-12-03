@@ -16,18 +16,14 @@ import {
 } from "../../../components/ui/Layout";
 import { Reveal } from "../../../components/ui/Reveal";
 
-// Google Maps iframes are heavy, so they stay unmounted until the section is in
-// view. Once mounted they stay mounted - remounting them on scroll costs far
-// more than keeping them around. The margin starts the fetch a screen-and-a-bit
-// early, so the map is usually there before the section is.
+// Map iframes are heavy: mount them just before the section scrolls into view,
+// and keep them mounted after.
 const rootMargin = "240px 0px";
 
-// How long the plate waits for the map host before it stops waiting and offers
-// the address instead.
+// After this long, show the address and a link instead of the map.
 const MAP_TIMEOUT_MS = 8000;
 
-// One filter pass, applied once at mount. The light band lightens it, because
-// the dark grade reads as a hole in a light card.
+// Lighter on light bands, where the dark grade looks like a hole.
 const MAP_GRADE =
   "[filter:grayscale(1)_brightness(0.58)_contrast(1.22)_sepia(0.06)_hue-rotate(-10deg)] [[data-surface='light']_&]:[filter:grayscale(0.85)_brightness(0.96)_contrast(1.05)]";
 
@@ -60,15 +56,9 @@ function useDeferredMount(rootRef) {
 }
 
 function FacilityCard({ facility, mapsMounted }) {
-  // The plate stays until the map has actually painted, not until the iframe
-  // has been mounted: the map host can take a second to answer, and the box
-  // would sit empty for that second. It also stops waiting: a map that never
-  // arrives becomes an address and a link rather than a plate that says
-  // "loading" for as long as the tab is open.
+  // The placeholder stays until the map loads, and gives way to a link if it never does.
   const [mapState, setMapState] = useState("loading");
-  // Once the plate has finished fading it leaves the tree rather than sitting
-  // hidden over the map, so nothing downstream has to reason about a box that
-  // is still there and no longer means anything.
+  // Removed after it fades, not left hidden over the map.
   const [plateRetired, setPlateRetired] = useState(false);
 
   useEffect(() => {
@@ -98,8 +88,6 @@ function FacilityCard({ facility, mapsMounted }) {
         </p>
       </div>
 
-      {/* The two readings a caller compares yard to yard, both set in the mono
-          face for that reason. */}
       <dl className="m-0 flex flex-wrap gap-x-6 gap-y-4 border-t border-border p-0 pt-[14px]">
         <div className="m-0 flex min-w-[160px] flex-1 flex-col gap-1">
           <dt className={`${MICRO} m-0 text-faint`}>Direct Line</dt>
@@ -115,8 +103,7 @@ function FacilityCard({ facility, mapsMounted }) {
         </div>
       </dl>
 
-      {/* The box holds its height before the embed measures anything, so the
-          card is at its final size whether or not the map ever arrives. */}
+      {/* Fixed height, so the card doesn't resize whether or not the map arrives. */}
       <div
         aria-busy={mapState === "loading"}
         className="relative h-map-sm overflow-hidden border border-border bg-bg-deep [min-height:var(--map-height-sm)]"
@@ -191,10 +178,8 @@ function FacilityCard({ facility, mapsMounted }) {
   );
 }
 
-// Both yards sit side by side as static cards, each with its own map and
-// actions, rather than sharing one frame behind a tab switch. There is no
-// state, no rotator and no transition timeline here: animating between two live
-// Google Maps iframes pins the compositor on weaker devices.
+// Two static cards, not a tab switcher: animating between two live map iframes
+// stalls weaker devices.
 function Location() {
   const rootRef = useRef(null);
   const mapsMounted = useDeferredMount(rootRef);

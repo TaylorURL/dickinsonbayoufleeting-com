@@ -4,16 +4,8 @@ import { Container, Section } from "../../../components/ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 import ServiceRow from "../../../components/services/ServiceRow";
 
-// The seven jobs as the home page states them: the claim on the left, the
-// register beside it, and one way through to the page that carries the detail.
-// The rows are the same rows the services page prints, in their shorter
-// reading, so a reader who follows the link meets the list they were already
-// looking at.
-//
-// The head and its button are one column on a wide screen and the two ends of
-// the band on a phone, which is why the button is a sibling of the register
-// rather than a child of the head: the grid puts it back under the lede above
-// 900, and below it the stack leaves it where the markup already had it.
+// The button is a sibling of the list, not part of the head, so the grid can
+// put it under the head on wide screens and after the list on phones.
 function HomeRegister() {
   return (
     <Section surface="dark" id="services" aria-label="What we do">

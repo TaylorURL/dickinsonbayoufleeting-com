@@ -4,14 +4,7 @@ import { Container, Section, SectionHead } from "../../../components/ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 import LeaseCard from "../../../components/leases/LeaseCard";
 
-// The two yards, answered as one instrument. The schematic puts them in order
-// along the water with the reaches named, which is the question a dispatcher is
-// actually asking, and the two rate cards stand beside it. Both cards are on
-// the page: the whole proposition is which yard an operator wants, and a
-// control that shows one rate at a time is in the way of that.
-
-// Where the schematic is drawn. The spine runs the height of the plate and
-// every mark is placed as a fraction of it, so moving a yard is one number.
+// Marks are placed as fractions of the spine, so moving a yard is one number.
 const SPINE = { top: 58, bottom: 514 };
 const MARKS = [
   { at: 0.04, label: "Houston Ship Channel", kind: "reach" },
@@ -23,8 +16,6 @@ const MARKS = [
 
 const at = (fraction) => SPINE.top + (SPINE.bottom - SPINE.top) * fraction;
 
-// Statute ticks down the spine. They give the line a scale to be read against,
-// which is what stops it reading as a decorative stroke.
 const TICKS = Array.from({ length: 23 }, (_, i) => SPINE.top + i * 20);
 
 function WaterwayChart({ titleId }) {
@@ -41,7 +32,6 @@ function WaterwayChart({ titleId }) {
         Intracoastal Waterway, and the Freeport yard.
       </title>
 
-      {/* The seaward side, laid in as the one ground the drawing has. */}
       <rect x="0" y="0" width="56" height="560" className="fill-layer-1" />
       <text
         x="28"
@@ -100,9 +90,6 @@ function WaterwayChart({ titleId }) {
         }
 
         const yard = FACILITIES.find((facility) => facility.id === mark.id);
-        // The first yard is drawn solid and the second hollow, so the schematic
-        // has a foreground: two names set at the same weight on the same line
-        // read as a legend rather than as a chart.
         const lead = index === 1;
 
         return (
@@ -115,8 +102,6 @@ function WaterwayChart({ titleId }) {
               className={lead ? "stroke-highlight" : "stroke-border"}
               strokeWidth="1"
             />
-            {/* The node keeps its corners: it is a mark on a chart rather than
-                a control, and the radius scale is for the interface around it. */}
             <rect
               x={lead ? 76 : 78}
               y={lead ? y - 8 : y - 6}
@@ -160,9 +145,7 @@ function YardChart() {
           />
         </Reveal>
 
-        {/* The chart holds its own width rather than taking a share of the
-            grid: below 1080 a quarter of the container is narrower than the
-            drawing can be read at, so it goes full width above the cards. */}
+        {/* Below 1080px the chart goes full width above the cards; narrower, it can't be read. */}
         <div className="grid grid-cols-[minmax(0,1fr)] gap-7 lg:grid-cols-[minmax(0,420fr)_minmax(0,796fr)] lg:gap-x-10">
           <Reveal className="min-w-0">
             <WaterwayChart titleId={titleId} />

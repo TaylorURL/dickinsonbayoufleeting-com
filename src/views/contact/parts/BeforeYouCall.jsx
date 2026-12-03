@@ -1,15 +1,6 @@
 import { CODE, Container, MICRO, Section } from "../../../components/ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 
-// What happens between a first call and a barge tied up, and the three
-// documents that have to exist before it can. Both were already on the site,
-// scattered across a form hint and an answer near the bottom of the services
-// page, which is the wrong end of the site for something a caller wants
-// before they dial.
-//
-// The run is laid out as a sequence rather than as another column of claims:
-// four states in order, each named by what happens rather than by its number,
-// with the rule above each one carrying the direction.
 const LEASE_STEPS = [
   {
     title: "Call",
@@ -63,9 +54,6 @@ function BeforeYouCall() {
           </p>
         </Reveal>
 
-        {/* The step's own count is drawn as a mark rather than written as a
-            label, because the order is the information and the number is only
-            how the eye follows it. */}
         <Stagger className="grid grid-cols-[minmax(0,1fr)] gap-y-6 md:grid-cols-4 md:gap-x-grid-gutter">
           {LEASE_STEPS.map((step, i) => (
             <div

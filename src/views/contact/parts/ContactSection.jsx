@@ -22,10 +22,6 @@ import { useInquiryForm } from "../../../hooks/inquiries/useInquiryForm";
 
 const FORM_ID = "contactForm";
 
-// The card is the only lifted thing on the band, and the tab across its
-// top-left corner is the one mark that says it is the thing here to act on.
-// It sits over the corner rather than inside it, so the stroke it interrupts
-// is the card's own border.
 const FORM_CARD =
   "relative rounded-md border border-border bg-surface before:absolute before:-left-px before:-top-px before:h-[2px] before:w-rule-long before:bg-highlight before:content-['']";
 
@@ -61,8 +57,6 @@ function ContactSection() {
               </p>
             </div>
 
-            {/* The number is the largest thing in the column, because calling
-                is the action this band actually wants. */}
             <dl className="m-0 flex flex-col gap-6 border-t-2 border-highlight p-0 pt-6">
               <div className="flex flex-col gap-[6px]">
                 <dt className={`${MICRO} text-faint`}>Direct Line</dt>
@@ -142,9 +136,8 @@ function ContactSection() {
                   <InquiryErrorSummary idPrefix={FORM_ID} errors={errors} />
                 ) : null}
 
-                {/* The fields bottom-align inside a row, so a hint under one
-                    label does not leave the two controls beside each other at
-                    different heights. */}
+                {/* Fields align to the bottom of each row, so a hint under one
+                    label doesn't put side-by-side boxes at different heights. */}
                 <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-5 xs:grid-cols-2">
                   <InquiryFields
                     idPrefix={FORM_ID}

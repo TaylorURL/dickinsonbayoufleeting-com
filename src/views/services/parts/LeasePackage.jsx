@@ -10,17 +10,10 @@ import LeaseCard, {
   rate,
 } from "../../../components/leases/LeaseCard";
 
-// The rate sheet: both yards in one table, in the columns a quote would put
-// them in. By the time somebody is on this page they are comparing, and five
-// particulars restated twice in two cards is not a comparison.
-//
-// A phone is the exception. Two value columns inside a 350px measure stop being
-// readable as columns, so below 900 the table gives way to the same pair of
-// lease cards the home page carries.
+// A table on wide screens; below 900px it becomes the two lease cards, since
+// two value columns don't fit a phone.
 
-// The particulars read a character at a time. Same distinction the lease card
-// draws, and it lives in both places for the same reason: the spec rows do not
-// carry a face of their own yet.
+// Same mono-row rule as LeaseCard: the spec rows have no font field.
 const TABULAR = new Set(["Address", "Position"]);
 
 function LeasePackage({ surface = "light" }) {
@@ -122,8 +115,6 @@ function LeasePackage({ surface = "light" }) {
           </table>
         </Reveal>
 
-        {/* What each term carries, under the column it belongs to, so the
-            table above and the lists below are read as one sheet. */}
         <div className="hidden gap-x-10 gap-y-7 md:grid md:grid-cols-2">
           {FACILITIES.map((facility) => (
             <Reveal key={facility.id} className="flex min-w-0 flex-col gap-4">

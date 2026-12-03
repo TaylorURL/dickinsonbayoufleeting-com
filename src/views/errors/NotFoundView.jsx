@@ -29,10 +29,7 @@ function NotFound() {
       <Section surface="light" aria-label="Site Pages">
         <Container className="flex flex-col gap-7 md:gap-9">
           <SectionHead title="Every page on the site." />
-          {/* Four rows, because that is what the lede says and what the
-              navigation holds. The arrow is the desktop row's own mark; on a
-              phone the whole row is the tap target and there is nothing for it
-              to point past. */}
+          {/* On phones the whole row is the tap target, so the arrow shows on desktop only. */}
           <ul
             aria-label="Pages"
             className="m-0 list-none border-t border-border p-0"

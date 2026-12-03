@@ -3,10 +3,7 @@ import { Container, Section, SectionHead } from "../../../components/ui/Layout";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 import ServiceRow from "../../../components/services/ServiceRow";
 
-// The full register: the same seven rows the home page carries, opened out to
-// the reading that answers what the job actually involves and how often it is
-// wanted. Each row keeps the service's own id, because the search palette and
-// the navigation both link a service straight to its line here.
+// Rows keep each service's id: the search and the nav link straight to them.
 function ServicesRegister({ surface = "dark" }) {
   return (
     <Section surface={surface} id="services-detail" aria-label="Services">

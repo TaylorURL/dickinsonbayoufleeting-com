@@ -16,11 +16,6 @@ const CLAIMS = [
   },
 ];
 
-// A statement band: three claims held apart by the rules between them and
-// nothing else. No panels and no ground of its own, so it reads as a spread
-// rather than as three more cards. The rules turn a quarter when the columns
-// stack, because a divider between two things side by side is the same divider
-// above the second of them once they are one under the other.
 function Standing() {
   return (
     <Section surface="light" aria-label="Why operators lease here">
