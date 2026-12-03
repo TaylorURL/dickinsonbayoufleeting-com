@@ -9,14 +9,8 @@ import {
   PANEL_HEADING,
 } from "../../../constants/navigation/NavChromeConstants";
 
-// The panel runs the full width of the bar and drops from its lower edge, so
-// it reads as the bar opening rather than as a box hung off one word. Laid out
-// at all times and switched on opacity, transform and visibility, so opening
-// it composites rather than relaying out the page underneath.
-//
-// Opaque, with no blur: it covers a page of type with a page of type, and
-// anything showing through puts the two on top of each other at the moment a
-// visitor is reading to choose where to go.
+// Always laid out and switched by opacity, transform and visibility, so opening
+// it doesn't relayout the page. Opaque, because text showing through is unreadable.
 const MENU_PANEL = [
   "invisible absolute inset-x-0 top-full hidden -translate-y-1 opacity-0",
   "border-b border-border-strong bg-surface shadow-lg",
@@ -25,12 +19,7 @@ const MENU_PANEL = [
   "motion-reduce:transition-none md:block",
 ].join(" ");
 
-// One panel body per entry that has groups, laid out under the whole bar. The
-// columns are the design: a visitor reads three headings and knows which one
-// is theirs before reading a destination.
-//
-// A closed panel is still in the document, so everything inside it is taken
-// out of the tab order until it is down.
+// A closed panel stays in the document, so its links leave the tab order.
 function NavMenuPanel({ link, open }) {
   const stop = open ? undefined : -1;
   return (
@@ -56,8 +45,6 @@ function NavMenuPanel({ link, open }) {
                       <span className="font-body text-micro text-primary">
                         {item.label}
                       </span>
-                      {/* One line is the whole budget. The panel only has to
-                          say which of the seven this is. */}
                       <span className="font-body text-small text-faint [overflow-wrap:anywhere]">
                         {item.hint}
                       </span>
@@ -69,8 +56,6 @@ function NavMenuPanel({ link, open }) {
           ))}
         </div>
 
-        {/* The panel closes on the two things a visitor who did not find
-            their column still wants: the whole list, and a person. */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
           <Link
             to={link.footTo}

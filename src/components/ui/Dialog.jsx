@@ -1,15 +1,5 @@
 import { useEffect, useRef } from "react";
 
-// What a dialog owes the keyboard, in one place. The site has two of them -
-// the search palette and the inquiry panel - and they had two answers: one
-// remembered what had focus and put it back on the way out, the other left the
-// reader's place on the page wherever the dialog had taken it.
-//
-// What is shared is the behaviour rather than the shape. The palette is a card
-// dropped over a tinted ground and the inquiry panel is a sheet behind a scrim
-// of its own, so the component takes the ground and the panel as classes and
-// the scrim as markup.
-
 const FOCUSABLE = [
   "a[href]",
   "button",
@@ -20,24 +10,20 @@ const FOCUSABLE = [
 ].join(",");
 
 /**
- * Escape, the tab trap, the scroll lock and the focus the dialog borrowed.
+ * Handles Escape, the Tab trap, the scroll lock and giving focus back on close.
  *
- * @returns {object} The ref the panel has to carry: the trap is the panel's
- *   own subtree, so a dialog with nothing focusable in it traps nothing.
+ * @returns {object} The ref the panel must carry; the trap covers only its subtree.
  */
 export function useDialog({ open, onEscape, lockScroll = false }) {
   const panelRef = useRef(null);
   const returnTo = useRef(null);
-  // Bound once for the life of the dialog, so the listener reaches the current
-  // handler through a ref rather than being rebound on every key.
+  // A ref, so the key listener is bound once and still calls the latest handler.
   const escape = useRef(onEscape);
   escape.current = onEscape;
 
   useEffect(() => {
     if (!open) return undefined;
-    // Opening remembers what had focus so closing can put it back, which is
-    // the difference between a dialog and a trapdoor. The panel is read here
-    // rather than on the way out, because by then it may already have left.
+    // Read the panel now: by cleanup time it may already be gone.
     const panel = panelRef.current;
     returnTo.current = document.activeElement;
     const { overflow } = document.body.style;
@@ -46,11 +32,8 @@ export function useDialog({ open, onEscape, lockScroll = false }) {
       if (lockScroll) document.body.style.overflow = overflow;
       const back = returnTo.current;
       if (!back || typeof back.focus !== "function") return;
-      // Only if the dialog still had the mark. A panel that has just left
-      // leaves focus on the body, which is the case this exists for; but
-      // something that moved focus on the way out - a route landing on its
-      // own main element - meant to have it, and taking it back would send
-      // the reader somewhere they did not ask to go.
+      // Give focus back only if it was left on the body or in the panel. Something
+      // else that took it on close, like a route focusing its main, keeps it.
       const active = document.activeElement;
       const orphaned = !active || active === document.body;
       if (!orphaned && panel && !panel.contains(active)) return;
@@ -66,8 +49,6 @@ export function useDialog({ open, onEscape, lockScroll = false }) {
         escape.current();
         return;
       }
-      // Tab stays inside the panel: a dialog over a page whose focus walks out
-      // behind it is a page the keyboard has lost.
       if (event.key !== "Tab" || !panelRef.current) return;
       const list = [...panelRef.current.querySelectorAll(FOCUSABLE)].filter(
         (el) => !el.disabled && el.getAttribute("aria-hidden") !== "true",
@@ -90,12 +71,8 @@ export function useDialog({ open, onEscape, lockScroll = false }) {
   return panelRef;
 }
 
-// The layer and the panel inside it. The name sits on the panel rather than on
-// the layer, because the layer is furniture: a name hung on it points at ids
-// that a panel with more than one state cannot promise are still in the tree.
-//
-// Anything left over is spread onto the panel, which is how a host marks its
-// own state on it.
+// The name goes on the panel, not the layer: a panel that changes state can't
+// promise the ids a layer label points at. Extra props go on the panel.
 export function Dialog({
   open,
   onEscape,

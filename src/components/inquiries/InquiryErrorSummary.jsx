@@ -1,10 +1,6 @@
 import { INQUIRY_FIELDS } from "../../services/inquiries/InquiryFormService";
 
-// Shown once a submit has been tried and more than one field still needs work,
-// so the reader gets the whole list in one place with a way into each field
-// rather than hunting the form for red. A host passes only what its own layout
-// adds; the summary's appearance is here, so the two hosts cannot drift apart
-// on a list they both show.
+// Shown after a failed submit when two or more fields need work, with a link to each.
 function InquiryErrorSummary({ className = "", idPrefix, errors }) {
   const failing = INQUIRY_FIELDS.filter((field) => errors[field.key]);
   if (failing.length < 2) return null;

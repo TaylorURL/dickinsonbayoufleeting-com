@@ -12,17 +12,8 @@ import { Container, MICRO } from "../ui/Layout";
 import Logo from "../ui/Logo";
 import { currentYear } from "../../utils/time/LocalTimeUtility";
 
-// Four columns and two rules. The wordmark and what the operation is, the
-// destinations, both yards with the address and number a directory reads, and
-// the contact block that ends in the one written action.
-//
-// The column headings are the only mono eyebrows below the plates, and they are
-// set above the list under them rather than below it: the build had the heading
-// a size smaller than its own items, which reads as a caption on the first row.
-
-// Four readings of the operation, each one a number or a place the rest of the
-// site states somewhere else. Nothing here is an accreditation and nothing
-// names a body that issued it, because none was.
+// Facts the rest of the site also states. Don't add an accreditation: the
+// company holds none.
 const FOOTER_FACTS = [
   "Two yards, ten acres of frontage",
   "Galveston Bay and the GIWW",
@@ -50,9 +41,7 @@ function Footer({ children }) {
   const year = currentYear();
   const phoneHref = telHref();
 
-  // The document scrolls, not a container, so this is the whole of it. Reduced
-  // motion is honoured by the root's own scroll-behavior rather than by a
-  // second check here.
+  // Reduced motion is handled by the root's scroll-behavior.
   const toTop = () => window.scrollTo({ top: 0, left: 0 });
 
   return (
@@ -119,9 +108,6 @@ function Footer({ children }) {
                 <span className="font-condensed text-h5 uppercase text-primary">
                   {facility.name}
                 </span>
-                {/* Address and phone are the same block, so the name, the
-                    street and the number a directory reads sit together rather
-                    than a column apart. */}
                 <address className="flex flex-col items-start gap-0 not-italic">
                   <a
                     href={buildMapsHref(facility.address)}

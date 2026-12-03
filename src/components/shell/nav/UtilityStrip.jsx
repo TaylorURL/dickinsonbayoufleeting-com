@@ -10,19 +10,8 @@ import { Link } from "../../routes/Link";
 import { PhoneIcon, SearchIcon } from "../../ui/Icons";
 import { CHROME_ROW } from "../../../constants/navigation/NavChromeConstants";
 
-// Two yards, a working day and a number are what a caller needs and what the
-// bar was carrying instead of destinations. They sit in a strip above it, so
-// the bar itself holds the destinations and one action and nothing else.
-//
-// The strip is the first thing off the top of the page: past the first scroll
-// the whole header lifts by exactly the strip's height, docking the bar to the
-// edge. It is a transform on the header rather than a height on the strip,
-// because animating a height reflows everything underneath it on every frame.
-//
-// Below the bar's own breakpoint the strip is not drawn at all and its height
-// token is zero - a phone already carries the number on the fixed call bar at
-// the bottom of the screen, which is the end of the thumb's reach rather than
-// the far end of it.
+// Past the first scroll the header moves up by the strip's height. That is a
+// transform, not a height change, because animating height reflows the page.
 const UTILITY_STRIP = [
   "hidden h-strip items-center border-b border-border bg-bg-deep md:flex",
   "transition-[background-color,border-color] duration-settle ease-settle",
@@ -34,14 +23,11 @@ const STRIP_LINK =
   "inline-flex items-center gap-2 whitespace-nowrap rounded-sm no-underline transition-colors duration-quick ease-settle hover:text-primary focus-visible:text-primary focus-visible:shadow-focus focus-visible:outline-none";
 
 function UtilityStrip({ onSearch }) {
-  // Read once on mount rather than at render, so the server-rendered markup and
-  // the first client paint agree on which vocabulary the shortcut is printed in.
+  // Set after mount, so the prerendered markup and the first client render match.
   const [shortcut, setShortcut] = useState("Ctrl K");
   useEffect(() => setShortcut(shortcutLabel()), []);
 
   return (
-    // Where the yards are, when somebody answers, and the number. None of it
-    // is a destination, which is why none of it is in the bar.
     <div
       data-utility-bar
       aria-label="Contact and hours"
@@ -76,10 +62,6 @@ function UtilityStrip({ onSearch }) {
             <PhoneIcon size={14} className="flex-none" />
             <span className="tabular-nums">{PHONE_NUMBER}</span>
           </a>
-          {/* The index reaches every page, so it belongs with the other
-              things the bar was carrying that are not destinations. The
-              trigger prints its own shortcut, which is the whole reason a
-              reader ever learns there is one. */}
           <button
             type="button"
             onClick={onSearch}

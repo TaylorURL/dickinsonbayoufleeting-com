@@ -13,11 +13,10 @@ import { Eyebrow } from "../ui/Layout";
 import { MESSAGE_CAP } from "../../services/inquiries/InquiryFormService";
 import { useInquiryForm } from "../../hooks/inquiries/useInquiryForm";
 
-// The panel animates in; taking focus before it lands makes the browser scroll
-// to a field that is still moving.
+// The panel animates in; focusing before it lands scrolls to a moving field.
 const FOCUS_SETTLE_MS = 40;
 const FORM_ID = "inqForm";
-// Long enough for the panel to finish leaving before its fields are emptied.
+// Long enough for the panel to finish closing before its fields are cleared.
 const CLEAR_AFTER_CLOSE_MS = 250;
 
 const PANEL =
@@ -50,16 +49,11 @@ function InquiryModal({ open, onClose, onSubmit }) {
     return () => clearTimeout(timer);
   }, [open]);
 
-  // The question is the only thing on the panel worth reading at the moment it
-  // appears, so it takes the mark rather than leaving focus on whatever asked
-  // it.
   useEffect(() => {
     if (confirmingDiscard) discardRef.current?.focus();
   }, [confirmingDiscard]);
 
-  // Closing a panel with a half-written note in it should ask first: the note
-  // is the only copy of it. A panel that has not been typed into closes on the
-  // first click, because there is nothing to lose.
+  // Ask before closing over unsent text: the note is the only copy.
   function requestClose() {
     if (hasContent && !submitted) {
       setConfirmingDiscard(true);
@@ -71,14 +65,10 @@ function InquiryModal({ open, onClose, onSubmit }) {
   function resetAndClose() {
     setConfirmingDiscard(false);
     onClose();
-    // Clearing happens after the panel is gone, so the fields do not empty in
-    // front of the reader on the way out.
     setTimeout(reset, CLEAR_AFTER_CLOSE_MS);
   }
 
-  // While the question is up, Escape answers it rather than asking it again:
-  // closing the panel is the thing being confirmed, so the key that would
-  // close it has to mean "no" until the question has gone.
+  // While the discard question is up, Escape means "keep editing".
   function onEscape() {
     if (confirmingDiscard) {
       setConfirmingDiscard(false);
@@ -97,9 +87,7 @@ function InquiryModal({ open, onClose, onSubmit }) {
       data-done={submitted}
       data-phase={submitted ? "done" : "form"}
       scrim={
-        // A real button, so the dialog can be dismissed from the keyboard as
-        // well as by clicking beside it. Nothing is written inside it, so its
-        // name lives on the element rather than in the markup.
+        // A real button, so the keyboard can close the dialog too.
         <button
           type="button"
           onClick={!submitting ? requestClose : undefined}
@@ -110,10 +98,7 @@ function InquiryModal({ open, onClose, onSubmit }) {
       }
     >
       {confirmingDiscard ? (
-        // The panel scrolls, so the question sticks to its top edge and stays
-        // on screen wherever the reader had got to. It sits over the note it
-        // is asking about, which is what makes clear which words are at
-        // stake.
+        // Sticky, so the question stays in view wherever the panel is scrolled.
         <div
           ref={discardRef}
           tabIndex={-1}
@@ -166,8 +151,6 @@ function InquiryModal({ open, onClose, onSubmit }) {
               aria-label="Close Lease Inquiry"
               className="-mr-2 -mt-2 inline-flex h-control-md w-control-md flex-none items-center justify-center rounded-sm bg-transparent text-faint transition-colors duration-quick ease-settle hover:enabled:text-primary focus-visible:shadow-focus focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {/* Two rules crossed, so the mark inherits the button's colour and
-                  needs no second asset to keep in step with the mode. */}
               <span
                 aria-hidden="true"
                 className="relative block h-4 w-4 before:absolute before:left-0 before:top-1/2 before:h-px before:w-full before:rotate-45 before:bg-current before:content-[''] after:absolute after:left-0 after:top-1/2 after:h-px after:w-full after:-rotate-45 after:bg-current after:content-['']"

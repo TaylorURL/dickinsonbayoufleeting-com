@@ -2,31 +2,19 @@ import { FACILITY_SPEC_ROWS } from "../../constants/facilities/FacilityConstants
 import Button from "../ui/Button";
 import { CODE, MICRO } from "../ui/Layout";
 
-// One yard, stated the way a quote states it: what it is called, what it costs
-// a month, the five particulars, and what the term carries. The home page puts
-// two of these beside the chart and the rates band falls back to them on a
-// phone, where a two-yard comparison table has stopped being a comparison.
-
-// The particulars a reader compares a character at a time rather than a word at
-// a time. Those are set in the mono face; the rest is running text. The
-// distinction belongs beside the rows themselves, but FACILITY_SPEC_ROWS does
-// not carry a face yet, so it is read off the label here.
+// Rows read one character at a time get the mono face. FACILITY_SPEC_ROWS has
+// no font field, so the label decides.
 const TABULAR = new Set(["Address", "Position"]);
 
-// The grouping is named rather than left to the reader's own locale. The build
-// writes this figure into the document and the first client render has to
-// produce the same characters from it, and a browser set to Spanish or German
-// groups four digits differently or not at all - $4100 and $4.100 against the
-// $4,100 the build wrote. The price is quoted in dollars, so it is grouped the
-// way dollars are written.
+// Fixed to en-US so the browser prints the same "$4,100" the build wrote;
+// other locales group digits differently and break hydration.
 const RATE = new Intl.NumberFormat("en-US");
 
 export function rate(price) {
   return `$${RATE.format(price)}`;
 }
 
-// A particular and its reading, on one rule. The label column is fixed so the
-// values of two cards standing one above the other line up.
+// The label column is a fixed width so values on stacked cards line up.
 export function SpecRow({ label, value, note, labelWidth = "w-[120px]" }) {
   return (
     <div className="flex items-start gap-6 border-b border-border py-3">
@@ -45,8 +33,6 @@ export function SpecRow({ label, value, note, labelWidth = "w-[120px]" }) {
   );
 }
 
-// A line of what the lease carries, with the short rule that files it as an
-// entry rather than a sentence.
 export function IncludedItem({ children }) {
   return (
     <li className="flex items-start gap-3 text-small text-secondary">
@@ -60,8 +46,7 @@ export function IncludedItem({ children }) {
 }
 
 function LeaseCard({ facility }) {
-  // Four lines read down two columns rather than across two rows, so a reader
-  // scanning one column is reading them in the order they were written.
+  // Split into two columns that read top to bottom, keeping the written order.
   const half = Math.ceil(facility.included.length / 2);
   const columns = [
     facility.included.slice(0, half),

@@ -1,13 +1,8 @@
 import { INQUIRY_FIELDS } from "../../services/inquiries/InquiryFormService";
 import { FIELD } from "../../constants/themes/FieldStyleConstants";
 
-// The message box grows with what is in it, so a long note is read back whole
-// rather than through a four-line window.
-//
-// Where the browser can size the box itself it does, and this runs no
-// measurement at all. The branch below is for the browsers with no such
-// property, and it costs a synchronous layout per keystroke, which is why it is
-// the fallback rather than the rule.
+// The message box grows with its text. Browsers with field-sizing do it in CSS;
+// the fallback forces a layout on every keystroke, so it runs only without it.
 const SIZES_ITSELF =
   typeof CSS !== "undefined" &&
   typeof CSS.supports === "function" &&
@@ -19,9 +14,7 @@ function growToFit(el) {
   el.style.height = `${el.scrollHeight}px`;
 }
 
-// The five fields, rendered into whatever grid the surrounding form sets. Both
-// forms keep their own layout while the labelling, the required marks and the
-// error wiring stay identical.
+// Renders into the parent form's grid, so both forms share the labels and error wiring.
 function InquiryFields({
   idPrefix,
   values,

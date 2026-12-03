@@ -6,12 +6,6 @@ import Button from "../ui/Button";
 import { Container, MICRO, Section } from "../ui/Layout";
 import { Reveal } from "../ui/Reveal";
 
-// The close. The number is the largest thing on it because calling is the
-// action this business actually wants, and a button labelled with a phone
-// number is a smaller promise than the number set at the size of a figure.
-//
-// The band is dark on every page, so it and the footer under it read as one
-// dark foot to the page rather than as two closes stacked.
 function CtaStrip({
   title = "Take a yard on a lease.",
   body = "Tell us the footprint you need and the reach your tow runs. We send written lease terms inside one business day, and the line is faster still.",
@@ -31,9 +25,6 @@ function CtaStrip({
             </p>
           </div>
 
-          {/* The number is a link at figure size rather than a button, so the
-              action reads as the thing itself instead of a control that leads
-              to it. The rule above it is what keeps it in the layout. */}
           <div className="flex min-w-0 flex-col items-start gap-5 border-t border-border-strong pt-6 md:col-span-5 md:items-end md:text-right">
             <p className={`${MICRO} m-0 text-faint`}>Direct Line</p>
             <a

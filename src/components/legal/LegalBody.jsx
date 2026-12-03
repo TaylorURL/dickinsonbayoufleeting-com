@@ -1,13 +1,7 @@
 import { BAND, Container, Section } from "../ui/Layout";
 import { Stagger, staggerChild } from "../ui/Reveal";
 
-// Numbered prose sections with the same index-and-rule treatment the register
-// uses, so a legal page reads as part of the site rather than a page borrowed
-// from somewhere else.
-//
-// The measure is capped at 640 rather than run to the container. A legal
-// section set across 1280 is a hundred and twenty characters to the line, which
-// is the width at which a reader loses their place returning to the left edge.
+// Text is capped at 640px: lines much longer make readers lose their place.
 function LegalBody({ sections, updated, label, id, surface = "light" }) {
   return (
     <Section surface={surface} id={id} aria-label={label}>

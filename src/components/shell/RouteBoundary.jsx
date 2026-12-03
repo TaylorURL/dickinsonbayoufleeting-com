@@ -6,15 +6,8 @@ import {
 import Button from "../ui/Button";
 import { Container, Eyebrow } from "../ui/Layout";
 
-// A route arrives as its own file, which means a deploy can land while a tab
-// is still open: the document in that tab names files the server has just
-// replaced, and the next route the reader asks for fails to fetch. Nothing
-// about that is visible to the reader except a page that stops.
-//
-// One reload fixes it, because it fetches the new document and the new names
-// with it. The flag holds that to one attempt: a chunk missing for any other
-// reason would otherwise reload for as long as the tab stays open. It is
-// cleared by the next route that does land.
+// A deploy can replace the route files while a tab is open, so the next route
+// fails to load. One reload fetches the new names; the flag stops a reload loop.
 const RELOAD_FLAG = "dbf:chunk-reload";
 
 const MISSING_CHUNK =
@@ -37,8 +30,7 @@ function writeFlag(value) {
     if (value) window.sessionStorage.setItem(RELOAD_FLAG, "1");
     else window.sessionStorage.removeItem(RELOAD_FLAG);
   } catch (unavailable) {
-    // Private browsing refuses the write. One reload is still worth trying;
-    // it simply cannot be remembered, so readFlag treats that as spent.
+    // Private browsing refuses the write; readFlag then treats the reload as used.
   }
 }
 
@@ -71,9 +63,6 @@ class RouteBoundary extends Component {
 
   render() {
     if (!this.state.failed) return this.props.children;
-    // Sits where the page header would have been, at the same height and on
-    // the same ground, so a route that fails still hands the reader a page
-    // rather than a gap between the bar and the footer.
     return (
       <div
         data-surface="dark"

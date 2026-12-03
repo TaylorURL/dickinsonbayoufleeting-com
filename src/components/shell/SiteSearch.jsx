@@ -14,9 +14,7 @@ import { useRouter } from "../../context/routes/RouterContext";
 import { ArrowRightIcon, SearchIcon } from "../ui/Icons";
 import { Dialog } from "../ui/Dialog";
 
-// The matched span, marked by weight and ink rather than by a highlighter. A
-// <mark> arrives with a yellow ground on it, which is a colour this palette
-// does not have and would be the only one on the site.
+// Bold text, not <mark>: <mark> brings a yellow ground the palette doesn't have.
 function Marked({ text, query }) {
   const needle = query.trim();
   if (!needle) return text;
@@ -33,13 +31,6 @@ function Marked({ text, query }) {
   );
 }
 
-// The site's own index, opened on the command pair or a bare slash.
-//
-// Drawn on paper over the page rather than in the page's own ink: a dark panel
-// on a dark ground has nothing to sit on, and with no hue to spend, tone is
-// what separates an object from the thing behind it. The rows are inset inside
-// the card and carry their own corners, so the one under the cursor is a shape
-// rather than a band running edge to edge.
 function SiteSearch({ open, onClose }) {
   const { navigate } = useRouter();
   const [query, setQuery] = useState("");
@@ -67,9 +58,7 @@ function SiteSearch({ open, onClose }) {
     [navigate, onClose],
   );
 
-  // The palette opens empty at the top of its list, with the field ready to
-  // type into. Escape, the tab trap, the scroll lock and putting focus back
-  // where it came from are the dialog's, not this component's.
+  // Escape, the Tab trap, the scroll lock and returning focus belong to Dialog.
   useEffect(() => {
     if (!open) return undefined;
     setQuery("");
@@ -131,9 +120,8 @@ function SiteSearch({ open, onClose }) {
           className="flex-none text-faint"
           aria-hidden="true"
         />
-        {/* Sixteen pixels, which is the floor below which a phone zooms the
-              page to meet the field and leaves it zoomed once the dialog has
-              gone. */}
+        {/* 16px or larger: below that, phones zoom the page to the field and
+              stay zoomed after the dialog closes. */}
         <input
           ref={inputRef}
           type="text"
@@ -171,10 +159,8 @@ function SiteSearch({ open, onClose }) {
           </p>
         ) : (
           results.map((entry, index) => (
-            // One highlight, moved by whichever of the pointer and the arrow
-            // keys touched it last. A row lit under the pointer while a
-            // different row stays lit for Enter gives the reader two answers
-            // to what a press will open.
+            // Pointer and arrow keys move the same highlight, so Enter always
+            // opens the row that looks selected.
             <button
               key={entry.id}
               type="button"
@@ -185,8 +171,6 @@ function SiteSearch({ open, onClose }) {
               onClick={() => go(entry)}
               className="group flex min-h-control-md w-full items-center gap-3 rounded-sm bg-transparent px-3 py-2 text-left transition-colors duration-quick ease-settle focus-visible:shadow-focus focus-visible:outline-none data-[active=false]:hover:bg-layer-2 data-[active=true]:bg-highlight"
             >
-              {/* The code stands where a drawing would, at one width, so a
-                    list of mixed kinds reads as one column rather than two. */}
               <span
                 className="w-code-sm flex-none font-mono text-micro font-medium tabular-nums text-muted group-data-[active=true]:text-on-highlight group-data-[active=true]:opacity-70"
                 aria-hidden="true"

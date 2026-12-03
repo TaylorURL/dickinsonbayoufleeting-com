@@ -3,14 +3,7 @@ import { ROUTES } from "../../constants/routes/RouteConstants";
 import { useRouter, normalisePath } from "../../context/routes/RouterContext";
 import { useBreadcrumbSchema } from "../../hooks/seo/useBreadcrumbSchema";
 
-// Home, then the page. Two levels is the whole depth of this site, so a longer
-// trail would be describing a hierarchy that is not there.
-//
-// A path that matches no route renders nothing: the 404 shares this header, and
-// a trail ending in a page that does not exist is worse than no trail.
-//
-// The separator is a rule rather than a glyph, matching the marks the rest of
-// the layout is drawn with.
+// A path with no route shows no trail: the 404 uses this header too.
 const LABEL = "font-body text-micro";
 
 function Breadcrumbs({ ...rest }) {

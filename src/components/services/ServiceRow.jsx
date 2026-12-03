@@ -1,19 +1,8 @@
-// One service, in the two readings the site takes of it. The summary row names
-// the job and says what it is; the detail row adds the paragraph and the
-// cadence. They are one component because the home page carrying a second,
-// looser list of the same seven jobs is what made the two pages read as two
-// different sites.
-//
-// Both readings stack on a phone: the code and the cadence share the top line,
-// the name sits under them, and the columns of the wide row become the order of
-// the stack. The wrappers that hold that stack together dissolve at the break
-// with `contents`, so no field is written twice.
-
+// Used for both the short and the detailed service lists. On phones the columns
+// stack; md:contents removes the wrappers at the breakpoint, so nothing renders twice.
 const ROW =
   "flex flex-col gap-2 py-5 md:flex-row md:items-start md:gap-6 md:py-6";
 
-// The code and the cadence are one line on a phone and two columns at either
-// end of the row once it opens out.
 const TOP_LINE = "flex items-center justify-between gap-4 md:contents";
 
 function ServiceRow({ service, detailed = false, className = "" }) {
@@ -31,8 +20,6 @@ function ServiceRow({ service, detailed = false, className = "" }) {
           >
             {service.code}
           </span>
-          {/* The cadence has no column of its own on the summary row, so on a
-              wide screen it is simply not drawn there. */}
           <span
             className={`font-body text-micro text-muted ${
               detailed

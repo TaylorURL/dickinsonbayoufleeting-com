@@ -3,14 +3,8 @@ import Film, { PLATE_FILM } from "../ui/Film";
 import { rise } from "../ui/Reveal";
 import { Container, Eyebrow } from "../ui/Layout";
 
-// The header every route but Home opens on: the channel footage under the same
-// wash the hero reads through, and the page's own name over it.
-//
-// The copy is centred in the plate rather than pushed to one edge, so a plate
-// carrying two buttons starts its breadcrumb higher than one carrying none and
-// both read as the same header. Top-aligning leaves the pages with no actions -
-// Privacy, Terms - with a hundred and twenty pixels of empty film under the
-// lede.
+// Content is centered, not top-aligned, so pages with no buttons don't leave
+// empty film under the text.
 function PagePlate({ eyebrow, title, subtitle, children }) {
   return (
     <section
@@ -24,8 +18,7 @@ function PagePlate({ eyebrow, title, subtitle, children }) {
         <span className="absolute inset-0 bg-plate-scrim" />
       </div>
 
-      {/* Each block names the slot the route placeholder holds for it, so the
-          two are measured against each other rather than by eye. */}
+      {/* data-slot matches each block to its RouteFallback placeholder. */}
       <Container className="relative flex flex-col items-start gap-4 md:gap-5">
         <Breadcrumbs data-slot="crumbs" />
         {eyebrow ? (
