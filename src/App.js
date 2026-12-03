@@ -17,11 +17,8 @@ import RouteBoundary, {
   clearChunkReloadFlag,
 } from "./components/shell/RouteBoundary";
 import HomeView from "./views/home/HomeView";
-import {
-  RouterProvider,
-  useRouter,
-  normalisePath,
-} from "./context/routes/RouterContext";
+import { RouterProvider, normalisePath } from "./context/routes/RouterContext";
+import { useRouter } from "./hooks/routes/useRouter";
 import { findRoute } from "./constants/routes/RouteConstants";
 import { MAIN_ID } from "./constants/landmarks/LandmarkConstants";
 import { submitInquiry } from "./services/inquiries/InquiryFormService";
@@ -30,7 +27,7 @@ import {
   PHONE_NUMBER,
   telHref,
 } from "./constants/contact/PhoneNumberConstants";
-import { PhoneIcon } from "./components/ui/Icons";
+import { PhoneIcon } from "./components/ui/PhoneIcon";
 import { useClickRipple } from "./hooks/effects/useClickRipple";
 import { useSearchShortcut } from "./hooks/search/useSearchShortcut";
 

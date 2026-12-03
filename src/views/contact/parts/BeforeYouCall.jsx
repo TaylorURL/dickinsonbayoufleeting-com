@@ -1,4 +1,6 @@
-import { CODE, Container, MICRO, Section } from "../../../components/ui/Layout";
+import { CODE, MICRO } from "../../../constants/ui/LayoutConstants";
+import { Container } from "../../../components/ui/Container";
+import { Section } from "../../../components/ui/Section";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 
 const LEASE_STEPS = [

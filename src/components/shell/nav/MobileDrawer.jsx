@@ -7,8 +7,8 @@ import {
 import { Link } from "../../routes/Link";
 import { normalisePath } from "../../../context/routes/RouterContext";
 import Button from "../../ui/Button";
-import { SearchIcon } from "../../ui/Icons";
-import { useDialog } from "../../ui/Dialog";
+import { SearchIcon } from "../../ui/SearchIcon";
+import { useDialog } from "../../../hooks/ui/useDialog";
 
 // Long enough for the change from hidden to visible to apply.
 const OPEN_SETTLE_MS = 40;

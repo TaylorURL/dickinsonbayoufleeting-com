@@ -1,13 +1,12 @@
 import {
   createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
 } from "react";
 
-const RouterContext = createContext(null);
+export const RouterContext = createContext(null);
 
 function readLocation() {
   if (typeof window === "undefined") {
@@ -134,12 +133,6 @@ export function RouterProvider({ children, path: initialPath }) {
   return (
     <RouterContext.Provider value={value}>{children}</RouterContext.Provider>
   );
-}
-
-export function useRouter() {
-  const ctx = useContext(RouterContext);
-  if (!ctx) throw new Error("useRouter must be used within RouterProvider");
-  return ctx;
 }
 
 export function normalisePath(p) {

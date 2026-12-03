@@ -1,4 +1,6 @@
-import { BAND, Container, Section } from "../ui/Layout";
+import { BAND } from "../../constants/ui/LayoutConstants";
+import { Container } from "../ui/Container";
+import { Section } from "../ui/Section";
 import { Stagger, staggerChild } from "../ui/Reveal";
 
 // Text is capped at 640px: lines much longer make readers lose their place.

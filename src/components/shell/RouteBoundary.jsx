@@ -4,7 +4,8 @@ import {
   telHref,
 } from "../../constants/contact/PhoneNumberConstants";
 import Button from "../ui/Button";
-import { Container, Eyebrow } from "../ui/Layout";
+import { Container } from "../ui/Container";
+import { Eyebrow } from "../ui/Eyebrow";
 
 // A deploy can replace the route files while a tab is open, so the next route
 // fails to load. One reload fetches the new names; the flag stops a reload loop.

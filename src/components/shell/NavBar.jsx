@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { NAV_LINKS } from "../../constants/navigation/NavLinkConstants";
 import { openInquiry } from "../../services/inquiries/InquiryOpenService";
 import { useScrolled } from "../../hooks/scroll/useScrolled";
-import { useRouter, normalisePath } from "../../context/routes/RouterContext";
+import { useRouter } from "../../hooks/routes/useRouter";
+import { normalisePath } from "../../context/routes/RouterContext";
 import { Link } from "../routes/Link";
 import {
   PHONE_NUMBER,
@@ -10,7 +11,7 @@ import {
 } from "../../constants/contact/PhoneNumberConstants";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
-import { PhoneIcon } from "../ui/Icons";
+import { PhoneIcon } from "../ui/PhoneIcon";
 import MobileDrawer from "./nav/MobileDrawer";
 import NavMenuPanel from "./nav/NavMenuPanel";
 import UtilityStrip from "./nav/UtilityStrip";

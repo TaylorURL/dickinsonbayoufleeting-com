@@ -1,5 +1,7 @@
 import { SERVICES } from "../../../constants/services/ServiceConstants";
-import { Container, Section, SectionHead } from "../../../components/ui/Layout";
+import { Container } from "../../../components/ui/Container";
+import { Section } from "../../../components/ui/Section";
+import { SectionHead } from "../../../components/ui/SectionHead";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 import ServiceRow from "../../../components/services/ServiceRow";
 

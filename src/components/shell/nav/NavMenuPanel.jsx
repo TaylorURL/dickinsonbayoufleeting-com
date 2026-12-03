@@ -3,7 +3,8 @@ import {
   telHref,
 } from "../../../constants/contact/PhoneNumberConstants";
 import { Link } from "../../routes/Link";
-import { ArrowRightIcon, PhoneIcon } from "../../ui/Icons";
+import { ArrowRightIcon } from "../../ui/ArrowRightIcon";
+import { PhoneIcon } from "../../ui/PhoneIcon";
 import {
   CHROME_ROW,
   PANEL_HEADING,

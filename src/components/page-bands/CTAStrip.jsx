@@ -3,7 +3,9 @@ import {
   telHref,
 } from "../../constants/contact/PhoneNumberConstants";
 import Button from "../ui/Button";
-import { Container, MICRO, Section } from "../ui/Layout";
+import { Container } from "../ui/Container";
+import { MICRO } from "../../constants/ui/LayoutConstants";
+import { Section } from "../ui/Section";
 import { Reveal } from "../ui/Reveal";
 
 function CTAStrip({

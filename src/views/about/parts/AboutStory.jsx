@@ -3,7 +3,9 @@ import {
   ABOUT_TIMELINE,
   ABOUT_VALUES,
 } from "../../../constants/about/AboutConstants";
-import { CODE, Container, Section } from "../../../components/ui/Layout";
+import { CODE } from "../../../constants/ui/LayoutConstants";
+import { Container } from "../../../components/ui/Container";
+import { Section } from "../../../components/ui/Section";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 
 function Story() {

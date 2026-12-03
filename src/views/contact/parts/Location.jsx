@@ -7,13 +7,10 @@ import {
 } from "../../../constants/contact/PhoneNumberConstants";
 import { openInquiry } from "../../../services/inquiries/InquiryOpenService";
 import Button from "../../../components/ui/Button";
-import {
-  CODE,
-  Container,
-  MICRO,
-  Section,
-  SectionHead,
-} from "../../../components/ui/Layout";
+import { CODE, MICRO } from "../../../constants/ui/LayoutConstants";
+import { Container } from "../../../components/ui/Container";
+import { Section } from "../../../components/ui/Section";
+import { SectionHead } from "../../../components/ui/SectionHead";
 import { Reveal } from "../../../components/ui/Reveal";
 
 // Map iframes are heavy: mount them just before the section scrolls into view,

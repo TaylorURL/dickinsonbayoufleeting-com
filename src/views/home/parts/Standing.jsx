@@ -1,4 +1,5 @@
-import { Container, Section } from "../../../components/ui/Layout";
+import { Container } from "../../../components/ui/Container";
+import { Section } from "../../../components/ui/Section";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 
 const CLAIMS = [

@@ -3,7 +3,9 @@ import {
   FACILITY_SPEC_ROWS,
 } from "../../../constants/facilities/FacilityConstants";
 import Button from "../../../components/ui/Button";
-import { CODE, Container, MICRO, Section } from "../../../components/ui/Layout";
+import { CODE, MICRO } from "../../../constants/ui/LayoutConstants";
+import { Container } from "../../../components/ui/Container";
+import { Section } from "../../../components/ui/Section";
 import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
 import LeaseCard, {
   IncludedItem,
