@@ -1,15 +1,7 @@
 import { SITE_ORIGIN } from "../site/SiteConstants";
 
-// The public pages, and the head each one carries. The head lives here rather
-// than in the view because the build has to reach it: one document is stamped
-// per route before any of the views run, and a title that only the view knows
-// is a title a crawler that executes nothing never sees.
-//
-// The canonical is built from the path rather than typed beside it, so the
-// origin is stated once and a route cannot end up claiming another route's
-// URL. Nothing carries an openGraph block: the share tags fall back to the
-// title and the description, and stating them a second time is two strings to
-// keep in step for no second reading.
+// Each route's head lives here, not in its view, because the build stamps every
+// page's head before any view runs.
 function route({ path, title, description, ...rest }) {
   return {
     path,
@@ -31,9 +23,7 @@ export const ROUTES = [
     description:
       "Five-acre gated waterfront yards, long-term lease: Dickinson on Galveston Bay, Freeport on the GIWW. Bulkhead frontage, shore crew on site, from $4,100 a month.",
   }),
-  // actions: the header carries a row of buttons under its lede. The route
-  // placeholder reserves that row from here, so it holds the same box the
-  // header will and nothing moves when the chunk lands.
+  // actions: the header has a row of buttons; RouteFallback reserves room for it.
   route({
     path: "/services",
     label: "Services",
@@ -78,13 +68,10 @@ export const ROUTES = [
   }),
 ];
 
-// Each route's head, by the id the view knows itself as, so a view asks for
-// its own head rather than searching the table for itself.
 export const ROUTE_META = Object.fromEntries(ROUTES.map((r) => [r.id, r.meta]));
 
-// Unknown paths serve this same app: vercel.json answers them with a 404
-// status, and the noindex covers any host that rewrites them to 200 instead.
-// The null canonical keeps a miss from claiming the home page's URL.
+// Unknown paths get a 404 from vercel.json; noindex covers hosts that answer
+// 200 instead. A null canonical keeps a miss from claiming the home page's URL.
 export const NOT_FOUND_META = {
   title: "Page Not Found | Dickinson Bayou Fleeting",
   description:

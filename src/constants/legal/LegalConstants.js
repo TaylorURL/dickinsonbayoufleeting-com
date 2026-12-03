@@ -1,11 +1,5 @@
-// The two legal pages read from here so the pages themselves stay layout and
-// the wording stays in one place. Every claim below describes something the
-// site actually does: the form posts to the inquiry endpoint, the traffic and
-// error scripts are in index.html, the Google tag and its three conversions
-// are in app/tracking, and the maps are Google embeds. A claim here that the
-// code stops making is a false statement on a live legal page, so the two
-// move together.
-
+// Every claim here describes what the site really does (the form, the traffic
+// and error scripts, Google tracking, map embeds). Change it when that code changes.
 export const PRIVACY_UPDATED = "September 2026";
 
 export const PRIVACY_SECTIONS = [

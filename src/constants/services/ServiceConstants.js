@@ -1,5 +1,4 @@
-// Shared by the Services page and the Home teaser, so edits here land in
-// both places.
+// Used by both the Services page and the Home teaser.
 export const SERVICES = [
   {
     id: "fleeting",

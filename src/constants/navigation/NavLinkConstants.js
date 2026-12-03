@@ -1,21 +1,7 @@
 import { FACILITIES } from "../facilities/FacilityConstants";
 
-// Routes and the section anchors inside them, not the Home page's own in-page
-// anchors, which the scroll rail owns separately.
-//
-// An entry with `groups` opens a panel. The two that do are the parts of the
-// site with real depth behind one word: seven services and two yards, none of
-// which a visitor could reach without first landing on the page that lists
-// them.
-//
-// The groups are the panel's structure rather than a decoration on it. A
-// visitor reads three headings and knows which column is theirs before reading
-// a single destination, which a flat column of seven cannot do. The headings
-// are where the work goes, so none of them holds a single item: a category of
-// one is a grouping that was invented rather than found.
-//
-// The hints here are written for the panel, where a destination gets one line.
-// The full summaries belong on the services page, which has a column for them.
+// An entry with `groups` opens a panel. Don't make a group of one item. Hints
+// are one line, sized for the panel.
 export const NAV_LINKS = [
   {
     label: "Services",

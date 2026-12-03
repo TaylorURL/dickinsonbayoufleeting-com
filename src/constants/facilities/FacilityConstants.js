@@ -1,26 +1,14 @@
 import { PHONE_NUMBER } from "../contact/PhoneNumberConstants";
 
-// The two yards, and every reading the site takes of them. The chart, the
-// spec sheet, the hero console, the footer and the structured data the build
-// stamps into the document all measure from this, so a yard's rate, its
-// address or its position is stated once.
-//
-// Three of what a lease carries is the same at both yards, and it is written
-// the same way twice rather than reworded to look like two different offers.
-// The fourth line is the one that differs, because the reach is what actually
-// decides which yard an operator wants.
-
-// A street address is one line to a reader and four fields to a search engine,
-// so the parts are held and the line is assembled from them. Written out twice
-// instead, the page and the structured data end up at two addresses.
+// Both yards. The pages and the build's structured data all read from here, so
+// each rate, address and position is written once.
+// Stored as parts because search engines read the parts; the page shows one line.
 function addressLine({ street, city, state, postalCode }) {
   return `${street}, ${city}, ${state} ${postalCode}`;
 }
 
-// What a reader sees, worked out from the same pair the structured data
-// carries, so the printed position and the position Google reads cannot
-// disagree. Both yards are north of the equator and west of the meridian, so
-// the hemispheres are written rather than held.
+// Built from the same lat/lng as the structured data so the two can't disagree.
+// Both yards are north and west, so N and W are fixed.
 function positionLine(lat, lng) {
   return `${lat.toFixed(3)}° N · ${Math.abs(lng).toFixed(3)}° W`;
 }
@@ -76,8 +64,6 @@ const YARDS = [
   },
 ];
 
-// Both yards answer on the office line, so the number is attached here rather
-// than typed into each record.
 export const FACILITIES = YARDS.map((yard) => ({
   ...yard,
   phone: PHONE_NUMBER,
@@ -85,11 +71,8 @@ export const FACILITIES = YARDS.map((yard) => ({
   coord: positionLine(yard.lat, yard.lng),
 }));
 
-// The particulars a spec sheet states, in the order somebody comparing two
-// yards asks for them, each row reading its value off the record rather than
-// holding a second copy of it. The chart's sheet and the rate table are both
-// set from this, so the two cannot end up describing different things. The
-// rate is not among them: each of the two states it in a shape of its own.
+// The chart's spec sheet and the rate table both use these rows, so they always
+// match. The rate is left out because each shows it differently.
 export const FACILITY_SPEC_ROWS = [
   { label: "Waterway", read: (f) => f.waterway },
   { label: "Reaches", read: (f) => f.reach },
