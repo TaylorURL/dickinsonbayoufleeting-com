@@ -2,30 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * The token block. It is the only place a colour is stated, which is what lets
- * one utility carry both modes: `bg-bg` compiles to var(--color-bg), and the
- * surface an element sits inside decides which mode's --color-bg that is.
- *
- * Two keys reach the same declarations: [data-theme] on the document sets the
- * whole page, and [data-surface] on any wrapper sets one band inside it.
- * Either way the tokens cascade to the descendants, so components never need a
- * per-mode fork of their own. Two modes are carried in full - dark and light -
- * and every token resolves in both.
- *
- * The palette carries no hue anywhere. Action is the strongest ink the band
- * has: white on hull, black on foam. A band that needs to sit between two of
- * its own mode without a rule takes surface/sunken, which is the same variable
- * in both modes rather than a third theme.
- */
+/* The only place a color is set. [data-theme] sets the page and [data-surface]
+ * one band; every token resolves in both modes, so components never fork. */
 @layer components {
-  /*
-   * The hover arrow. At rest only the head is drawn; the shaft fades up behind
-   * it as the head travels to where an arrow's point belongs, so the mark grows
-   * into an arrow rather than sliding across as one. Both halves read
-   * --arrow-live, which is set by whatever the pointer or the keyboard actually
-   * landed on, so a row can drive the arrow inside it.
-   */
+  /* Both halves read --arrow-live, so a row can drive the arrow inside it. */
   .arrow-shaft {
     opacity: var(--arrow-live, 0);
     transition: opacity var(--arrow-duration) var(--arrow-curve);
@@ -36,29 +16,21 @@
     transition: transform var(--arrow-duration) var(--arrow-curve);
   }
 
-  /* The ring that leaves the pointer on a click. A circle rather than a
-   * rounded box, which is why the shape is stated here with the other drawn
-   * decorations rather than as a corner-radius utility in the script that
-   * makes the element: the radius scale describes corners, and this has none. */
   .click-ripple {
     border-radius: 50%;
   }
 
-  /* The grade every frame of footage wears, held on the element rather than
-   * baked into the file, so a colour master can be dropped in behind it. It is
-   * one declaration because the plate and the hero are the same picture at two
-   * sizes and a second copy is a second thing to keep in step. */
+  /* The grade sits on the element, not in the file, so a color master can be
+ * swapped in. Hero and plate show the same footage, so they share it. */
   .film-grade {
     filter: grayscale(1) brightness(0.88) contrast(1.24);
   }
 
-  /* The same grade for footage shot in daylight, taken down until it sits
-   * where the dusk clip already does. */
+  /* Daylight footage, darkened to match the dusk clip. */
   .film-grade-day {
     filter: grayscale(1) brightness(0.5) contrast(1.16);
   }
 
-  /* The finished arrow, drawn rather than assembled. */
   @media (prefers-reduced-motion: reduce) {
     .arrow-shaft {
       opacity: 1;
@@ -71,11 +43,7 @@
 }
 
 @layer base {
-  /*
-   * Primitives. The raw palette, named for the ink rather than the job it
-   * does, so a role can be repointed without renaming a colour. Nothing
-   * outside this block references one directly.
-   */
+  /* Raw palette. Only the role tokens below may reference these. */
   :root {
     /* Hull - the black the dark bands are cut from. */
     --hull-975: #000000;
@@ -90,8 +58,7 @@
     --foam-150: #ebebeb;
     --foam-200: #e2e2e2;
 
-    /* Signal - the action, carried by ink against its ground rather than by a
-     * hue. White where the band is black, black where the band is paper. */
+    /* Signal - the action color: white on dark bands, black on light ones. */
     --signal-800: #0a0a0a;
     --signal-750: #000000;
     --signal-700: #171717;
@@ -118,43 +85,30 @@
     --graphite-600: #525252;
     --graphite-400: #6b6b6b;
 
-    /* State reads by weight, marker and rule rather than by hue, so danger is
-     * simply the strongest ink the band has rather than a second colour. */
+    /* State shows by weight and marker, not hue, so danger is the strongest ink. */
     --flare-600: #0a0a0a;
     --flare-400: #ffffff;
     --flare-350: #ffffff;
   }
 
-  /*
-   * Geometry and measure. These do not fork per mode, so they are stated once
-   * and read by the Tailwind config rather than by components.
-   *
-   * The values here are the phone's. One breakpoint hands over the desktop set
-   * further down, and it is the only one: 900 is where the utility strip
-   * appears, the bar keeps its destinations in a row, band padding steps up and
-   * the mobile type styles hand over. Anything measured off the chrome follows
-   * without a second breakpoint of its own.
-   */
+  /* Geometry, the same in both modes and read by the Tailwind config. These are
+ * phone values; 900px is the only breakpoint, further down. */
   :root {
     --container-max: 1280px;
-    /* The column gutter of the twelve-column grid every head and band is set
-     * on. The page gutter is --gutter; this is the gap between columns. */
+    /* The gap between grid columns; --gutter is the page edge. */
     --grid-gutter: 24px;
 
     --gutter: 20px;
     --band-pad: 64px;
     --nav-bar: 56px;
-    /* The strip above the bar is drawn only where the bar keeps its
-     * destinations in a row. Below that it is not rendered and its height is
-     * zero, so the chrome measures the same way at both widths. */
+    /* Zero below 900px, where the strip isn't drawn. */
     --nav-strip: 0px;
     --plate-hero: 560px;
     --plate-page: 300px;
 
     --chrome-height: calc(var(--nav-bar) + var(--nav-strip));
     --anchor-offset: calc(var(--chrome-height) + 32px);
-    /* A plate is under a bar that floats over it, so its top padding is the
-     * chrome plus the clearance the design draws below it. */
+    /* The bar floats over the plate, so the plate's top padding clears it. */
     --plate-pad-top: calc(var(--chrome-height) + 44px);
 
     --control-lg: 48px;
@@ -169,8 +123,7 @@
     --map-height: 280px;
     --map-height-sm: 240px;
 
-    /* The index and code columns the register, the legal body and the search
-     * palette still measure a gutter from rather than reading off a track. */
+    /* Fixed columns the register, legal body and search palette still measure from. */
     --col-index: 60px;
     --col-index-wide: 80px;
     --col-code: 140px;
@@ -181,12 +134,9 @@
     --arrow-duration: 300ms;
     --arrow-curve: cubic-bezier(0.25, 1, 0.5, 1);
 
-    /* A field sets its own tracking rather than inheriting whatever the band
-     * around it is set in, because what is typed into one is read back a
-     * character at a time. */
+    /* Fields set their own tracking: typed text is read back a character at a time. */
     --tracking-field: 0em;
 
-    /* The focus ring, shaped once so every control wears the same one. */
     --ring-focus:
       0 0 0 1px var(--color-bg), 0 0 0 3px var(--color-highlight-ring);
   }
@@ -205,9 +155,7 @@
     --color-highlight-hover: var(--mist-200);
     --color-highlight-ring: rgba(255, 255, 255, 0.36);
 
-    /* One rule weight separates and one divides. A third weight between them
-     * is what made the yard chart, the register and the footer rule at three
-     * different strengths with no reason a reader could name. */
+    /* Only two rule weights: one separates, one divides. */
     --color-border: rgba(255, 255, 255, 0.14);
     --color-border-strong: rgba(255, 255, 255, 0.28);
     --color-field-border: rgba(255, 255, 255, 0.4);
@@ -226,7 +174,6 @@
 
     --color-overlay-scrim: rgba(0, 0, 0, 0.86);
 
-    /* Depth comes from absence of light, so these stay minimal. */
     --shadow-lg:
       0 0 0 1px rgba(255, 255, 255, 0.09), 0 30px 70px -12px rgba(0, 0, 0, 0.85);
 
@@ -235,8 +182,7 @@
       0 5px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
-  /* Light. Action darkens here - the dark-mode value fails AA contrast against
-   * foam paper. */
+  /* Light. Action darkens here: the dark value fails AA contrast on foam. */
   [data-surface="light"],
   [data-theme="light"] {
     --color-app-bg: var(--foam-050);
@@ -273,10 +219,8 @@
       0 15px 40px -2px rgba(0, 0, 0, 0.1), 0 5px 20px -2px rgba(0, 0, 0, 0.06);
   }
 
-  /* The film reads through the same wash on the hero and on every inner plate,
-   * in both modes, so no plate can be graded differently from another. It is a
-   * flat fill rather than a gradient: a gradient over footage moves the
-   * headline's contrast around as the picture under it changes. */
+  /* One flat wash on every plate in both modes. A gradient over footage would
+ * shift the headline's contrast as the picture changes. */
   :root {
     --color-plate-scrim: rgba(0, 0, 0, 0.58);
   }
@@ -293,10 +237,7 @@
     }
   }
 
-  /* Each surface paints its own ground rather than letting the page colour
-   * through, so a surface nested inside another renders as its own band. Two
-   * bands of the same mode meet on a rule the upper one draws along its top
-   * edge; two of different modes meet on the colour change alone. */
+  /* Each surface paints its own ground, so a nested surface renders as its own band. */
   [data-surface],
   [data-theme] {
     background-color: var(--color-bg);
@@ -312,18 +253,14 @@
     overflow-x: clip;
   }
 
-  /* The call bar is pinned to the bottom edge on a handset, so the document
-   * reserves its height rather than a wrapper inside it. A browser measures
-   * the end of the page against the document, and a wrapper the bar is not
-   * inside is not what it reads. */
+  /* Reserved on body, not a wrapper: the browser measures the page end against
+ * the document. */
   @media (max-width: 899.98px) {
     body {
       padding-bottom: calc(var(--control-lg) + env(safe-area-inset-bottom));
     }
   }
 
-  /* Anything the page can jump to clears the bar that would otherwise cover
-   * it. */
   [id] {
     scroll-margin-top: var(--anchor-offset);
   }
@@ -343,9 +280,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Balance evens the rag on a two- or three-line heading; anywhere is the
-   * backstop for the unbroken strings this trade produces - port names,
-   * coordinates, waterway abbreviations. */
+  /* anywhere lets long port names and coordinates break. */
   h1,
   h2,
   h3,
@@ -356,8 +291,7 @@
     text-transform: uppercase;
     text-wrap: balance;
     overflow-wrap: anywhere;
-    /* A grid or flex child refuses to shrink past its longest word without
-     * this, so the break the line above allows never gets the chance. */
+    /* Lets a grid or flex child shrink past its longest word, so the break works. */
     min-width: 0;
   }
 
@@ -365,17 +299,11 @@
     text-wrap: pretty;
   }
 
-  /* Focus lands on the page landmark programmatically after a route change,
-   * so a screen reader starts at the new page. A ring drawn around the whole
-   * document is noise for everyone who can see it. */
+  /* Focus moves here after a route change; a ring around the whole page is noise. */
   main:focus-visible {
     outline: none;
   }
 
-  /* Every control on the site, ruled once. A pointer that can click something
-   * gets the hand, and the tap loses the delay a browser holds for a possible
-   * double-tap. Spelling this per component is how one control ends up without
-   * it. */
   a[href],
   button,
   summary,
@@ -391,11 +319,8 @@
     cursor: not-allowed;
   }
 
-  /* The floor under every control's own states. Each one dresses its hover,
-   * press and focus itself, and this is what a control that forgot to gets
-   * instead of nothing: the ink lifts under the pointer, the press takes it
-   * down a step, and the focus ring is the same one every other control wears.
-   * A component's own rules sit on top of these and win. */
+  /* Fallback hover, press and focus for any control without its own; component
+ * rules win. */
   a[href]:hover,
   button:not(:disabled):hover,
   summary:hover,
@@ -422,9 +347,7 @@
     box-shadow: var(--ring-focus);
   }
 
-  /* A field is somewhere to type rather than a label with a border, so it takes
-   * a ground of its own in every mode. The utility says the same thing on each
-   * control; this is what holds if one is added without it. */
+  /* Fallback ground for a field added without its utility. */
   input,
   textarea,
   select {
@@ -437,8 +360,8 @@
     color: var(--color-text-on-highlight);
   }
 
-  /* Chrome repaints an autofilled field on its own schedule, and a transition
-   * that never lands is what keeps the field wearing the mode's colours. */
+  /* Chrome repaints autofill on its own; a transition that never ends keeps the
+ * field in the mode's colors. */
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
@@ -458,9 +381,7 @@
     }
   }
 
-  /* Everything the reader has asked to hold still, held still. Not zero: a
-   * zero-length animation is skipped rather than finished, and the end event
-   * some of these depend on never fires. */
+  /* Not zero: a zero-length animation is skipped and its end event never fires. */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

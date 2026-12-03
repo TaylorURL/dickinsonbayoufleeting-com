@@ -1,22 +1,5 @@
-/* The three faces, served from this origin.
- *
- * Loading them from a font host puts the first paint behind a DNS lookup, a TLS
- * handshake and a stylesheet on a domain this site does not control. These
- * files ship with the build instead, so the only request between the document
- * and the type is one the app's own server answers.
- *
- * IBM Plex Sans and JetBrains Mono are variable across the weight axis, so each
- * is one file per subset rather than one per weight. Barlow Condensed is static
- * and carries the two weights the headings are set in.
- *
- * Latin and latin-ext are split so a page of English never downloads the
- * accented ranges. */
-
-/* The two faces the first screen sets are declared in the document instead of
- * here, beside the preloads that fetch them, so the browser has both the file
- * and the rule that needs it before this stylesheet has parsed. The accented
- * ranges for the same two families stay below: a page of English never asks
- * for them. */
+/* Self-hosted so first paint doesn't wait on another domain. The latin files of
+ * the two first-screen faces are declared in public/index.html, beside their preloads. */
 
 @font-face {
   font-family: "Barlow Condensed";
@@ -90,18 +73,8 @@
     U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* Metric-matched fallbacks.
- *
- * Each of the three faces swaps in once its file arrives, and the face standing
- * in until then is a system font of a different width and height. Swapping
- * between two faces of different metrics reflows every line the first one set,
- * which is layout shift caused by the loading strategy rather than by the
- * layout.
- *
- * These three rules take a system face and stretch it onto the metrics of the
- * web font it stands in for, so the swap changes the shapes and leaves the box
- * where it was. The percentages are measured from the shipped woff2 files
- * against the local face named in each src, not estimated. */
+/* Fallbacks stretched to each web font's measurements, so the swap doesn't
+ * shift the layout. The percentages are measured from the shipped files. */
 
 @font-face {
   font-family: "Barlow Condensed Fallback";
