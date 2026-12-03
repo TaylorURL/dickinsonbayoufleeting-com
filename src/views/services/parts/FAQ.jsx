@@ -26,7 +26,7 @@ function Mark({ open }) {
   );
 }
 
-function Faq({ surface = "light" }) {
+function FAQ({ surface = "light" }) {
   const [openIndex, setOpenIndex] = useState(0);
   const baseId = useId();
 
@@ -107,4 +107,4 @@ function Faq({ surface = "light" }) {
   );
 }
 
-export default Faq;
+export default FAQ;

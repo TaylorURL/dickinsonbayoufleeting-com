@@ -41,7 +41,7 @@ const AboutView = lazy(() => import("./views/about/AboutView"));
 const ContactView = lazy(() => import("./views/contact/ContactView"));
 const PrivacyView = lazy(() => import("./views/legal/PrivacyView"));
 const TermsView = lazy(() => import("./views/legal/TermsView"));
-const NotFound = lazy(() => import("./views/errors/NotFoundView"));
+const NotFoundView = lazy(() => import("./views/errors/NotFoundView"));
 
 // Probe a few pixels below the nav's live height, so the reading is the band
 // under the nav and never the nav itself.
@@ -87,7 +87,7 @@ function viewFor(path) {
     case "/terms":
       return TermsView;
     default:
-      return NotFound;
+      return NotFoundView;
   }
 }
 

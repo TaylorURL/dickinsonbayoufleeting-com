@@ -1,16 +1,16 @@
 import PagePlate from "../../components/page-bands/PagePlate";
-import CtaStrip from "../../components/page-bands/CTAStrip";
+import CTAStrip from "../../components/page-bands/CTAStrip";
 import { NAV_LINKS } from "../../constants/navigation/NavLinkConstants";
 import { Link } from "../../components/routes/Link";
 import { ArrowRightIcon } from "../../components/ui/Icons";
 import Button from "../../components/ui/Button";
 import { Container, Section, SectionHead } from "../../components/ui/Layout";
 import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../../hooks/seo/useSEOMeta";
+import { useSEOMeta } from "../../hooks/seo/useSEOMeta";
 import { NOT_FOUND_META } from "../../constants/routes/RouteConstants";
 
-function NotFound() {
-  useSeoMeta(NOT_FOUND_META);
+function NotFoundView() {
+  useSEOMeta(NOT_FOUND_META);
   return (
     <main id={MAIN_ID} tabIndex={-1}>
       <PagePlate
@@ -62,7 +62,7 @@ function NotFound() {
         </Container>
       </Section>
 
-      <CtaStrip
+      <CTAStrip
         title="Tell us what you were after."
         body="If a link sent you here, say where it was and we will fix it. The direct line is faster than the form."
       />
@@ -70,4 +70,4 @@ function NotFound() {
   );
 }
 
-export default NotFound;
+export default NotFoundView;

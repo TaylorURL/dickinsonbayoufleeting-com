@@ -6,7 +6,7 @@ import Button from "../ui/Button";
 import { Container, MICRO, Section } from "../ui/Layout";
 import { Reveal } from "../ui/Reveal";
 
-function CtaStrip({
+function CTAStrip({
   title = "Take a yard on a lease.",
   body = "Tell us the footprint you need and the reach your tow runs. We send written lease terms inside one business day, and the line is faster still.",
   primary = { label: "Get Lease Terms", to: "/contact" },
@@ -47,4 +47,4 @@ function CtaStrip({
   );
 }
 
-export default CtaStrip;
+export default CTAStrip;

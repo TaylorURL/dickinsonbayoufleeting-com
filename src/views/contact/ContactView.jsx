@@ -3,11 +3,11 @@ import ContactSection from "./parts/ContactSection";
 import BeforeYouCall from "./parts/BeforeYouCall";
 import Location from "./parts/Location";
 import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../../hooks/seo/useSEOMeta";
+import { useSEOMeta } from "../../hooks/seo/useSEOMeta";
 import { ROUTE_META } from "../../constants/routes/RouteConstants";
 
 function ContactView() {
-  useSeoMeta(ROUTE_META.contact);
+  useSEOMeta(ROUTE_META.contact);
   return (
     <main id={MAIN_ID} tabIndex={-1}>
       <PagePlate

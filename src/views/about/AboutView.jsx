@@ -1,14 +1,14 @@
 import PagePlate from "../../components/page-bands/PagePlate";
 import AboutStory from "./parts/AboutStory";
 import ServiceArea from "./parts/ServiceArea";
-import CtaStrip from "../../components/page-bands/CTAStrip";
+import CTAStrip from "../../components/page-bands/CTAStrip";
 import Button from "../../components/ui/Button";
 import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../../hooks/seo/useSEOMeta";
+import { useSEOMeta } from "../../hooks/seo/useSEOMeta";
 import { ROUTE_META } from "../../constants/routes/RouteConstants";
 
 function AboutView() {
-  useSeoMeta(ROUTE_META.about);
+  useSEOMeta(ROUTE_META.about);
   return (
     <main id={MAIN_ID} tabIndex={-1}>
       <PagePlate
@@ -25,7 +25,7 @@ function AboutView() {
       </PagePlate>
       <AboutStory />
       <ServiceArea />
-      <CtaStrip
+      <CTAStrip
         title="Come and walk the yard."
         body="Operators see either dock before signing anything. Call ahead and we will have the person who works it there to walk it with you."
         primary={{ label: "Book a Yard Walk", to: "/contact" }}

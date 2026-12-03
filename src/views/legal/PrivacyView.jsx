@@ -1,16 +1,16 @@
 import PagePlate from "../../components/page-bands/PagePlate";
 import LegalBody from "../../components/legal/LegalBody";
-import CtaStrip from "../../components/page-bands/CTAStrip";
+import CTAStrip from "../../components/page-bands/CTAStrip";
 import {
   PRIVACY_SECTIONS,
   PRIVACY_UPDATED,
 } from "../../constants/legal/LegalConstants";
 import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../../hooks/seo/useSEOMeta";
+import { useSEOMeta } from "../../hooks/seo/useSEOMeta";
 import { ROUTE_META } from "../../constants/routes/RouteConstants";
 
 function PrivacyView() {
-  useSeoMeta(ROUTE_META.privacy);
+  useSEOMeta(ROUTE_META.privacy);
   return (
     <main id={MAIN_ID} tabIndex={-1}>
       <PagePlate
@@ -24,7 +24,7 @@ function PrivacyView() {
         label="Privacy Policy"
         id="privacy-body"
       />
-      <CtaStrip
+      <CTAStrip
         title="Want something removed?"
         body="Call the direct line and ask. There is no form for this and no ticket queue. Whoever picks up handles it."
         primary={{ label: "Get in Touch", to: "/contact" }}

@@ -18,7 +18,7 @@ function upsertMeta(attr, key, content) {
 }
 
 // One index.html serves every route, so each view rewrites the head for its route.
-export function useSeoMeta(meta) {
+export function useSEOMeta(meta) {
   useEffect(() => {
     const { title, description, canonical, robots, openGraph } = meta;
     const og = openGraph || {};

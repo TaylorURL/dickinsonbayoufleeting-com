@@ -1,16 +1,16 @@
 import PagePlate from "../../components/page-bands/PagePlate";
 import LegalBody from "../../components/legal/LegalBody";
-import CtaStrip from "../../components/page-bands/CTAStrip";
+import CTAStrip from "../../components/page-bands/CTAStrip";
 import {
   TERMS_SECTIONS,
   TERMS_UPDATED,
 } from "../../constants/legal/LegalConstants";
 import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../../hooks/seo/useSEOMeta";
+import { useSEOMeta } from "../../hooks/seo/useSEOMeta";
 import { ROUTE_META } from "../../constants/routes/RouteConstants";
 
 function TermsView() {
-  useSeoMeta(ROUTE_META.terms);
+  useSEOMeta(ROUTE_META.terms);
   return (
     <main id={MAIN_ID} tabIndex={-1}>
       <PagePlate
@@ -24,7 +24,7 @@ function TermsView() {
         label="Terms of Use"
         id="terms-body"
       />
-      <CtaStrip
+      <CTAStrip
         title="Looking for the lease terms?"
         body="Those live in the written agreement for your facility. Call and we will send you the current one."
       />
