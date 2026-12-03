@@ -1,5 +1,5 @@
-// Rules for src, the build scripts and the serverless function. React and accessibility rules come
-// from react-scripts at build time, which reads only src, so the scripts answer to this file alone.
+// Rules for src, scripts and api. react-scripts adds React rules but reads only
+// src, so scripts answer to this file alone.
 
 const react = require("eslint-plugin-react");
 const reactHooks = require("eslint-plugin-react-hooks");

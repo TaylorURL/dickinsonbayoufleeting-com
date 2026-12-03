@@ -135,7 +135,6 @@ export function RouterProvider({ children, path: initialPath }) {
   );
 }
 
-
 export function normalisePath(p) {
   if (!p) return "/";
   if (p.length > 1 && p.endsWith("/")) return p.slice(0, -1);

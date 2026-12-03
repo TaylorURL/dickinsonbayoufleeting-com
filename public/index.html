@@ -26,8 +26,8 @@
     <meta content="en-US" name="language" />
     <meta content="US-TX" name="geo.region" />
     <meta content="Dickinson, Texas" name="geo.placename" />
-    <!-- Filled by scripts/build-jsonld.js from the same records the pages use, so the map position
-         matches the structured data. The dev server shows the placeholder (no postbuild). -->
+    <!-- Filled by scripts/build-jsonld.js from the records the pages use. The
+         dev server shows the placeholder. -->
     <meta content="stamped at build time" name="geo.position" />
     <meta content="stamped at build time" name="ICBM" />
     <meta content="Dickinson Bayou Fleeting" name="author" />
@@ -72,8 +72,8 @@
       name="twitter:image"
     />
     <meta content="Dickinson Bayou Fleeting logo" name="twitter:image:alt" />
-    <!-- Same widths as the bar's picture, so the preloaded file is the one the bar draws. Typed
-         WebP, so a browser that can't read it skips this and fetches the PNG fallback. -->
+    <!-- Same widths as the bar's picture. Typed WebP, so other browsers skip it
+         and fetch the PNG. -->
     <link
       rel="preload"
       as="image"
@@ -97,8 +97,8 @@
       href="/fonts/ibm-plex-sans-latin.woff2"
       crossorigin="anonymous"
     />
-    <!-- No preload for the plate's first frame: home and inner pages open on different frames.
-         The build writes each route's own picture element into its own document instead. -->
+    <!-- No preload for the plate's first frame: pages open on different frames,
+         so the build writes each one. -->
     <link
       href="https://gujgtjqqurildqurpffh.supabase.co"
       rel="preconnect"
@@ -141,8 +141,8 @@
         var endpoint = "https://sunday.tail1f78d7.ts.net/report";
         var site = "Dickinson Bayou Fleeting";
         var sent = 0;
-        // Each error is reported first and swallowed second, so the report is made even if the
-        // suppression fails. Only the browser's own network errors still reach the console.
+        // Report first, swallow second, so the report survives a failed
+        // suppression.
         var loud = false;
         var held = [];
         try {
@@ -152,8 +152,8 @@
             localStorage.removeItem("reporter-console");
           loud = localStorage.getItem("reporter-console") === "1";
         } catch (ignored) {}
-        // Extensions inject scripts into the page. A stack naming only extension scripts is the
-        // visitor's browser; one with a single site frame is the site's.
+        // A stack naming only extension scripts is the visitor's browser; one
+        // site frame makes it the site's.
         function extensionOnly(stack) {
           var schemes = String(stack || "").match(/[a-z][a-z0-9+.-]*:\/\//gi);
           if (!schemes) return false;
@@ -163,8 +163,8 @@
           }
           return true;
         }
-        // A failed fetch from the page logs to the console; the same request from a worker does not,
-        // so reports go through a worker while the page is alive.
+        // Page fetches log their failures to the console; worker fetches don't,
+        // so reports use a worker.
         var unloading = false;
         var worker = null;
         var workerFailed = false;
@@ -268,8 +268,8 @@
           }
           return parts.join(" ");
         }
-        // Media torn down mid-load or handed an unsupported codec fires this with nothing actionable.
-        // A missing file still shows as a 404 through the fetch wrapper below.
+        // Torn-down media and bad codecs fire this with nothing to act on.
+        // Missing files still show as 404s.
         var MEDIA_LIFECYCLE_TAGS = {
           SOURCE: 1,
           VIDEO: 1,
@@ -277,8 +277,8 @@
           TRACK: 1,
           PICTURE: 1,
         };
-        // A declined preload hint fires the same error as a failed fetch. @font-face asks for the
-        // faces again and reports its own failure, so a dropped hint costs nothing.
+        // A declined preload fires this too. @font-face fetches the faces again
+        // and reports its own failure.
         var SPECULATIVE_LINK_RELS = {
           preload: 1,
           modulepreload: 1,
@@ -295,8 +295,8 @@
           }
           return false;
         }
-        // ResizeObserver loop overflow: the browser skips a frame to recover. No error object or stack,
-        // and third-party scripts can trip it too, so there is nothing to act on.
+        // ResizeObserver loop overflow: no error object or stack, and
+        // third-party scripts trip it too.
         function isBenignBrowserWarning(message) {
           var text = String(message || "");
           return (
@@ -306,8 +306,8 @@
             ) === 0
           );
         }
-        // A built file failed three times. Reload the document once per page if the server answers at all
-        // (offline keeps the page); a repeat failure on the same page soon after stands and reports.
+        // A built file failed three times: reload once per page if the server
+        // answers; a quick repeat reports.
         var RECOVERED = "reporter-recovered";
         var LOOP_WINDOW = 30000;
         var reloading = false;
@@ -354,8 +354,8 @@
           };
           probe.send();
         }
-        // Pages are prerendered, so a dropped stylesheet leaves the whole screen unstyled with no way
-        // back. It is retried twice more over a widening gap, like the entry bundle.
+        // A dropped stylesheet leaves a prerendered page unstyled, so it is
+        // retried twice over a widening gap.
         var sheetTries = {};
         function retryStylesheet(href) {
           if (!href || href.indexOf(location.origin + "/") !== 0) return false;
@@ -384,13 +384,13 @@
               .indexOf("stylesheet") > -1
           );
         }
-        // Report currentSrc, the file actually requested: src is only the last srcset candidate. It is
-        // empty on links, scripts and images that never chose, so src stays as the fallback.
+        // Report currentSrc, the file actually fetched; src is only the last
+        // candidate. Falls back to src.
         function loadedFrom(target) {
           return target.currentSrc || target.src || target.href || "";
         }
-        // A dropped wordmark or hero frame never retries on its own, so it is asked for twice more on a
-        // detached image; the element's candidates are cleared first or it reselects the failed source.
+        // A lost wordmark or hero frame is retried twice on a detached image;
+        // clear candidates before reuse.
         var imageTries = {};
         function retryImage(target) {
           var url = loadedFrom(target);
@@ -430,8 +430,8 @@
               ) {
                 if (MEDIA_LIFECYCLE_TAGS[event.target.tagName]) return;
                 if (isSpeculativeLink(event.target)) return;
-                // Already being retried; that retry reports if every attempt fails, and a recovered
-                // request costs the reader nothing.
+                // Already being retried; that retry reports if every attempt
+                // fails, and a recovered request costs the reader nothing.
                 if (
                   event.target.hasAttribute &&
                   event.target.hasAttribute("data-retrying")
@@ -477,8 +477,8 @@
             if (!loud) event.preventDefault();
           }
         });
-        // Library messages here are meant for the site's maintainer, not the reader, so they go
-        // to the Pi instead of the console.
+        // Library messages here are meant for the site's maintainer, not the
+        // reader, so they go to the Pi instead of the console.
         ["error", "warn", "trace"].forEach(function (level) {
           var original = console[level];
           console[level] = function () {
@@ -523,8 +523,8 @@
         }
       })();
     </script>
-    <!-- Traffic analytics. The site key is public by design; the collector accepts it only from this
-         site's origins. Attached after load to keep it out of the interaction metrics. -->
+    <!-- Analytics. The site key is public; the collector accepts it only from
+         this site. Loaded after load. -->
     <script>
       window.addEventListener("load", function () {
         var tracker = document.createElement("script");
@@ -551,8 +551,8 @@
       inquiries. Please enable JavaScript to view the full site.
     </noscript>
     <div id="root"></div>
-    <!-- The Schema.org graph, written below by scripts/build-jsonld.js from the same facility
-         records the pages render. Empty on the dev server, which runs no postbuild. -->
+    <!-- Schema.org graph, written by scripts/build-jsonld.js from the facility
+         records. Empty in dev. -->
     <script type="application/ld+json">
       {}
     </script>

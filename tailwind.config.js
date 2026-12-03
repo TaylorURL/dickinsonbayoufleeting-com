@@ -1,10 +1,10 @@
-// Every colour, step and layer the site uses is a key here. Colours resolve to custom properties,
-// so the surface an element sits on picks the mode and no component forks per mode.
+// Colours resolve to custom properties, so the surface an element sits on picks
+// the mode.
 
 const colour = (token) => `var(--color-${token})`;
 
-// Durations in one table so animations and transitions stay on the same clock. quick: colour
-// under the pointer; settle: a control changing state; reveal: a band arriving; step: stagger gap.
+// quick: colour under the pointer; settle: a control changing state; reveal: a
+// band arriving; step: stagger.
 const DURATION = { quick: 150, settle: 300, step: 80, reveal: 320 };
 
 const CURVE = {
@@ -17,8 +17,8 @@ const CURVE = {
 
 const ms = (n) => `${n}ms`;
 
-// A stagger is capped at six: past that the delay outlasts the entrance. Animations can't read
-// transition-delay, so these steps feed both delay utilities and named animations.
+// Staggers cap at six. Animations can't read transition-delay, so these feed
+// delays and animations.
 const STEPS = [1, 2, 3, 4, 5, 6];
 
 const stagger = Object.fromEntries(
@@ -39,8 +39,8 @@ const rise = Object.fromEntries(
 // and a second copy of the string is a second thing to keep in step.
 const arriveNow = `arrive ${ms(DURATION.settle)} ${CURVE.settle} both`;
 
-// One style per utility, each setting size, leading, tracking and weight (family comes from
-// font-*). The -mobile pairs hand over at 900, not clamps, so every screen shares one rhythm.
+// Each style sets size, leading, tracking and weight. -mobile pairs hand over
+// at 900 instead of clamps.
 const TYPE = {
   // Condensed, uppercase. The display faces are Bold throughout except h5.
   hero: ["4.75rem", "72px", "-0.01em", "700"],
@@ -83,12 +83,12 @@ const fontSize = Object.fromEntries(
 
 module.exports = {
   content: ["./src/**/*.{js,jsx}", "./public/index.html"],
-  // Touch screens keep a tapped control in its hover state, so hover only applies on a pointer
-  // that can really hover.
+  // Touch screens keep a tapped control in its hover state, so hover only
+  // applies on a pointer that can really hover.
   future: { hoverOnlyWhenSupported: true },
   theme: {
-    // Replaces Tailwind's palette outright, so a literal like `bg-slate-800` can't bypass the
-    // theme modes.
+    // Replaces Tailwind's palette outright, so a literal like `bg-slate-800`
+    // can't bypass the theme modes.
     colors: {
       transparent: "transparent",
       current: "currentColor",
@@ -97,8 +97,8 @@ module.exports = {
       "bg-deep": colour("bg-deep"),
       surface: colour("surface"),
 
-      // The action colour: the strongest ink the band has. Use it once per band, or it stops
-      // meaning anything.
+      // The action colour: the strongest ink the band has. Use it once per
+      // band, or it stops meaning anything.
       highlight: colour("highlight"),
       "highlight-hover": colour("highlight-hover"),
       "highlight-ring": colour("highlight-ring"),
@@ -107,8 +107,8 @@ module.exports = {
       border: colour("border"),
       "border-strong": colour("border-strong"),
       "field-border": colour("field-border"),
-      // The well a field sits in. Kept separate from bg-deep because a field's contrast with its host
-      // is a different question from how dark the hull is.
+      // The well a field sits in; separate from bg-deep, which sets how dark
+      // the hull is.
       "field-surface": colour("field-surface"),
 
       primary: colour("text-primary"),
@@ -127,8 +127,8 @@ module.exports = {
       "plate-scrim": colour("plate-scrim"),
     },
 
-    // Bands and plates are square. Fields and buttons take sm, cards and the dialog md, chips xs.
-    // The click ripple sets its own circle radius.
+    // Bands and plates are square. Fields and buttons take sm, cards and the
+    // dialog md, chips xs. The click ripple sets its own circle radius.
     borderRadius: {
       none: "0px",
       xs: "2px",
@@ -137,8 +137,8 @@ module.exports = {
       full: "999px",
     },
 
-    // Fifteen rungs on a 4px base; 5 (20px) is the phone's page gutter. Entries after the numbers
-    // are lengths, not spaces: page measurements that fork at 900 plus layout rules and marks.
+    // 4px base; 5 (20px) is the phone gutter. Entries after the numbers are
+    // page lengths, not spaces.
     spacing: {
       0: "0px",
       px: "1px",
@@ -188,8 +188,8 @@ module.exports = {
       "rule-long": "84px",
     },
 
-    // Three faces, one job each: condensed for headings and figures, body for running text,
-    // mono for eyebrows, codes and coordinates.
+    // Three faces, one job each: condensed for headings and figures, body for
+    // running text, mono for eyebrows, codes and coordinates.
     fontFamily: {
       condensed: [
         "Barlow Condensed",
@@ -218,7 +218,8 @@ module.exports = {
 
     fontSize,
 
-    // One step, to close up display type. All other text uses the tracking its type step sets.
+    // One step, to close up display type. All other text uses the tracking its
+    // type step sets.
     letterSpacing: {
       tight: "-0.01em",
     },
@@ -237,8 +238,8 @@ module.exports = {
       pointer: "9999",
     },
 
-    // Prose caps are in ch (body face); headline caps in em (display face). The pixel measures
-    // are the widths of the plate, the hero and the legal body.
+    // Prose caps are in ch (body face); headline caps in em (display face). The
+    // pixel measures are the widths of the plate, the hero and the legal body.
     maxWidth: {
       prose: "52ch",
       "prose-tight": "46ch",
@@ -259,16 +260,16 @@ module.exports = {
     screens: {
       xs: "540px",
       sm: "720px",
-      // The one breakpoint the design turns on: utility strip appears, band padding goes 64 to 96,
-      // and mobile type styles hand over to desktop.
+      // The one breakpoint the design turns on: utility strip appears, band
+      // padding goes 64 to 96, and mobile type styles hand over to desktop.
       md: "900px",
       lg: "1080px",
       xl: "1240px",
-      // Where the gutter finally clears the scroll rail: the 1280px container plus twice the rail's
-      // ~150px, with a little spare. Narrower, the rail sits on the text.
+      // Where the gutter clears the scroll rail: the 1280px container plus
+      // twice the rail's ~150px.
       rail: "1800px",
-      // Wide, short laptop screens. Without this the hero stacks past the fold at 1280x800,
-      // where most readers first see the site.
+      // Wide, short laptop screens. Without this the hero stacks past the fold
+      // at 1280x800, where most readers first see the site.
       laptop: { raw: "(min-width: 1080px) and (max-height: 900px)" },
     },
 
@@ -281,8 +282,8 @@ module.exports = {
         3: "3px",
       },
 
-      // On the dark side depth comes from a lit edge, not a blur: a black shadow on a near-black
-      // ground disappears.
+      // On the dark side depth comes from a lit edge, not a blur: a black
+      // shadow on a near-black ground disappears.
       boxShadow: {
         lg: "var(--shadow-lg)",
         raise: "var(--shadow-raise)",
@@ -292,8 +293,8 @@ module.exports = {
         edge: "0 0 0 1px var(--color-border)",
       },
 
-      // --curve-settle for state changes and entrances, --curve-swell for reveals that should feel
-      // like water. No overshoot: a control that springs past its size reads as a toy.
+      // settle for state changes, swell for reveals. No overshoot: a control
+      // that springs looks like a toy.
       transitionTimingFunction: CURVE,
 
       transitionDuration: {
@@ -320,15 +321,15 @@ module.exports = {
         },
       },
 
-      // Animations can't read transition-delay, so each of the six delay steps is its own
-      // named animation.
+      // Animations can't read transition-delay, so each of the six delay steps
+      // is its own named animation.
       animation: {
         ...rise,
-        // Hidden while a cached chunk arrives, then brought up. `both` keeps the first frame's opacity
-        // through the delay, so a fast route doesn't flash a placeholder.
+        // Hidden while a cached chunk arrives; `both` keeps the first frame's
+        // opacity so no placeholder flashes.
         arrive: `arrive ${ms(DURATION.settle)} ${ms(6 * DURATION.step)} ${CURVE.settle} both`,
-        // The same fade with no hold, for the route whose markup came in the document: there is
-        // nothing to wait for, so a hold would only hide a page that is already there.
+        // Same fade with no hold, for a route whose markup came in the
+        // document.
         "arrive-now": arriveNow,
         // And for the film over the poster it replaces. The two are the same
         // picture, so the clip comes up rather than cutting in.

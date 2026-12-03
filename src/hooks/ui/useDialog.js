@@ -17,7 +17,8 @@ const FOCUSABLE = [
 export function useDialog({ open, onEscape, lockScroll = false }) {
   const panelRef = useRef(null);
   const returnTo = useRef(null);
-  // A ref, so the key listener is bound once and still calls the latest handler.
+  // A ref, so the key listener is bound once and still calls the latest
+  // handler.
   const escape = useRef(onEscape);
   escape.current = onEscape;
 
@@ -32,8 +33,8 @@ export function useDialog({ open, onEscape, lockScroll = false }) {
       if (lockScroll) document.body.style.overflow = overflow;
       const back = returnTo.current;
       if (!back || typeof back.focus !== "function") return;
-      // Give focus back only if it was left on the body or in the panel. Something
-      // else that took it on close, like a route focusing its main, keeps it.
+      // Give focus back only if it was left on the body or in the panel;
+      // otherwise whatever took it keeps it.
       const active = document.activeElement;
       const orphaned = !active || active === document.body;
       if (!orphaned && panel && !panel.contains(active)) return;
