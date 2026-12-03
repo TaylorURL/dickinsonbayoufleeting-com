@@ -9,8 +9,6 @@ Website for Dickinson Bayou Fleeting, a barge fleeting and dock leasing company 
 
 [dickinsonbayoufleeting.com](https://dickinsonbayoufleeting.com)
 
-<img src="https://img.shields.io/badge/version-2026.44.2-f0a045?style=for-the-badge" alt="Version 2026.44.2" />
-
 Lease rates for both yards, the services, the phone number and a quote form. Most business starts with a phone call from a dock with one bar of signal, so the page has to draw fast.
 
 It's Create React App with a prerender step bolted on. After `react-scripts build`, `scripts/prerender.js` bundles a Node copy of the app with esbuild and writes each route's markup and head into its own file, and `vercel.json` points each path at it. Titles and descriptions live in the route table (`src/app/router/routes.js`), next to a small hand-rolled router with its own `Link`.
