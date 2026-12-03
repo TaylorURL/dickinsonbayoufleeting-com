@@ -1,12 +1,12 @@
-import PagePlate from "../components/page-bands/PagePlate";
-import ServicesRegister from "./services/parts/ServicesRegister";
-import LeasePackage from "./services/parts/LeasePackage";
-import Faq from "./services/parts/FAQ";
-import CtaStrip from "../components/page-bands/CTAStrip";
-import Button from "../components/ui/Button";
-import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../hooks/seo/useSEOMeta";
-import { ROUTE_META } from "../constants/routes/RouteConstants";
+import PagePlate from "../../components/page-bands/PagePlate";
+import ServicesRegister from "./parts/ServicesRegister";
+import LeasePackage from "./parts/LeasePackage";
+import Faq from "./parts/FAQ";
+import CtaStrip from "../../components/page-bands/CTAStrip";
+import Button from "../../components/ui/Button";
+import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
+import { useSeoMeta } from "../../hooks/seo/useSEOMeta";
+import { ROUTE_META } from "../../constants/routes/RouteConstants";
 
 function ServicesView() {
   useSeoMeta(ROUTE_META.services);

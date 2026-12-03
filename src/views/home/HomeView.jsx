@@ -1,11 +1,11 @@
-import HeroSection from "./home/parts/Hero";
-import YardChart from "./home/parts/YardChart";
-import HomeRegister from "./home/parts/HomeRegister";
-import Standing from "./home/parts/Standing";
-import CtaStrip from "../components/page-bands/CTAStrip";
-import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../hooks/seo/useSEOMeta";
-import { ROUTE_META } from "../constants/routes/RouteConstants";
+import HeroSection from "./parts/Hero";
+import YardChart from "./parts/YardChart";
+import HomeRegister from "./parts/HomeRegister";
+import Standing from "./parts/Standing";
+import CtaStrip from "../../components/page-bands/CTAStrip";
+import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
+import { useSeoMeta } from "../../hooks/seo/useSEOMeta";
+import { ROUTE_META } from "../../constants/routes/RouteConstants";
 
 function HomeView() {
   useSeoMeta(ROUTE_META.home);

@@ -1,13 +1,13 @@
-import PagePlate from "../components/page-bands/PagePlate";
-import LegalBody from "../components/legal/LegalBody";
-import CtaStrip from "../components/page-bands/CTAStrip";
+import PagePlate from "../../components/page-bands/PagePlate";
+import LegalBody from "../../components/legal/LegalBody";
+import CtaStrip from "../../components/page-bands/CTAStrip";
 import {
   TERMS_SECTIONS,
   TERMS_UPDATED,
-} from "../constants/legal/LegalConstants";
-import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../hooks/seo/useSEOMeta";
-import { ROUTE_META } from "../constants/routes/RouteConstants";
+} from "../../constants/legal/LegalConstants";
+import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
+import { useSeoMeta } from "../../hooks/seo/useSEOMeta";
+import { ROUTE_META } from "../../constants/routes/RouteConstants";
 
 function TermsView() {
   useSeoMeta(ROUTE_META.terms);

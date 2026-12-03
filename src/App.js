@@ -16,7 +16,7 @@ import RouteFallback from "./components/shell/RouteFallback";
 import RouteBoundary, {
   clearChunkReloadFlag,
 } from "./components/shell/RouteBoundary";
-import HomeView from "./views/HomeView";
+import HomeView from "./views/home/HomeView";
 import {
   RouterProvider,
   useRouter,
@@ -43,12 +43,12 @@ import { useSearchShortcut } from "./hooks/search/useSearchShortcut";
 // almost everybody arrives on paid a whole round trip to show a placeholder
 // before it showed itself. It is the smallest of the six, and carrying it
 // costs the other five a few kilobytes they download once.
-const ServicesView = lazy(() => import("./views/ServicesView"));
-const AboutView = lazy(() => import("./views/AboutView"));
-const ContactView = lazy(() => import("./views/ContactView"));
-const PrivacyView = lazy(() => import("./views/PrivacyView"));
-const TermsView = lazy(() => import("./views/TermsView"));
-const NotFound = lazy(() => import("./views/NotFound"));
+const ServicesView = lazy(() => import("./views/services/ServicesView"));
+const AboutView = lazy(() => import("./views/about/AboutView"));
+const ContactView = lazy(() => import("./views/contact/ContactView"));
+const PrivacyView = lazy(() => import("./views/legal/PrivacyView"));
+const TermsView = lazy(() => import("./views/legal/TermsView"));
+const NotFound = lazy(() => import("./views/errors/NotFoundView"));
 
 // Sample point sits a few pixels below the rendered nav so the surface
 // reading reflects the section the nav is overlapping — never the nav

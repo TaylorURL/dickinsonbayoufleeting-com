@@ -1,10 +1,10 @@
-import PagePlate from "../components/page-bands/PagePlate";
-import ContactSection from "./contact/parts/ContactSection";
-import BeforeYouCall from "./contact/parts/BeforeYouCall";
-import Location from "./contact/parts/Location";
-import { MAIN_ID } from "../constants/landmarks/LandmarkConstants";
-import { useSeoMeta } from "../hooks/seo/useSEOMeta";
-import { ROUTE_META } from "../constants/routes/RouteConstants";
+import PagePlate from "../../components/page-bands/PagePlate";
+import ContactSection from "./parts/ContactSection";
+import BeforeYouCall from "./parts/BeforeYouCall";
+import Location from "./parts/Location";
+import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
+import { useSeoMeta } from "../../hooks/seo/useSEOMeta";
+import { ROUTE_META } from "../../constants/routes/RouteConstants";
 
 function ContactView() {
   useSeoMeta(ROUTE_META.contact);
