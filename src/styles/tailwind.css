@@ -123,10 +123,8 @@
     --map-height: 280px;
     --map-height-sm: 240px;
 
-    /* Fixed columns the register, legal body and search palette still measure from. */
+    /* Fixed columns the legal body and search palette measure from. */
     --col-index: 60px;
-    --col-index-wide: 80px;
-    --col-code: 140px;
     --col-code-sm: 40px;
     --col-label: 90px;
 

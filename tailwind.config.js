@@ -210,8 +210,8 @@ module.exports = {
       "footer-logo": "var(--footer-logo-height)",
       map: "var(--map-height)",
       "map-sm": "var(--map-height-sm)",
-      // The index and code columns the register, the legal body and the
-      // search palette measure a gutter from rather than reading off a track.
+      // The index and code columns the legal body and the search palette
+      // measure a gutter from rather than reading off a track.
       index: "var(--col-index)",
       "code-sm": "var(--col-code-sm)",
 
@@ -224,7 +224,6 @@ module.exports = {
       "rule-crumb": "18px",
       "rule-eyebrow": "36px",
       "rule-long": "84px",
-      marker: "3px",
     },
 
     // Three faces, each with one job: condensed sets every heading and figure,
@@ -324,7 +323,7 @@ module.exports = {
 
     extend: {
       // The 1px seam is the site's whole border language; 2px is an accent
-      // mark and 3px is the row marker. Nothing else is drawn.
+      // mark and 3px is the heavy accent. Nothing else is drawn.
       borderWidth: {
         DEFAULT: "1px",
         2: "2px",
