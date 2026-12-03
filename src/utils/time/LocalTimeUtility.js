@@ -1,13 +1,6 @@
-/**
- * The company's clock.
- *
- * The fleet is on Dickinson Bayou and the line naming the company belongs to
- * its year. Read on the visitor's own clock, that line turns the year over
- * hours before the company does.
- */
+// The company's time zone, so the footer year doesn't turn over early for visitors elsewhere.
 const ZONE = "America/Chicago";
 
-/** The year here. */
 export function currentYear() {
   return Number(
     new Intl.DateTimeFormat("en-CA", {

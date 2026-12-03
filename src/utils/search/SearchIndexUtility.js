@@ -7,15 +7,8 @@ import {
   telHref,
 } from "../../constants/contact/PhoneNumberConstants";
 
-// Everything the site can take somebody to, derived from the same content the
-// pages are built from rather than listed a second time. A hand-kept index goes
-// stale the first time a service is renamed, and the staleness is invisible
-// until somebody searches for the new name and is told there is nothing.
-//
-// Each entry carries the words it should match on as well as the words it
-// shows, so "rate" finds the lease sheet and "map" finds the yards without
-// either word being on screen.
-
+// Built from the same data as the pages, so the index never goes stale. `terms`
+// holds extra match words, so "rate" finds the lease sheet.
 const GROUP_ORDER = ["Pages", "Services", "Yards", "Questions", "Coverage"];
 
 const PAGES = [
@@ -75,9 +68,7 @@ const PAGES = [
   },
 ];
 
-// Grouped the way dollars are written rather than the way the reader's own
-// locale writes a number, which is the same reason the rate on a lease card
-// names its locale.
+// en-US, so the build and every browser print the same number.
 const MONEY = new Intl.NumberFormat("en-US");
 
 const money = (n) => `$${MONEY.format(n)}`;
@@ -136,9 +127,7 @@ const SEARCH_ENTRIES = [
   },
 ];
 
-// Matching is on whole words in order rather than on a fuzzy distance. A yard
-// this size has a hundred entries, not ten thousand, and a reader typing "free"
-// wants Freeport rather than the four things a fuzzy match would put above it.
+// Whole-word matching, not fuzzy: "free" should find Freeport first.
 export function searchSite(query) {
   const needle = query.trim().toLowerCase();
   if (!needle) return [];
@@ -150,8 +139,7 @@ export function searchSite(query) {
     const hay = `${label} ${entry.code} ${entry.terms}`.toLowerCase();
     if (!words.every((w) => hay.includes(w))) continue;
 
-    // A hit on the label outranks a hit on the terms behind it, and a label
-    // that starts with what was typed outranks one that merely contains it.
+    // Label hits beat term hits; a label that starts with the query beats both.
     let rank = 3;
     if (label.includes(needle)) rank = 2;
     if (label.startsWith(needle)) rank = 1;
@@ -169,8 +157,7 @@ export function searchSite(query) {
   return scored.slice(0, 12).map((s) => s.entry);
 }
 
-// What the palette shows before anything is typed: the places most visitors are
-// looking for, rather than an empty box that gives no clue what it searches.
+// Shown before anything is typed.
 export const SEARCH_DEFAULTS = [
   "page-services",
   "yard-dickinson",
