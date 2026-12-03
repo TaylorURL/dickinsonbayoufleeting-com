@@ -14,8 +14,6 @@ export const MICRO = "font-body text-micro";
 
 export const CODE = "font-mono text-code uppercase";
 
-export const CORNER_TICK = "pointer-events-none absolute h-icon-sm w-icon-sm";
-
 export function Container({
   as: Tag = "div",
   className = "",
