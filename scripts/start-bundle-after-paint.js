@@ -82,7 +82,7 @@ const bootstrap =
   // of it attached, and nothing in this document can mend that: the file is
   // named by a content hash, so the document is the only thing that knows what
   // to ask for. The reporter's recovery decides between fetching the document
-  // again and standing where we are, and it reports either way.
+  // again and staying on the current page, and it reports either way.
   `script.onerror=function(){` +
   `if(++tries<3){setTimeout(load,600*tries);return}` +
   `var r=window.__reporter,m="Failed to load script: "+script.src;` +

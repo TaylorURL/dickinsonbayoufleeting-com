@@ -3,14 +3,9 @@
  * Writes the structured facts into the served document.
  *
  * Two things in the head and the body describe where the yards are and what
- * they cost: the geo meta pair, and the Schema.org graph. Both used to be
- * typed into public/index.html, which is a file nobody opens to change a rate,
- * and all three sets of coordinates on this site had drifted apart - the pair
- * a reader was shown, the pair the head declared and the pair the graph
- * carried were four to five kilometres from each other.
- *
- * So the document carries two markers and this fills them from the same
- * facility records the pages render. The prose in the graph - the
+ * they cost: the geo meta pair, and the Schema.org graph. The document carries
+ * two markers and this fills them from the same facility records the pages
+ * render, so the coordinates are written once. The prose in the graph - the
  * descriptions, the towns and waters each yard serves - stays here, because it
  * is written for a search engine and is not on any page. Everything a reader
  * can also see is read rather than restated.

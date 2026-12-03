@@ -144,8 +144,8 @@ function trackDirections() {
 
 // One listener for every telephone and map link on the site, in the capture
 // phase so it runs before the browser hands the click to the dialler. Adding a
-// link anywhere in the tree is enough to have it counted; there is no handler
-// to remember to attach.
+// link anywhere in the tree is enough to have it counted, with no handler of
+// its own.
 function onDocumentClick(event) {
   const target = event.target;
   const link = target && target.closest ? target.closest("a[href]") : null;
