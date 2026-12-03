@@ -1,11 +1,6 @@
 #!/usr/bin/env node
-// Dates the sitemap.
-//
-// A <loc> with no <lastmod> tells a crawler nothing about whether coming back
-// is worth the request, and a date typed into public/sitemap.xml is a date
-// nobody remembers to move. The one date this build actually knows is its own:
-// every document here is written by the build, so the day it ran is the day
-// the file served at each of these URLs last changed.
+// Stamps every sitemap URL with the build date as <lastmod>: the build writes
+// every page, so the day it ran is the day each page last changed.
 const fs = require("fs");
 const path = require("path");
 

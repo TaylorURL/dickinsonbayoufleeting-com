@@ -1,10 +1,6 @@
 import { CheckIcon } from "./Icons";
 
-// What the reader sees once the note has gone. The same form is asked for in
-// two places - the panel on the contact page and the dialog - and a
-// confirmation that differs between them is one of the two looking unfinished.
-// The mark, the size it is drawn at and the words are decided here so neither
-// host has an opinion about any of it.
+// Shared by the contact page form and the inquiry dialog, so both confirm the same way.
 function Confirmation({ phone, className = "" }) {
   return (
     <>

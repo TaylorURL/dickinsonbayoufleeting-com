@@ -1,0 +1,396 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The only place a color is set. [data-theme] sets the page and [data-surface]
+ * one band; every token resolves in both modes, so components never fork. */
+@layer components {
+  /* Both halves read --arrow-live, so a row can drive the arrow inside it. */
+  .arrow-shaft {
+    opacity: var(--arrow-live, 0);
+    transition: opacity var(--arrow-duration) var(--arrow-curve);
+  }
+
+  .arrow-head {
+    transform: translateX(calc(var(--arrow-live, 0) * var(--arrow-travel)));
+    transition: transform var(--arrow-duration) var(--arrow-curve);
+  }
+
+  .click-ripple {
+    border-radius: 50%;
+  }
+
+  /* The grade sits on the element, not in the file, so a color master can be
+ * swapped in. Hero and plate show the same footage, so they share it. */
+  .film-grade {
+    filter: grayscale(1) brightness(0.88) contrast(1.24);
+  }
+
+  /* Daylight footage, darkened to match the dusk clip. */
+  .film-grade-day {
+    filter: grayscale(1) brightness(0.5) contrast(1.16);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrow-shaft {
+      opacity: 1;
+    }
+
+    .arrow-head {
+      transform: translateX(var(--arrow-travel));
+    }
+  }
+}
+
+@layer base {
+  /* Raw palette. Only the role tokens below may reference these. */
+  :root {
+    /* Hull - the black the dark bands are cut from. */
+    --hull-975: #000000;
+    --hull-950: #050505;
+    --hull-900: #0a0a0a;
+    --hull-850: #141414;
+    --hull-800: #1c1c1c;
+
+    /* Foam - the paper the light bands are printed on. */
+    --foam-000: #ffffff;
+    --foam-050: #f4f4f4;
+    --foam-150: #ebebeb;
+    --foam-200: #e2e2e2;
+
+    /* Signal - the action color: white on dark bands, black on light ones. */
+    --signal-800: #0a0a0a;
+    --signal-750: #000000;
+    --signal-700: #171717;
+    --signal-600: #3a3a3a;
+    --signal-500: #ededed;
+    --signal-300: #c4c4c4;
+    --signal-450: #f6f6f6;
+    --signal-400: #ffffff;
+    --signal-350: #ffffff;
+    --signal-ink: #000000;
+
+    /* Mist - type on dark ground. */
+    --mist-050: #fafafa;
+    --mist-060: #f7f7f7;
+    --mist-200: #d4d4d4;
+    --mist-220: #dcdcdc;
+    --mist-380: #9e9e9e;
+    --mist-400: #949494;
+    --mist-500: #a3a3a3;
+    --mist-600: #8a8a8a;
+
+    /* Graphite - type on paper. */
+    --graphite-800: #262626;
+    --graphite-600: #525252;
+    --graphite-400: #6b6b6b;
+
+    /* State shows by weight and marker, not hue, so danger is the strongest ink. */
+    --flare-600: #0a0a0a;
+    --flare-400: #ffffff;
+    --flare-350: #ffffff;
+  }
+
+  /* Geometry, the same in both modes and read by the Tailwind config. These are
+ * phone values; 900px is the only breakpoint, further down. */
+  :root {
+    --container-max: 1280px;
+    /* The gap between grid columns; --gutter is the page edge. */
+    --grid-gutter: 24px;
+
+    --gutter: 20px;
+    --band-pad: 64px;
+    --nav-bar: 56px;
+    /* Zero below 900px, where the strip isn't drawn. */
+    --nav-strip: 0px;
+    --plate-hero: 560px;
+    --plate-page: 300px;
+
+    --chrome-height: calc(var(--nav-bar) + var(--nav-strip));
+    --anchor-offset: calc(var(--chrome-height) + 32px);
+    /* The bar floats over the plate, so the plate's top padding clears it. */
+    --plate-pad-top: calc(var(--chrome-height) + 44px);
+
+    --control-lg: 48px;
+    --control-md: 40px;
+    --control-sm: 32px;
+
+    --nav-logo-height: 26px;
+    --footer-logo-height: 56px;
+
+    --field-min-height: 132px;
+    --field-max-height: 320px;
+    --map-height: 280px;
+    --map-height-sm: 240px;
+
+    /* Fixed columns the legal body and search palette measure from. */
+    --col-index: 60px;
+    --col-code-sm: 40px;
+    --col-label: 90px;
+
+    --arrow-travel: 5px;
+    --arrow-duration: 300ms;
+    --arrow-curve: cubic-bezier(0.25, 1, 0.5, 1);
+
+    /* Fields set their own tracking: typed text is read back a character at a time. */
+    --tracking-field: 0em;
+
+    --ring-focus:
+      0 0 0 1px var(--color-bg), 0 0 0 3px var(--color-highlight-ring);
+  }
+
+  /* Dark, and the document default. */
+  :root,
+  [data-surface="dark"],
+  [data-theme="dark"] {
+    --color-app-bg: var(--hull-900);
+    --color-bg: var(--hull-900);
+    --color-surface: var(--hull-850);
+    --color-bg-deep: var(--hull-950);
+    --color-field-surface: var(--hull-975);
+
+    --color-highlight: var(--signal-400);
+    --color-highlight-hover: var(--mist-200);
+    --color-highlight-ring: rgba(255, 255, 255, 0.36);
+
+    /* Only two rule weights: one separates, one divides. */
+    --color-border: rgba(255, 255, 255, 0.14);
+    --color-border-strong: rgba(255, 255, 255, 0.28);
+    --color-field-border: rgba(255, 255, 255, 0.4);
+
+    --color-text-primary: var(--mist-050);
+    --color-text-secondary: var(--mist-200);
+    --color-text-faint: var(--mist-380);
+    --color-text-muted: var(--mist-600);
+    --color-text-on-highlight: var(--hull-900);
+
+    --color-danger: var(--flare-400);
+    --color-danger-soft: rgba(255, 255, 255, 0.1);
+
+    --color-layer-1: rgba(255, 255, 255, 0.04);
+    --color-layer-2: rgba(255, 255, 255, 0.07);
+
+    --color-overlay-scrim: rgba(0, 0, 0, 0.86);
+
+    --shadow-lg:
+      0 0 0 1px rgba(255, 255, 255, 0.09), 0 30px 70px -12px rgba(0, 0, 0, 0.85);
+
+    --shadow-raise:
+      0 0 0 1px rgba(255, 255, 255, 0.07), 0 15px 40px -2px rgba(0, 0, 0, 0.5),
+      0 5px 20px -2px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Light. Action darkens here: the dark value fails AA contrast on foam. */
+  [data-surface="light"],
+  [data-theme="light"] {
+    --color-app-bg: var(--foam-050);
+    --color-bg: var(--foam-050);
+    --color-surface: var(--foam-000);
+    --color-bg-deep: var(--foam-200);
+    --color-field-surface: var(--foam-000);
+
+    --color-highlight: var(--signal-800);
+    --color-highlight-hover: var(--signal-600);
+    --color-highlight-ring: rgba(0, 0, 0, 0.32);
+
+    --color-border: rgba(0, 0, 0, 0.14);
+    --color-border-strong: rgba(0, 0, 0, 0.3);
+    --color-field-border: rgba(0, 0, 0, 0.45);
+
+    --color-text-primary: var(--hull-900);
+    --color-text-secondary: var(--graphite-800);
+    --color-text-faint: var(--graphite-600);
+    --color-text-muted: var(--graphite-400);
+    --color-text-on-highlight: var(--foam-050);
+
+    --color-danger: var(--flare-600);
+    --color-danger-soft: rgba(0, 0, 0, 0.07);
+
+    --color-layer-1: rgba(0, 0, 0, 0.03);
+    --color-layer-2: rgba(0, 0, 0, 0.055);
+
+    --color-overlay-scrim: rgba(0, 0, 0, 0.6);
+
+    --shadow-lg: 0 30px 70px rgba(0, 0, 0, 0.12);
+
+    --shadow-raise:
+      0 15px 40px -2px rgba(0, 0, 0, 0.1), 0 5px 20px -2px rgba(0, 0, 0, 0.06);
+  }
+
+  /* One flat wash on every plate in both modes. A gradient over footage would
+ * shift the headline's contrast as the picture changes. */
+  :root {
+    --color-plate-scrim: rgba(0, 0, 0, 0.58);
+  }
+
+  @media (min-width: 900px) {
+    :root {
+      --gutter: 80px;
+      --band-pad: 96px;
+      --nav-bar: 64px;
+      --nav-strip: 32px;
+      --plate-hero: 720px;
+      --plate-page: 380px;
+      --nav-logo-height: 32px;
+    }
+  }
+
+  /* Each surface paints its own ground, so a nested surface renders as its own band. */
+  [data-surface],
+  [data-theme] {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-app-bg);
+    /* clip rather than hidden: hidden turns the root into a scroll container,
+     * which silently breaks position: sticky and fixed inside it. */
+    overflow-x: clip;
+  }
+
+  /* Reserved on body, not a wrapper: the browser measures the page end against
+ * the document. */
+  @media (max-width: 899.98px) {
+    body {
+      padding-bottom: calc(var(--control-lg) + env(safe-area-inset-bottom));
+    }
+  }
+
+  [id] {
+    scroll-margin-top: var(--anchor-offset);
+  }
+
+  body {
+    font-family: theme("fontFamily.body");
+    font-size: theme("fontSize.base[0]");
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    background-color: var(--color-app-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern", "liga", "calt", "ss01";
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* anywhere lets long port names and coordinates break. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: theme("fontFamily.condensed");
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    /* Lets a grid or flex child shrink past its longest word, so the break works. */
+    min-width: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Focus moves here after a route change; a ring around the whole page is noise. */
+  main:focus-visible {
+    outline: none;
+  }
+
+  a[href],
+  button,
+  summary,
+  label[for],
+  [role="button"],
+  [role="tab"] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Fallback hover, press and focus for any control without its own; component
+ * rules win. */
+  a[href]:hover,
+  button:not(:disabled):hover,
+  summary:hover,
+  [role="button"]:not([aria-disabled="true"]):hover,
+  [role="tab"]:not([aria-disabled="true"]):hover {
+    color: var(--color-text-primary);
+  }
+
+  a[href]:active,
+  button:not(:disabled):active,
+  summary:active,
+  [role="button"]:not([aria-disabled="true"]):active,
+  [role="tab"]:not([aria-disabled="true"]):active {
+    opacity: 0.8;
+  }
+
+  a[href]:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  label[for]:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible {
+    outline: none;
+    box-shadow: var(--ring-focus);
+  }
+
+  /* Fallback ground for a field added without its utility. */
+  input,
+  textarea,
+  select {
+    background-color: var(--color-field-surface);
+    letter-spacing: var(--tracking-field);
+  }
+
+  ::selection {
+    background-color: var(--color-highlight);
+    color: var(--color-text-on-highlight);
+  }
+
+  /* Chrome repaints autofill on its own; a transition that never ends keeps the
+ * field in the mode's colors. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-text-primary);
+    caret-color: var(--color-text-primary);
+    transition:
+      background-color 600000s 0s,
+      color 600000s 0s;
+  }
+
+  @media print {
+    [data-revealed="false"],
+    [data-revealed="false"] > * {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* Not zero: a zero-length animation is skipped and its end event never fires. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}

@@ -1,35 +1,23 @@
 import { useEffect, useState } from "react";
-import { NAV_LINKS } from "../../app/content/navLinks";
-import { openInquiry } from "../../app/openInquiry";
-import { useScrolled } from "../../app/hooks/useScrolled";
-import { useRouter, normalisePath } from "../../app/router/Router";
-import { Link } from "../../app/router/Link";
-import { PHONE_NUMBER, telHref } from "../../app/content/phoneNumber";
+import { NAV_LINKS } from "../../constants/navigation/NavLinkConstants";
+import { openInquiry } from "../../services/inquiries/InquiryOpenService";
+import { useScrolled } from "../../hooks/scroll/useScrolled";
+import { useRouter, normalisePath } from "../../context/routes/RouterContext";
+import { Link } from "../routes/Link";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../../constants/contact/PhoneNumberConstants";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
 import { PhoneIcon } from "../ui/Icons";
 import MobileDrawer from "./nav/MobileDrawer";
 import NavMenuPanel from "./nav/NavMenuPanel";
 import UtilityStrip from "./nav/UtilityStrip";
-import { CHROME_ROW } from "./nav/chrome";
+import { CHROME_ROW } from "../../constants/navigation/NavChromeConstants";
 
-// A slab: solid ground, a hairline for an edge, the wordmark hard left, the
-// destinations set in the body face, and one filled action hard right. It is
-// the same language the rest of the site is set in - condensed caps, mono
-// micro-labels, square corners - rather than the frosted body-face bar every
-// marketing page reaches for first.
-//
-// No blur, no shadow, no rounded corner. Those vocabularies fight a slab, and
-// a bar that is only translucent is unreadable the moment the blur is not
-// understood.
-//
-// The bar adopts the surface of whatever band sits behind it, so the links stay
-// legible as the page alternates between hull and foam.
-//
-// Four pieces of chrome, four files: the strip above the bar, the bar itself,
-// the panel an entry with groups drops, and the drawer a phone opens. Only the
-// open state is shared, and it lives here.
-
+// No blur or see-through ground: a see-through bar can't be read where blur
+// isn't supported. The bar takes the surface of the band behind it.
 const HEADER = [
   "fixed inset-x-0 top-0 z-nav flex flex-col",
   "font-body text-primary",
@@ -41,13 +29,10 @@ const BAR = [
   "flex h-nav items-center gap-0",
   "border-b border-border-strong bg-bg",
   "transition-[background-color,border-color,color] duration-settle ease-settle",
-  // Off the top of the page the ground drops a step, so the slab reads as
-  // sitting over the content rather than in it.
   "data-[scrolled=true]:bg-bg-deep",
 ].join(" ");
 
-// Laid out at full width and scaled, so the underline grows on the compositor
-// instead of relaying out the row on every pointer crossing.
+// Drawn full width and scaled, so the underline animates without relayout.
 const LINK_RULE =
   "after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-highlight after:transition-transform after:duration-settle after:ease-settle after:content-[''] hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none";
 
@@ -58,30 +43,25 @@ const LINK = [
   "hover:text-primary focus-visible:text-primary focus-visible:outline-none",
 ].join(" ");
 
-// All three bars sit on the middle line and are pushed apart by transform, so
-// the morph into a cross runs entirely on the compositor.
+// The three bars move by transform only, so the morph needs no relayout.
 const TOGGLE_BAR =
   "absolute left-1/2 top-1/2 h-px w-5 origin-center bg-primary transition-transform duration-settle ease-settle motion-reduce:transition-none";
 
-// The width the mark actually draws at, which is its height times its own
-// aspect: 26px high on a phone and 32 above the break.
+// The logo's drawn width: 26px tall on a phone, 32px above 900px.
 const NAV_LOGO_SIZES = "(max-width: 899px) 85px, 104px";
 
 function NavBar({ surface = "dark", onSearch }) {
   const [open, setOpen] = useState(false);
-  // Which top-level entry has its panel down. One at a time, so opening a
-  // second closes the first rather than stacking two panels over the page.
+  // One open panel at a time.
   const [openMenu, setOpenMenu] = useState(null);
   const scrolled = useScrolled(12);
   const { path } = useRouter();
   const activePath = normalisePath(path);
 
-  // The drawer is always dark, so the bar goes dark with it while it is open.
-  // Otherwise the bar adopts the surface of whatever band is directly beneath.
+  // The drawer is always dark, so the bar goes dark while it is open.
   const effectiveSurface = open ? "dark" : surface;
 
-  // An open panel holds the strip down: retracting the header while a visitor
-  // is reading the panel would take the whole thing out from under the pointer.
+  // An open panel keeps the header down, so it isn't pulled out from under the pointer.
   const docked = scrolled && !openMenu;
 
   useEffect(() => {
@@ -89,9 +69,6 @@ function NavBar({ surface = "dark", onSearch }) {
     setOpenMenu(null);
   }, [path]);
 
-  // Escape closes a panel wherever focus is, and a pointer or focus landing
-  // outside the header closes it too: a panel left down over the page is the
-  // failure mode of every hover menu.
   useEffect(() => {
     if (!openMenu) return undefined;
     const onKey = (e) => {
@@ -119,9 +96,6 @@ function NavBar({ surface = "dark", onSearch }) {
 
   return (
     <>
-      {/* The bar is the site's banner landmark and the row inside it is the
-          navigation, so a reader jumping by landmark lands on the header and
-          finds the destinations under it rather than the other way round. */}
       <header
         data-nav
         data-docked={docked}
@@ -143,10 +117,8 @@ function NavBar({ surface = "dark", onSearch }) {
               onClick={closeMenu}
               className="inline-flex items-center no-underline focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-highlight"
             >
-              {/* The mark is drawn small inside a square canvas, so the box is
-                  set several times the bar's height and overflows it. Centring
-                  is the flex line's job alone: a margin on top of that puts the
-                  mark off the bar's centre line. */}
+              {/* The logo box is taller than the bar and overflows it. Let flex
+                  center it; a margin would knock it off center. */}
               <Logo
                 tone="White"
                 sizes={NAV_LOGO_SIZES}
@@ -218,8 +190,8 @@ function NavBar({ surface = "dark", onSearch }) {
             </ul>
 
             <div className="flex items-center gap-5 md:gap-4">
-              {/* The number is on the bar at phone widths because the drawer
-                  is two taps away and a caller should not have to open it. */}
+              {/* On phones the number sits on the bar, so callers don't have to
+                  open the drawer. */}
               <a
                 href={telHref()}
                 aria-label={`Call ${PHONE_NUMBER}`}
@@ -228,8 +200,6 @@ function NavBar({ surface = "dark", onSearch }) {
                 <PhoneIcon size={18} />
               </a>
 
-              {/* The bar ends in one loud action, and it is the only filled
-                  control up here. */}
               <Button
                 variant="primary"
                 size="sm"

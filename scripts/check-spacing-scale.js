@@ -1,16 +1,6 @@
 #!/usr/bin/env node
-// Every scale in this project is replaced rather than extended, so the steps
-// Tailwind ships do not exist here. A utility naming one compiles to no CSS at
-// all: no warning, no error, and no space where space was meant to be. Four of
-// them shipped that way, holding apart columns that were running together on
-// every screen wide enough to reach the breakpoint, and one more - a tracking
-// step in the search palette - had never drawn anything at all.
-//
-// Nothing in the toolchain catches it, because to Tailwind an unrecognised
-// class is not a mistake - it is simply not a class. So the resolved theme is
-// read back out of the config and every utility in the source that answers to
-// a scale is held against the scale it actually resolves against.
-
+// Every Tailwind scale here is replaced, not extended, so a class naming a
+// missing step compiles to nothing with no warning. This fails lint on those.
 const fs = require("fs");
 const path = require("path");
 const resolveConfig = require("tailwindcss/resolveConfig");
@@ -20,12 +10,9 @@ const theme = resolveConfig(
   require(path.join(ROOT, "tailwind.config.js")),
 ).theme;
 
-// A corner or a side, which rounded-* takes before its step.
 const CORNER = /^(?:t|r|b|l|s|e|tl|tr|br|bl|ss|se|es|ee)-/;
 
-// text-* is three families sharing one prefix: a type step, an ink, and a
-// handful of keywords that answer to no scale at all. A token is a mistake
-// only if it is in none of them.
+// text-* covers a type step, a color and these keywords; a token is wrong only if it's none.
 const TEXT_KEYWORDS = new Set([
   "left",
   "center",
@@ -41,9 +28,8 @@ const TEXT_KEYWORDS = new Set([
   "clip",
 ]);
 
-// Which scale each utility reads. Getting this pairing right is the whole
-// point: height carries steps of its own that the spacing scale never had, so
-// checking h-* against spacing reports working classes as broken.
+// Each utility must be checked against the scale it really reads: h-* has steps
+// the spacing scale lacks, so checking it against spacing gives false failures.
 const SCALES = [
   ["min-h", theme.minHeight],
   ["min-w", theme.minWidth],
@@ -84,9 +70,6 @@ const SCALES = [
   ["p", theme.padding],
   ["w", theme.width],
   ["h", theme.height],
-  // The scales that carry no length. The failure is identical - a step the
-  // config does not carry emits nothing - and these are the ones a rebuild is
-  // most likely to guess at.
   ["tracking", theme.letterSpacing],
   ["duration", theme.transitionDuration],
   ["shadow", theme.boxShadow],
@@ -101,8 +84,7 @@ const SCALES = [
   ],
 ];
 
-// Path data is a string of letters and numbers that reads exactly like a class
-// list to a splitter, so it is ruled out by shape before anything is matched.
+// SVG path data looks like a class list, so it is skipped by shape.
 const PATH_DATA = /^[MmLlHhVvCcSsQqTtAaZz0-9\s.,+-]+$/;
 const STRING = /"([^"\n]*)"|'([^'\n]*)'|`([^`]*)`/g;
 
@@ -116,8 +98,7 @@ function sources(dir) {
   return found;
 }
 
-// The utility, stripped of its variant chain and its sign. An arbitrary value
-// carries its own length and answers to no scale, so it is left alone.
+// Arbitrary values like w-[3px] carry their own length and are skipped.
 function step(token) {
   const bare = token.slice(token.lastIndexOf(":") + 1).replace(/^-/, "");
   if (bare.includes("[")) return null;

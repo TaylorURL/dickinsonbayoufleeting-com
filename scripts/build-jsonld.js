@@ -1,23 +1,6 @@
 #!/usr/bin/env node
-/**
- * Writes the structured facts into the served document.
- *
- * Two things in the head and the body describe where the yards are and what
- * they cost: the geo meta pair, and the Schema.org graph. Both used to be
- * typed into public/index.html, which is a file nobody opens to change a rate,
- * and all three sets of coordinates on this site had drifted apart - the pair
- * a reader was shown, the pair the head declared and the pair the graph
- * carried were four to five kilometres from each other.
- *
- * So the document carries two markers and this fills them from the same
- * facility records the pages render. The prose in the graph - the
- * descriptions, the towns and waters each yard serves - stays here, because it
- * is written for a search engine and is not on any page. Everything a reader
- * can also see is read rather than restated.
- *
- * It runs before the prerender, so the document every route is stamped from
- * already carries both.
- */
+// Fills the geo meta and the Schema.org graph from the facility records, so the
+// coordinates are written once. Must run before prerender.js.
 const fs = require("fs");
 const path = require("path");
 const esbuild = require("esbuild");
@@ -27,10 +10,7 @@ const BUILD = path.join(ROOT, "build");
 const INDEX = path.join(BUILD, "index.html");
 const SITE = "https://dickinsonbayoufleeting.com";
 
-// The document is minified before this runs, and the minifier takes every
-// comment with it, so the places this writes into are real tags carrying a
-// placeholder rather than markers. Each is found by what it is rather than by
-// where it sits, so the minifier is free to order attributes as it likes.
+// The minifier strips comments, so the targets are real tags with placeholders.
 const GEO_TAGS = ["geo.position", "ICBM"];
 const GRAPH_TAG =
   /<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/i;
@@ -44,18 +24,15 @@ function fail(why) {
   process.exit(1);
 }
 
-// The content modules are the application's own ES modules, so Node cannot
-// require them as they stand. esbuild bundles the handful this needs, which is
-// the same trick the prerender uses and the only alternative to a second copy
-// of the facility table living in this script.
+// Bundles the app's ES modules for Node, so the facility table isn't copied here.
 async function content() {
   const outfile = path.join(BUILD, ".jsonld-content.js");
   await esbuild.build({
     stdin: {
       contents: [
-        'export { FACILITIES } from "../src/app/content/facilities";',
-        'export { PHONE_NUMBER, buildMapsHref } from "../src/app/content/phoneNumber";',
-        'export { HOURS } from "../src/app/content/hours";',
+        'export { FACILITIES } from "../src/constants/facilities/FacilityConstants";',
+        'export { PHONE_NUMBER, buildMapsHref } from "../src/constants/contact/PhoneNumberConstants";',
+        'export { HOURS } from "../src/constants/hours/HoursConstants";',
       ].join("\n"),
       resolveDir: __dirname,
       loader: "js",
@@ -100,8 +77,7 @@ const LOGO = `${SITE}/images/DBF-Logo-White.png`;
 const SERVICE_TYPE =
   "Coastal barge fleeting, marine services and waterfront dock leasing";
 
-// What each yard says to a search engine and nowhere else: the towns and
-// waters it is the near one for, and the words a listing is written in.
+// Copy written for search engines only; no page shows it.
 const YARD_COPY = {
   dickinson: {
     description:
@@ -136,10 +112,8 @@ const YARD_COPY = {
   },
 };
 
-// The site prints two sets of hours and the graph carries both. The docks are
-// worked around the clock, so each yard opens on the shore crew's row; the
-// office row is when the line is staffed, which is a fact about reaching the
-// company rather than about either dock, so it goes on the contact point.
+// Docks run around the clock, so each yard gets the shore crew's hours; the
+// office hours go on the contact point.
 function hoursFor(hours, id) {
   const row = hours.find((h) => h.id === id);
   if (!row) fail(`hours.js holds no "${id}" row`);
@@ -151,9 +125,7 @@ function hoursFor(hours, id) {
   };
 }
 
-// What a month of a yard costs, stated once for both places the graph prices
-// an offer. The unit code is the UN/CEFACT one for a month; the text beside it
-// is for a reader of the markup and nothing parses it.
+// unitCode MON is the UN/CEFACT code for a month; unitText is for people only.
 function monthly(price) {
   return {
     "@type": "UnitPriceSpecification",
@@ -290,9 +262,8 @@ function graphFor({ FACILITIES, PHONE_NUMBER, buildMapsHref, HOURS }) {
   };
 }
 
-// The head states one position, and it is the yard the company is named for.
-// The two tags spell the same pair differently, which is the only reason there
-// are two of them.
+// The head gives one position, the home yard's. The two tags differ only in the
+// separator.
 function geoContent(name, facility) {
   const separator = name === "ICBM" ? "," : ";";
   return `${facility.lat}${separator}${facility.lng}`;

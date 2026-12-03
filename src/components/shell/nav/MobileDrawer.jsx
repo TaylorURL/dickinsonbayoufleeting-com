@@ -1,22 +1,16 @@
 import { useEffect } from "react";
-import { NAV_LINKS } from "../../../app/content/navLinks";
-import { PHONE_NUMBER, telHref } from "../../../app/content/phoneNumber";
-import { Link } from "../../../app/router/Link";
-import { normalisePath } from "../../../app/router/Router";
+import { NAV_LINKS } from "../../../constants/navigation/NavLinkConstants";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../../../constants/contact/PhoneNumberConstants";
+import { Link } from "../../routes/Link";
+import { normalisePath } from "../../../context/routes/RouterContext";
 import Button from "../../ui/Button";
 import { SearchIcon } from "../../ui/Icons";
 import { useDialog } from "../../ui/Dialog";
 
-// The whole tree on one screen, over the page rather than beside it. It stays
-// a full-screen dark overlay whatever the bar is wearing: a drawer that
-// changed colour with the page behind it would make the brand read
-// differently every time it opened.
-//
-// It is a dialog and it behaves like one - Escape closes it, the page behind
-// it does not scroll, the keyboard stays inside it, and focus goes back to the
-// control that opened it.
-//
-// Long enough for the switch from hidden to visible to have been applied.
+// Long enough for the change from hidden to visible to apply.
 const OPEN_SETTLE_MS = 40;
 
 const DRAWER =
@@ -27,11 +21,8 @@ const ROW = "border-b border-border py-5";
 function MobileDrawer({ open, activePath, onClose, onSearch, onInquiry }) {
   const drawerRef = useDialog({ open, onEscape: onClose, lockScroll: true });
 
-  // The panel itself takes the mark rather than its first destination, so a
-  // reader who opened it lands on the thing that opened and reads down from
-  // the top of it. It waits for the switch to land: the drawer is laid out at
-  // all times and hidden by visibility, and an element the browser still has
-  // as hidden takes no focus at all.
+  // Focus goes to the panel, not its first link. It waits because a panel still
+  // hidden by visibility can't take focus.
   useEffect(() => {
     if (!open) return undefined;
     const timer = setTimeout(() => drawerRef.current?.focus(), OPEN_SETTLE_MS);
@@ -40,9 +31,7 @@ function MobileDrawer({ open, activePath, onClose, onSearch, onInquiry }) {
 
   return (
     <>
-      {/* A real button, so the drawer can be dismissed from the keyboard as
-          well as by tapping beside it. Nothing is written inside it, so its
-          name lives on the element rather than in the markup. */}
+      {/* A real button, so the keyboard can close the drawer too. */}
       <button
         type="button"
         data-visible={open}
@@ -78,9 +67,6 @@ function MobileDrawer({ open, activePath, onClose, onSearch, onInquiry }) {
                 >
                   {l.label}
                 </Link>
-                {/* In the drawer the same tree is simply indented under its
-                    entry; a phone has the height for it and no room for a
-                    hover panel. */}
                 {l.groups ? (
                   <ul className="m-0 flex list-none flex-col gap-2 p-0 pl-4">
                     {l.groups.flatMap((group) =>
@@ -103,8 +89,7 @@ function MobileDrawer({ open, activePath, onClose, onSearch, onInquiry }) {
           })}
 
           <li className="flex flex-col items-start gap-4 pt-6">
-            {/* The strip that carries the index on a wide screen is not drawn
-                here, so the drawer is where a phone reaches it. */}
+            {/* Phones don't show the strip, so search lives here instead. */}
             <button
               type="button"
               onClick={() => {

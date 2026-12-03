@@ -1,33 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
-import { HOME_SECTIONS } from "../../app/constants/homeSections";
+import { HOME_SECTIONS } from "../../constants/home/HomeSectionConstants";
 
-// Collapses the observer root to a 1px line at viewport centre. Only the
-// section whose body crosses that line reports as intersecting, so picking the
-// active one is unambiguous.
+// Shrinks the observer root to a 1px line at mid-screen, so only one section
+// can count as active.
 const rootMargin = "-50% 0px -50% 0px";
 
-// The tick is laid out at its longest and scaled down, so it extends on the
-// compositor rather than reflowing the rail on every hover.
+// Drawn full length and scaled, so the tick grows without relayout.
 const RULE =
   "block h-px w-icon-sm flex-none origin-right bg-current transition-transform duration-settle ease-settle motion-reduce:transition-none";
 
 const FADE =
   "opacity-0 transition-opacity duration-settle ease-settle group-hover/link:opacity-100 group-focus-visible/link:opacity-100 motion-reduce:transition-none";
 
-// One IntersectionObserver against a 1px line at viewport centre decides the
-// active section - no scroll listener, and no ambiguity about which section
-// wins when several are on screen.
-//
-// Contrast rides the active section's [data-surface] through the normal theme
-// cascade, so the rail stays legible crossing dark and paper bands.
-//
-// Hidden on narrow viewports: the navbar already covers navigation there and
-// the rail would sit on top of content.
-//
-// `generation` is the shell's count of routes that have reached the page. The
-// rail reads the document for its sections, and the route it belongs to arrives
-// after the shell around it, so a rail that looked once at mount finds nothing
-// and stays empty for the whole visit.
+// `generation` counts route landings. The sections arrive after the shell
+// does, so the rail must look again each time or it stays empty.
 function ScrollSpy({ generation = 0 }) {
   const [activeId, setActiveId] = useState(HOME_SECTIONS[0].id);
   const [surface, setSurface] = useState("dark");

@@ -1,15 +1,5 @@
-// One icon family for the whole site: 24-unit box, stroked in currentColor,
-// square caps and mitred joins to match the ticks and rules the layout is
-// drawn with. Every mark is hidden from assistive tech, because each one sits
-// inside a control that already carries its own name.
-//
-// Size is a number of pixels and defaults to the small step. The phone and the
-// tick carry a larger default of their own: each is a picture of an object
-// rather than a rule, and at the small step a picture reads as a smudge.
-//
-// Everything every mark shares is here and nowhere else. A mark that restates
-// one of these is a mark that can be given a different answer by accident.
-
+// Shared by every icon. Icons are hidden from screen readers because each sits
+// inside a control that already has a name.
 const BASE = {
   viewBox: "0 0 24 24",
   fill: "none",
@@ -23,12 +13,7 @@ const BASE = {
 
 const DEFAULT_SIZE = 14;
 
-// A chevron that becomes an arrow. At rest only the head is drawn; on the way
-// in it travels the five pixels to where an arrow's point would be while the
-// shaft fades up behind it, ending exactly where the head now is. Both halves
-// read one custom property, so whatever is hovered or focused above the icon
-// drives it: a card can work the arrow inside it without the link knowing the
-// card is there. Under reduced motion the finished arrow is simply drawn.
+// Both paths read --arrow-live, so a hovered or focused parent animates the arrow.
 export function ArrowRightIcon({ size = DEFAULT_SIZE, className = "" }) {
   return (
     <svg {...BASE} className={className} width={size} height={size}>
@@ -47,17 +32,6 @@ export function SearchIcon({ size = DEFAULT_SIZE, className }) {
   );
 }
 
-export function ArrowUpIcon({ size = DEFAULT_SIZE, className }) {
-  return (
-    <svg {...BASE} className={className} width={size} height={size}>
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
-  );
-}
-
-// The phone and the tick are the two marks drawn with round ends: both are
-// pictures of an object rather than a rule, and a mitred corner on either
-// reads as a drafting mark instead.
 export function PhoneIcon({ size = 18, className }) {
   return (
     <svg
