@@ -1,9 +1,7 @@
 import { useEffect } from "react";
 import { SITE_ORIGIN } from "../../constants/site/SiteConstants";
 
-// One island, replaced as the reader moves between routes, so the markup
-// always describes the trail currently on the page. A route with no trail
-// takes the island out rather than leaving the last route's behind.
+// One script tag, replaced on each route and removed on routes with no trail.
 const SCRIPT_ID = "breadcrumb-schema";
 
 function buildList(route) {
@@ -28,9 +26,7 @@ function buildList(route) {
   };
 }
 
-// Writes the BreadcrumbList for the trail the page is rendering. It takes the
-// same route object the trail is built from, so the two cannot disagree:
-// structured data that contradicts the page is worse than none.
+// Built from the same route object as the visible trail, so the two match.
 export function useBreadcrumbSchema(route) {
   useEffect(() => {
     const remove = () => {

@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 
-// The default from the static head. A route that overrides it (the 404 sets
-// noindex) hands back this value when the next route mounts.
+// The static head's default; restored after a route like the 404 sets noindex.
 const DEFAULT_ROBOTS = "index,follow,max-image-preview:large,max-snippet:-1";
 
 function upsertMeta(attr, key, content) {
@@ -18,9 +17,7 @@ function upsertMeta(attr, key, content) {
   tag.setAttribute("content", content);
 }
 
-// One index.html serves every route, so on its own the head only ever
-// describes the home page. Each view hands its metadata here and the head is
-// rewritten to match the route the reader actually landed on.
+// One index.html serves every route, so each view rewrites the head for its route.
 export function useSeoMeta(meta) {
   useEffect(() => {
     const { title, description, canonical, robots, openGraph } = meta;

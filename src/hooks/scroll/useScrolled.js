@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
 
-// True once the page has moved past `threshold` pixels.
-//
-// A one-pixel sentinel pinned to the top of the document answers this without
-// a callback on every scroll frame: the observer fires twice per page, on the
-// way out of the viewport and on the way back in.
+// True once the page scrolls past `threshold` px. Uses a sentinel element and
+// an observer instead of a scroll listener.
 export function useScrolled(threshold = 12) {
   const [isPast, setIsPast] = useState(false);
 

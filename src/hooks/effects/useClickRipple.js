@@ -2,20 +2,8 @@ import { useEffect } from "react";
 
 const RIPPLE_LIFETIME_MS = 400;
 
-// Draws a short ripple at the cursor on every left-button press, anywhere on
-// the page. The layer is created once, sits above everything and never takes
-// a click, so a section with `overflow: hidden` cannot clip the ripple and no
-// control loses its own press feedback to it.
-//
-// The mark is coloured from the band it lands on rather than from the layer it
-// lives in. The layer hangs off the body, which carries the document's theme,
-// and with no hue in the palette that meant a near-white ring drawn on the
-// near-white bands that make up most of the page: present, measurable, and
-// invisible. Reading the surface under the cursor is what makes the press
-// register on every band instead of only the dark ones.
-//
-// No-op under prefers-reduced-motion, and re-checked on every press so a
-// setting changed mid-visit takes effect without a reload.
+// The ripple layer sits above everything and ignores clicks, so overflow:
+// hidden can't clip it. Its color comes from the band under the cursor.
 export function useClickRipple() {
   useEffect(() => {
     if (typeof document === "undefined") return undefined;
@@ -48,8 +36,7 @@ export function useClickRipple() {
       if (ink) ripple.style.borderColor = ink;
       ripple.style.left = `${event.clientX}px`;
       ripple.style.top = `${event.clientY}px`;
-      // animationend does not fire for a tab backgrounded mid-animation, so a
-      // timer clears the node either way and the layer never accumulates.
+      // animationend doesn't fire in a background tab, so a timer also removes the ripple.
       const sweep = window.setTimeout(
         () => ripple.remove(),
         RIPPLE_LIFETIME_MS,

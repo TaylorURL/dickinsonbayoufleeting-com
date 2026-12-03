@@ -1,21 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
-// The band is called in before its first pixel lands, so the entrance has run
-// by the time the reader is looking at it. Revealing on arrival means every
-// band is caught mid-animation, which reads as the page still loading.
+// Starts the reveal just before a band enters view, so it's done by the time it's seen.
 const DEFAULT_ROOT_MARGIN = "0px 0px 15% 0px";
 const DEFAULT_OPTIONS = { threshold: 0, once: true };
 
-// Reports whether an element has reached the viewport. The ref goes on the
-// element, and `revealed` picks between the hidden and settled utility sets the
-// caller holds.
-//
-// `revealed` starts true wherever a reveal cannot be observed - reduced motion,
-// no IntersectionObserver, an element already on screen at mount - so the block
-// carries its content rather than an empty box.
-//
-// options takes threshold and rootMargin as an IntersectionObserver does, plus
-// once, which is true by default: a block that has arrived stays arrived.
+// `revealed` starts true when it can't be observed (reduced motion, no
+// IntersectionObserver), so content is never left hidden. `once` defaults to true.
 export function useReveal(options) {
   const ref = useRef(null);
   const [revealed, setRevealed] = useState(false);
@@ -33,9 +23,7 @@ export function useReveal(options) {
       return undefined;
     }
 
-    // An element already above the fold at mount reveals straight away.
-    // Otherwise the observer's first async tick leaves a perceptible flash of
-    // hidden content.
+    // Reveal at once if already on screen, to avoid a flash before the first callback.
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
       setRevealed(true);

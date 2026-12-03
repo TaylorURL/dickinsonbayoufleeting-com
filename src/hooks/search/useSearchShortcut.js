@@ -1,9 +1,6 @@
 import { useEffect, useRef } from "react";
 
-// Whether the key that was pressed is going into something the reader is
-// writing in. A bare slash is the fastest way to open a search and the worst
-// possible thing to steal, because the character it eats is one somebody meant
-// to type into the message field.
+// A bare "/" typed in a field is text, not a shortcut.
 function isTyping(target) {
   if (!target) return false;
   if (target.isContentEditable) return true;
@@ -11,13 +8,8 @@ function isTyping(target) {
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
 }
 
-// Opens the palette on the two shortcuts a reader already knows: the command
-// pair, and a bare slash. The pair is deliberately not guarded against typing -
-// a reader who hits it inside a field meant to open the search - and the slash
-// is, because there it is just a character.
-//
-// The handler is bound once and reads the callback through a ref, so a parent
-// re-rendering does not tear the listener down and put an identical one back.
+// Cmd/Ctrl+K works even inside a field; "/" doesn't. The callback is read
+// through a ref, so the listener is bound once.
 export function useSearchShortcut(onOpen) {
   const open = useRef(onOpen);
   open.current = onOpen;
@@ -39,9 +31,7 @@ export function useSearchShortcut(onOpen) {
   }, []);
 }
 
-// The label the pill wears. A Mac reader is shown the command glyph and
-// everyone else Ctrl, because a shortcut printed in the wrong vocabulary reads
-// as a shortcut for somebody else's machine.
+// Macs show the command symbol; others show Ctrl.
 export function shortcutLabel() {
   if (typeof navigator === "undefined") return "Ctrl K";
   const mac = /Mac|iPhone|iPad|iPod/i.test(

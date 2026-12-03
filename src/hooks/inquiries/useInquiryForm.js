@@ -7,16 +7,7 @@ import {
   validateInquiry,
 } from "../../services/inquiries/InquiryFormService";
 
-// The state machine behind an inquiry form, held once because the site asks
-// for the same five things in two places. The fields, their rules and their
-// wording were already shared; what a form does with them - when a field is
-// allowed to call itself wrong, what a phone number is reformatted to as it is
-// typed, where focus goes when a submit is refused, and what the reader is
-// told when the send fails - was written out twice and had already started to
-// differ.
-//
-// The hosts are left with what actually differs between them: the modal has a
-// dialog to run and the contact page has a band to lay out.
+// Form state shared by the inquiry dialog and the contact page.
 
 const EMPTY = {
   firstName: "",
@@ -27,10 +18,9 @@ const EMPTY = {
 };
 
 /**
- * @param {string} formId The prefix the fields' element ids are built from,
- *   which is how a refused submit finds the first failing field to focus.
- * @param {(values: object) => Promise<void>} onSubmit What a completed form is
- *   handed to. It throws on anything but a delivered inquiry.
+ * @param {string} formId Prefix of the field ids; used to focus the first bad field.
+ * @param {(values: object) => Promise<void>} onSubmit Throws unless the inquiry
+ *   was delivered.
  */
 export function useInquiryForm({ formId, onSubmit = submitInquiry }) {
   const [values, setValues] = useState(EMPTY);
@@ -42,9 +32,7 @@ export function useInquiryForm({ formId, onSubmit = submitInquiry }) {
 
   const errors = useMemo(() => validateInquiry(values), [values]);
 
-  // A field speaks up once the reader has left it, or once a submit has been
-  // tried. Marking a field wrong while it is still being typed into calls it
-  // wrong before it is finished.
+  // Errors show after the field is left or a submit is tried, never mid-typing.
   const showError = useCallback(
     (key) => Boolean((attempted || touched[key]) && errors[key]),
     [attempted, touched, errors],
@@ -97,8 +85,6 @@ export function useInquiryForm({ formId, onSubmit = submitInquiry }) {
     setSubmitError("");
   }, []);
 
-  // Whether there is anything in the form worth asking about before it is
-  // thrown away.
   const hasContent = Object.values(values).some((value) => value.trim() !== "");
 
   return {
