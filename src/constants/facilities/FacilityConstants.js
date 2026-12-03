@@ -1,8 +1,7 @@
 import { PHONE_NUMBER } from "../contact/PhoneNumberConstants";
 
-// Both yards. The pages and the build's structured data all read from here, so
-// each rate, address and position is written once.
-// Stored as parts because search engines read the parts; the page shows one line.
+// Both yards. The pages and the build's structured data read from here, so each fact is written once.
+// Addresses are stored as parts because search engines read the parts; the page shows one line.
 function addressLine({ street, city, state, postalCode }) {
   return `${street}, ${city}, ${state} ${postalCode}`;
 }

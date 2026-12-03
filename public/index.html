@@ -26,11 +26,8 @@
     <meta content="en-US" name="language" />
     <meta content="US-TX" name="geo.region" />
     <meta content="Dickinson, Texas" name="geo.placename" />
-    <!-- The two tags below are filled by scripts/build-jsonld.js from the same
-         records the pages print a yard's position from. Typed in here instead,
-         they sat four kilometres from what the structured data at the end of
-         the body was telling Google. The placeholder is what the development
-         server shows, because the postbuild only runs on a real build. -->
+    <!-- Filled by scripts/build-jsonld.js from the same records the pages use, so the map position
+         matches the structured data. The dev server shows the placeholder (no postbuild). -->
     <meta content="stamped at build time" name="geo.position" />
     <meta content="stamped at build time" name="ICBM" />
     <meta content="Dickinson Bayou Fleeting" name="author" />
@@ -75,13 +72,8 @@
       name="twitter:image"
     />
     <meta content="Dickinson Bayou Fleeting logo" name="twitter:image:alt" />
-    <!-- The wordmark ships at four widths and the bar picks one from the same
-         candidates the preload carries, so the file fetched here is the file
-         the bar draws. A preload naming the widest one alone fetched half a
-         phone's worth of bytes ahead of everything else and then went unused,
-         because the bar had already chosen the small one. The type is declared
-         because the bar offers WebP first: a browser that cannot read it skips
-         this hint and fetches the PNG the markup falls back to. -->
+    <!-- Same widths as the bar's picture, so the preloaded file is the one the bar draws. Typed
+         WebP, so a browser that can't read it skips this and fetches the PNG fallback. -->
     <link
       rel="preload"
       as="image"
@@ -105,13 +97,8 @@
       href="/fonts/ibm-plex-sans-latin.woff2"
       crossorigin="anonymous"
     />
-    <!-- No preload for the frame the plate opens on. Two pages open on two
-         different frames - the hero on the towboat, every inner page on the
-         channel - and one document serves both, so a hint here would fetch the
-         wrong picture on six routes out of seven. The build stamps each route's
-         own markup into its own document, so the picture element naming the
-         right frame is in the file the reader is served and the preload
-         scanner has it in the same parse. -->
+    <!-- No preload for the plate's first frame: home and inner pages open on different frames.
+         The build writes each route's own picture element into its own document instead. -->
     <link
       href="https://gujgtjqqurildqurpffh.supabase.co"
       rel="preconnect"
@@ -154,10 +141,8 @@
         var endpoint = "https://sunday.tail1f78d7.ts.net/report";
         var site = "Dickinson Bayou Fleeting";
         var sent = 0;
-        // Nothing the page can intercept reaches the visitor's console. Each
-        // error is reported first and swallowed second, so the report is made
-        // whether or not the suppression holds. What survives is written by the
-        // browser's own network layer, which no page script can reach.
+        // Each error is reported first and swallowed second, so the report is made even if the
+        // suppression fails. Only the browser's own network errors still reach the console.
         var loud = false;
         var held = [];
         try {
@@ -167,10 +152,8 @@
             localStorage.removeItem("reporter-console");
           loud = localStorage.getItem("reporter-console") === "1";
         } catch (ignored) {}
-        // An extension injects its scripts into the page, so a rejection thrown
-        // inside one arrives at this handler with nothing of the site in its
-        // stack. A stack naming only extension scripts describes the visitor's
-        // browser; one carrying a single site frame is the site's.
+        // Extensions inject scripts into the page. A stack naming only extension scripts is the
+        // visitor's browser; one with a single site frame is the site's.
         function extensionOnly(stack) {
           var schemes = String(stack || "").match(/[a-z][a-z0-9+.-]*:\/\//gi);
           if (!schemes) return false;
@@ -180,10 +163,8 @@
           }
           return true;
         }
-        // A request the page makes writes its own failure to the console when it
-        // fails, and a collector that cannot be reached would then be the loudest
-        // thing on the page. The same request issued inside a worker writes
-        // nothing, so reports travel that way while the page is alive.
+        // A failed fetch from the page logs to the console; the same request from a worker does not,
+        // so reports go through a worker while the page is alive.
         var unloading = false;
         var worker = null;
         var workerFailed = false;
@@ -287,11 +268,8 @@
           }
           return parts.join(" ");
         }
-        // A media element that is torn down mid-load, or hands its <source>
-        // over to a codec the browser will not decode, fires this same error
-        // with nothing an operator can act on. A missing file still surfaces
-        // as an http 404 through the fetch wrapper below, so nothing that
-        // matters is lost by skipping these tags.
+        // Media torn down mid-load or handed an unsupported codec fires this with nothing actionable.
+        // A missing file still shows as a 404 through the fetch wrapper below.
         var MEDIA_LIFECYCLE_TAGS = {
           SOURCE: 1,
           VIDEO: 1,
@@ -299,12 +277,8 @@
           TRACK: 1,
           PICTURE: 1,
         };
-        // A speculative link is a hint the browser is free to decline, and
-        // declining one fires the same error event a failed fetch does. The
-        // faces are asked for a second time by @font-face, so a dropped
-        // preload takes nothing off the page; the request that would matter
-        // is the one the stylesheet makes, and it fires its own error. A hint
-        // the browser chose not to act on is the feature working.
+        // A declined preload hint fires the same error as a failed fetch. @font-face asks for the
+        // faces again and reports its own failure, so a dropped hint costs nothing.
         var SPECULATIVE_LINK_RELS = {
           preload: 1,
           modulepreload: 1,
@@ -321,11 +295,8 @@
           }
           return false;
         }
-        // The browser fires this as a global error when a ResizeObserver
-        // callback leaves it more work than the frame allows, then skips the
-        // next delivery to recover. It carries no error object and no stack,
-        // so it names nothing an operator can act on; a third-party script
-        // observing the page can trip it as easily as a first-party one.
+        // ResizeObserver loop overflow: the browser skips a frame to recover. No error object or stack,
+        // and third-party scripts can trip it too, so there is nothing to act on.
         function isBenignBrowserWarning(message) {
           var text = String(message || "");
           return (
@@ -335,41 +306,8 @@
             ) === 0
           );
         }
-        // What is left when a built file has been asked for three times and
-        // never arrived. Every route here is prerendered, so the reader is
-        // holding the whole first screen with none of its styling and nothing
-        // attached to it, the document reporting itself complete, and no sign
-        // that the page never finished. Nothing on that page can mend it: the
-        // stylesheet and the bundle are both named by a content hash, so the
-        // document itself is the only thing that knows what to ask for.
-        //
-        // Asking for the document again is the way out, and whether it is one
-        // is decided by whether the file can be reached at all. Any answer at
-        // all - the file serving, or a 404 because a deploy has replaced the
-        // set this tab was opened on - means the next document names files
-        // that are there. No answer means the reader is offline, and a reload
-        // would take the words off their screen and put a browser error page
-        // there instead, so the page stands and the failure is reported the
-        // way it always was.
-        //
-        // What stops a build that is genuinely missing a file from looping is
-        // which page was reloaded and when, written down before the reload is
-        // made. A reload comes back to the page it was made on, so a loop is
-        // always the same page failing again seconds later - and that is the
-        // reload having not worked, so the page stands and reports the way it
-        // always did. One wasted reload per page, and no more.
-        //
-        // Anything else is a drop this tab has not already tried to mend: a
-        // different page, or the same page long enough later to have been
-        // whole in between. Those get the same way out as the first one. This
-        // used to be a single reload for the life of the tab, and a tab that
-        // spent it kept every later drop with nothing on the page able to mend
-        // it - and session storage is copied into each tab opened from the
-        // page, so a tab that had recovered nothing could be born with the
-        // reload already spent. One reader met both halves inside two seconds:
-        // the home page dropped the stylesheet and recovered, and the next
-        // page dropped it on the same seconds and stood with the words on the
-        // glass and no styling on them.
+        // A built file failed three times. Reload the document once per page if the server answers at all
+        // (offline keeps the page); a repeat failure on the same page soon after stands and reports.
         var RECOVERED = "reporter-recovered";
         var LOOP_WINDOW = 30000;
         var reloading = false;
@@ -416,13 +354,8 @@
           };
           probe.send();
         }
-        // The stylesheet is the whole of the page's appearance, and it arrives
-        // as a tag the document parses, so nothing stands behind it. Every
-        // route here is prerendered, so one dropped request leaves the reader
-        // the entire first screen with none of its styling and no way back:
-        // the copy the page hides is dumped onto the glass and the colours go
-        // with the sheet. It is therefore asked for twice more over a widening
-        // gap, the same way the entry bundle is.
+        // Pages are prerendered, so a dropped stylesheet leaves the whole screen unstyled with no way
+        // back. It is retried twice more over a widening gap, like the entry bundle.
         var sheetTries = {};
         function retryStylesheet(href) {
           if (!href || href.indexOf(location.origin + "/") !== 0) return false;
@@ -451,33 +384,13 @@
               .indexOf("stylesheet") > -1
           );
         }
-        // Which file the browser actually asked for. An image here is almost
-        // never the one its src attribute names: the wordmark and the frame a
-        // plate opens on are both picture elements offering WebP first, and
-        // both carry a srcset the browser picks a width out of, so src is the
-        // last candidate on the list rather than the chosen one. Reported as
-        // src, every image failure on this site arrives under the name of a
-        // file that was never requested and that answers perfectly whenever
-        // anyone goes to check it. currentSrc is what was on the wire. It is
-        // empty on an element that never got as far as choosing, and on a link
-        // or a script, so the attribute stays behind it.
+        // Report currentSrc, the file actually requested: src is only the last srcset candidate. It is
+        // empty on links, scripts and images that never chose, so src stays as the fallback.
         function loadedFrom(target) {
           return target.currentSrc || target.src || target.href || "";
         }
-        // The wordmark in the bar and the frame behind the hero are pictures
-        // the reader is looking at, and a dropped request for one is final:
-        // the element has finished selecting and nothing asks again. What is
-        // left is a bar with no mark in it and a band with nothing behind the
-        // scrim, on a page reporting itself complete. So an image is asked for
-        // twice more over a widening gap, the same way the stylesheet and the
-        // entry bundle are, and it is reported only if it never comes.
-        //
-        // The asking is done on a detached image, so the element the reader is
-        // looking at is touched once and only when there is something to put
-        // in it. Pointing it at the file that just answered means taking the
-        // candidates off it first: a picture element runs its selection again
-        // whenever src changes, and would choose the same source it has
-        // already failed on.
+        // A dropped wordmark or hero frame never retries on its own, so it is asked for twice more on a
+        // detached image; the element's candidates are cleared first or it reselects the failed source.
         var imageTries = {};
         function retryImage(target) {
           var url = loadedFrom(target);
@@ -517,10 +430,8 @@
               ) {
                 if (MEDIA_LIFECYCLE_TAGS[event.target.tagName]) return;
                 if (isSpeculativeLink(event.target)) return;
-                // Something is already asking again for this one, and it is
-                // what reports if every attempt fails. A request the network
-                // dropped once and served on the second ask cost the reader
-                // nothing, and a page that recovered has nothing to report.
+                // Already being retried; that retry reports if every attempt fails, and a recovered
+                // request costs the reader nothing.
                 if (
                   event.target.hasAttribute &&
                   event.target.hasAttribute("data-retrying")
@@ -566,9 +477,8 @@
             if (!loud) event.preventDefault();
           }
         });
-        // A library writing to these is addressing whoever maintains the site
-        // rather than whoever is reading the page, so the message travels to the
-        // Pi instead of to the visitor's console.
+        // Library messages here are meant for the site's maintainer, not the reader, so they go
+        // to the Pi instead of the console.
         ["error", "warn", "trace"].forEach(function (level) {
           var original = console[level];
           console[level] = function () {
@@ -613,11 +523,8 @@
         }
       })();
     </script>
-    <!-- Traffic analytics. The site key is public by design: it says which
-         site a hit belongs to, and the collector accepts it only from this
-         site's own origins. It is third-party code on a third-party origin,
-         and it is attached after the load event so its parse and execute stay
-         out of the window the interaction metrics measure. -->
+    <!-- Traffic analytics. The site key is public by design; the collector accepts it only from this
+         site's origins. Attached after load to keep it out of the interaction metrics. -->
     <script>
       window.addEventListener("load", function () {
         var tracker = document.createElement("script");
@@ -644,12 +551,8 @@
       inquiries. Please enable JavaScript to view the full site.
     </noscript>
     <div id="root"></div>
-    <!-- The Schema.org graph, written into the tag below by
-         scripts/build-jsonld.js. The addresses, the rates, the number and the
-         positions in it are the facility records the pages themselves render,
-         so a fact stated to a reader and the same fact stated to a search
-         engine cannot part. The development server runs no postbuild, so the
-         graph is empty there. -->
+    <!-- The Schema.org graph, written below by scripts/build-jsonld.js from the same facility
+         records the pages render. Empty on the dev server, which runs no postbuild. -->
     <script type="application/ld+json">
       {}
     </script>

@@ -1,11 +1,5 @@
-// Lint rules for the whole project: the application source, the build scripts
-// and the one serverless function.
-//
-// React-specific and accessibility rules come from the react-app config that
-// react-scripts runs during the build, so this file carries the rules that
-// hold whether or not the build is running: the ones that catch a mistake
-// rather than a style preference. The build only ever looks at src, which is
-// why the scripts that write the shipped documents answer to this file alone.
+// Rules for src, the build scripts and the serverless function. React and accessibility rules come
+// from react-scripts at build time, which reads only src, so the scripts answer to this file alone.
 
 const react = require("eslint-plugin-react");
 const reactHooks = require("eslint-plugin-react-hooks");
