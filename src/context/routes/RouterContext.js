@@ -16,29 +16,15 @@ function readLocation() {
   return { path: window.location.pathname, hash: window.location.hash };
 }
 
-// How long an anchor is waited for before the reader is left at the top of the
-// page instead. A route arrives as its own chunk, so the section a link names
-// does not exist for the first few frames after the address changes.
+// How long to wait for an anchor on a route whose chunk is still loading.
 const ANCHOR_WAIT_MS = 2000;
 
 function stillness() {
   return !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 }
 
-// Scroll to the section a link named, once that section is in the document.
-//
-// A route that came from another route mounts a chunk at a time, and the anchor
-// is not there on the next frame. Looking once and giving up is what left a
-// reader partway down the page they had just left: nothing scrolled, and then
-// the arriving page grew under them and the browser held their old offset. So
-// the top of the new page is taken first, which is both the right place to be
-// while the chunk loads and a position the browser will not anchor away from,
-// and the section is taken when it appears.
-// Where the document has to sit for a section to be at the top of the viewport,
-// under the header the anchor offset reserves. The offset is worked out rather
-// than left to scrollIntoView, because a section that has not been rendered yet
-// (content-visibility: auto) does not always scroll when it is asked to, and a
-// number can be checked afterwards where a call cannot.
+// Computed by hand, not with scrollIntoView: a section that hasn't rendered yet
+// (content-visibility: auto) doesn't always scroll when asked.
 function anchorTarget(el) {
   const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
   const furthest = Math.max(
@@ -50,9 +36,6 @@ function anchorTarget(el) {
 }
 
 function scrollToAnchor(id, fromAnotherRoute) {
-  // Already on the page the anchor is on: the section is mounted and the page
-  // has stopped growing, so the reader gets the animation they would expect
-  // from a link that only moves them down the page they are reading.
   if (!fromAnotherRoute) {
     const el = document.getElementById(id);
     if (el) {
@@ -65,16 +48,12 @@ function scrollToAnchor(id, fromAnotherRoute) {
     return;
   }
 
-  // Coming from another route the top of the new page is taken first. It is
-  // where the reader belongs while the chunk loads, and it is a position the
-  // browser will not anchor away from when the page grows.
+  // From another route, jump to the top first: the browser won't hold the old
+  // offset there while the new page grows.
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
-  // Then the section, once there is one. A route arrives a chunk at a time, so
-  // the anchor is not in the document for the first few frames, and the page
-  // keeps growing after it is, which moves the offset. Both are answered by
-  // measuring again every frame and stopping once the document is where the
-  // measurement says it should be and has stayed there.
+  // Then re-measure every frame until the section exists and the scroll has
+  // stayed on it for two frames, since the page keeps growing.
   const deadline = performance.now() + ANCHOR_WAIT_MS;
   let holds = 0;
   const look = () => {
@@ -93,10 +72,8 @@ function scrollToAnchor(id, fromAnotherRoute) {
   requestAnimationFrame(look);
 }
 
-// The build renders every route into a document of its own, and the render has
-// no address bar to read the path out of, so the path is handed in. In the
-// browser nothing passes it and the location is read as it always was, which is
-// the same path the document was stamped for.
+// The build passes the path (a prerender has no address bar); the browser reads
+// the location.
 export function RouterProvider({ children, path: initialPath }) {
   const [{ path, hash }, setLocation] = useState(() =>
     initialPath ? { path: initialPath, hash: "" } : readLocation(),
@@ -119,8 +96,7 @@ export function RouterProvider({ children, path: initialPath }) {
     const sameHash = url.hash === window.location.hash;
 
     if (samePath && sameHash) {
-      // Re-clicking the current location should still scroll to top or
-      // to the anchor if one was supplied.
+      // Clicking the current location still scrolls to the top or to its anchor.
       if (url.hash) {
         const el = document.getElementById(url.hash.slice(1));
         if (el) {
@@ -146,8 +122,7 @@ export function RouterProvider({ children, path: initialPath }) {
     if (url.hash) {
       scrollToAnchor(url.hash.slice(1), !samePath);
     } else if (scroll) {
-      // Dropping the anchor is a move too: a reader on /contact#location who
-      // asks for /contact is asking for the top of it.
+      // Dropping the anchor means the top of the page.
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
   }, []);
@@ -167,7 +142,6 @@ export function useRouter() {
   return ctx;
 }
 
-// Trailing slashes are stripped so "/about" and "/about/" compare equal.
 export function normalisePath(p) {
   if (!p) return "/";
   if (p.length > 1 && p.endsWith("/")) return p.slice(0, -1);
