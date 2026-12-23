@@ -8,24 +8,6 @@ import { initGoogleTracking } from "./services/tracking/GoogleTrackingService";
 // router rewrites on the first navigation.
 initGoogleTracking();
 
-// A meta tag can't read a CSS variable, so theme-color is copied from the token
-// once the stylesheet is in. Until then, color-scheme colors the browser chrome.
-function paintBrowserChrome() {
-  const ground = getComputedStyle(document.documentElement)
-    .getPropertyValue("--color-app-bg")
-    .trim();
-  if (!ground) return;
-  let meta = document.querySelector('meta[name="theme-color"]');
-  if (!meta) {
-    meta = document.createElement("meta");
-    meta.name = "theme-color";
-    document.head.appendChild(meta);
-  }
-  meta.content = ground;
-}
-
-paintBrowserChrome();
-
 const container = document.getElementById("root");
 
 // Prerendered pages are hydrated. The dev server sends an empty shell, so both

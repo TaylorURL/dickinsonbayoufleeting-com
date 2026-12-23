@@ -30,12 +30,3 @@ export function useSearchShortcut(onOpen) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 }
-
-// Macs show the command symbol; others show Ctrl.
-export function shortcutLabel() {
-  if (typeof navigator === "undefined") return "Ctrl K";
-  const mac = /Mac|iPhone|iPad|iPod/i.test(
-    navigator.platform || navigator.userAgent || "",
-  );
-  return mac ? "\u2318K" : "Ctrl K";
-}

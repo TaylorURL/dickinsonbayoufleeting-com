@@ -4,48 +4,53 @@ import {
 } from "../../constants/contact/PhoneNumberConstants";
 import Button from "../ui/Button";
 import { Container } from "../ui/Container";
-import { MICRO } from "../../constants/ui/LayoutConstants";
-import { Section } from "../ui/Section";
-import { Reveal } from "../ui/Reveal";
+import Film from "../ui/Film";
+import { PhoneIcon } from "../ui/PhoneIcon";
 
+// The words sit under the film, not on it: the barge crosses the whole frame.
+// picture={false} leaves the film out, for pages that are only read.
 function CTAStrip({
-  title = "Take a yard on a lease.",
-  body = "Tell us the footprint you need and the reach your tow runs. We send written lease terms inside one business day, and the line is faster still.",
+  title,
+  body,
   primary = { label: "Get Lease Terms", to: "/contact" },
+  picture = true,
 }) {
-  const phoneHref = telHref();
-  return (
-    <Section surface="dark" aria-label="Get in touch">
-      <Container>
-        <Reveal className="grid grid-cols-[minmax(0,1fr)] gap-y-8 md:grid-cols-12 md:items-end md:gap-x-grid-gutter">
-          <div className="flex min-w-0 flex-col gap-5 md:col-span-7">
-            <h2 className="m-0 text-h2-mobile text-primary md:text-h2">
-              {title}
-            </h2>
-            <p className="m-0 text-lead-mobile text-secondary md:text-lead">
-              {body}
-            </p>
-          </div>
+  const padTop = picture ? "pt-6 md:pt-8" : "pt-9 md:pt-10";
 
-          <div className="flex min-w-0 flex-col items-start gap-5 border-t border-border-strong pt-6 md:col-span-5 md:items-end md:text-right">
-            <p className={`${MICRO} m-0 text-faint`}>Direct Line</p>
-            <a
-              href={phoneHref}
-              className="inline-flex items-center rounded-sm font-mono text-figure tabular-nums text-primary no-underline transition-colors duration-quick ease-settle hover:text-highlight focus-visible:shadow-focus focus-visible:outline-none"
-            >
-              {PHONE_NUMBER}
-            </a>
-            <Button
-              variant="primary"
-              to={primary.to}
-              className="w-full xs:w-auto"
-            >
-              {primary.label}
-            </Button>
-          </div>
-        </Reveal>
+  return (
+    <section data-surface="dark" aria-label="Get in touch" className="relative">
+      {picture ? (
+        <Film className="relative aspect-video md:aspect-auto md:h-tow" />
+      ) : null}
+      <Container
+        className={`grid grid-cols-[minmax(0,1fr)] gap-x-9 gap-y-5 pb-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end ${padTop}`}
+      >
+        <div className="flex max-w-prose flex-col gap-3">
+          <h2 className="m-0 text-h2-mobile text-primary md:text-h2">
+            {title}
+          </h2>
+          <p className="m-0 text-lead-mobile text-secondary md:text-lead">
+            {body}
+          </p>
+        </div>
+        <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-7">
+          <a
+            href={telHref()}
+            className="inline-flex min-h-control-md items-center gap-3 whitespace-nowrap rounded-sm font-condensed text-figure tabular-nums text-primary no-underline"
+          >
+            <PhoneIcon size={24} className="flex-none" />
+            {PHONE_NUMBER}
+          </a>
+          <Button
+            variant="primary"
+            to={primary.to}
+            className="w-full xs:w-auto"
+          >
+            {primary.label}
+          </Button>
+        </div>
       </Container>
-    </Section>
+    </section>
   );
 }
 

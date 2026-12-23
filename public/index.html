@@ -18,7 +18,8 @@
     <link href="%PUBLIC_URL%/apple-touch-icon.png" rel="apple-touch-icon" />
     <link href="https://dickinsonbayoufleeting.com/" rel="canonical" />
     <meta content="width=device-width,initial-scale=1" name="viewport" />
-    <meta content="dark light" name="color-scheme" />
+    <meta content="light" name="color-scheme" />
+    <meta content="#f4f3ef" name="theme-color" />
     <meta
       content="index,follow,max-image-preview:large,max-snippet:-1"
       name="robots"
@@ -78,16 +79,16 @@
       rel="preload"
       as="image"
       type="image/webp"
-      href="/images/DBF-Logo-White.webp"
-      imagesrcset="/images/DBF-Logo-White-120.webp 120w, /images/DBF-Logo-White-240.webp 240w, /images/DBF-Logo-White-320.webp 320w, /images/DBF-Logo-White.webp 476w"
-      imagesizes="(max-width: 899px) 85px, 104px"
+      href="/images/DBF-Logo-Black.webp"
+      imagesrcset="/images/DBF-Logo-Black-120.webp 120w, /images/DBF-Logo-Black-240.webp 240w, /images/DBF-Logo-Black-320.webp 320w, /images/DBF-Logo-Black.webp 476w"
+      imagesizes="(max-width: 899px) 98px, 130px"
       fetchpriority="high"
     />
     <link
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/barlow-condensed-700-latin.woff2"
+      href="/fonts/barlow-condensed-600-latin.woff2"
       crossorigin="anonymous"
     />
     <link
@@ -97,8 +98,15 @@
       href="/fonts/ibm-plex-sans-latin.woff2"
       crossorigin="anonymous"
     />
-    <!-- No preload for the plate's first frame: pages open on different frames,
-         so the build writes each one. -->
+    <!-- The coast chart is the main picture on Home and leads every other page
+         above phone width. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/svg+xml"
+      href="/images/upper-texas-coast.svg"
+      fetchpriority="high"
+    />
     <link
       href="https://gujgtjqqurildqurpffh.supabase.co"
       rel="preconnect"
@@ -109,9 +117,9 @@
       @font-face {
         font-family: "Barlow Condensed";
         font-style: normal;
-        font-weight: 700;
+        font-weight: 600;
         font-display: swap;
-        src: url("/fonts/barlow-condensed-700-latin.woff2") format("woff2");
+        src: url("/fonts/barlow-condensed-600-latin.woff2") format("woff2");
         unicode-range:
           U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
           U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
@@ -389,7 +397,7 @@
         function loadedFrom(target) {
           return target.currentSrc || target.src || target.href || "";
         }
-        // A lost wordmark or hero frame is retried twice on a detached image;
+        // A lost picture is retried twice on a detached image;
         // clear candidates before reuse.
         var imageTries = {};
         function retryImage(target) {
@@ -541,15 +549,6 @@
     </script>
   </head>
   <body>
-    <noscript>
-      Dickinson Bayou Fleeting provides coastal barge fleeting, marine services
-      and long-term waterfront dock leasing on Galveston Bay, the Houston Ship
-      Channel, the Gulf Intracoastal Waterway and the upper Texas Gulf Coast,
-      serving Dickinson, Texas City, Houston, Pasadena, League City, Kemah,
-      Bacliff, Seabrook, La Marque, Galveston, Freeport and the surrounding
-      coastal Texas waterways. Call 713-859-0169 for marine fleeting and lease
-      inquiries. Please enable JavaScript to view the full site.
-    </noscript>
     <div id="root"></div>
     <!-- Schema.org graph, written by scripts/build-jsonld.js from the facility
          records. Empty in dev. -->

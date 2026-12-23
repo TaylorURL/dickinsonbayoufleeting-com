@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useState } from "react";
 import {
   MESSAGE_CAP,
   formatPhone,
@@ -17,20 +17,35 @@ const EMPTY = {
   message: "",
 };
 
+function clean(key, raw) {
+  if (key === "phone") return formatPhone(raw);
+  return key === "message" ? raw.slice(0, MESSAGE_CAP) : raw;
+}
+
 /**
  * @param {string} formId Prefix of the field ids; used to focus the first bad field.
- * @param {(values: object) => Promise<void>} onSubmit Throws unless the inquiry
- *   was delivered.
  */
-export function useInquiryForm({ formId, onSubmit = submitInquiry }) {
+export function useInquiryForm({ formId }) {
   const [values, setValues] = useState(EMPTY);
+  // What the note opened with, so untouched text never counts as a draft.
+  const [startNote, setStartNote] = useState("");
   const [touched, setTouched] = useState({});
   const [attempted, setAttempted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  const errors = useMemo(() => validateInquiry(values), [values]);
+  // The note a yard's button opens with says nothing about the job, so on its
+  // own it is still an empty message.
+  const errors = useMemo(
+    () =>
+      validateInquiry(
+        values.message.trim() === startNote.trim()
+          ? { ...values, message: "" }
+          : values,
+      ),
+    [values, startNote],
+  );
 
   // Errors show after the field is left or a submit is tried, never mid-typing.
   const showError = useCallback(
@@ -39,14 +54,21 @@ export function useInquiryForm({ formId, onSubmit = submitInquiry }) {
   );
 
   const change = useCallback((key, raw) => {
-    const value =
-      key === "phone"
-        ? formatPhone(raw)
-        : key === "message"
-          ? raw.slice(0, MESSAGE_CAP)
-          : raw;
+    const value = clean(key, raw);
     setValues((prev) => ({ ...prev, [key]: value }));
   }, []);
+
+  // A prerendered form can be typed into before this runs, and the first render
+  // after it would blank those fields. Before paint, so nothing can come between.
+  useLayoutEffect(() => {
+    const typed = Object.keys(EMPTY).flatMap((key) => {
+      const raw = document.getElementById(`${formId}-${key}`)?.value;
+      return raw ? [[key, clean(key, raw)]] : [];
+    });
+    if (typed.length) {
+      setValues((prev) => ({ ...prev, ...Object.fromEntries(typed) }));
+    }
+  }, [formId]);
 
   const blur = useCallback((key) => {
     setTouched((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
@@ -65,7 +87,7 @@ export function useInquiryForm({ formId, onSubmit = submitInquiry }) {
       }
       setSubmitting(true);
       try {
-        await onSubmit(values);
+        await submitInquiry(values);
         setSubmitting(false);
         setSubmitted(true);
       } catch (error) {
@@ -73,11 +95,12 @@ export function useInquiryForm({ formId, onSubmit = submitInquiry }) {
         setSubmitError(inquiryErrorMessage(error));
       }
     },
-    [errors, formId, onSubmit, values],
+    [errors, formId, values],
   );
 
-  const reset = useCallback(() => {
-    setValues(EMPTY);
+  const reset = useCallback((note = "") => {
+    setValues({ ...EMPTY, message: note });
+    setStartNote(note);
     setTouched({});
     setAttempted(false);
     setSubmitted(false);
@@ -85,7 +108,10 @@ export function useInquiryForm({ formId, onSubmit = submitInquiry }) {
     setSubmitError("");
   }, []);
 
-  const hasContent = Object.values(values).some((value) => value.trim() !== "");
+  const hasContent = Object.entries(values).some(
+    ([key, value]) =>
+      value.trim() !== (key === "message" ? startNote.trim() : ""),
+  );
 
   return {
     values,

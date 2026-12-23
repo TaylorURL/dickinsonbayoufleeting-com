@@ -1,26 +1,47 @@
+import { useEffect, useRef } from "react";
 import {
   PHONE_NUMBER,
   telHref,
 } from "../../../constants/contact/PhoneNumberConstants";
-import { FACILITIES } from "../../../constants/facilities/FacilityConstants";
+import { AERIAL_CREDIT } from "../../../constants/facilities/AerialConstants";
 import { HOURS } from "../../../constants/hours/HoursConstants";
 import InquiryFields from "../../../components/inquiries/InquiryFields";
 import InquiryErrorSummary from "../../../components/inquiries/InquiryErrorSummary";
 import Button from "../../../components/ui/Button";
 import Confirmation from "../../../components/ui/Confirmation";
-import { CODE, MICRO } from "../../../constants/ui/LayoutConstants";
 import { Container } from "../../../components/ui/Container";
-import { Eyebrow } from "../../../components/ui/Eyebrow";
 import { Section } from "../../../components/ui/Section";
 import { FIELD } from "../../../constants/themes/FieldStyleConstants";
-import { Reveal } from "../../../components/ui/Reveal";
 import { MESSAGE_CAP } from "../../../services/inquiries/InquiryFormService";
 import { useInquiryForm } from "../../../hooks/inquiries/useInquiryForm";
 
 const FORM_ID = "contactForm";
 
-const FORM_CARD =
-  "relative rounded-md border border-border bg-surface before:absolute before:-left-px before:-top-px before:h-[2px] before:w-rule-long before:bg-highlight before:content-['']";
+const PANEL =
+  "rounded-sm border border-border-strong bg-surface p-5 md:p-7 md:col-span-6 md:col-start-7 md:row-start-1";
+
+// From 1240px the form rises over the water side of the page header, so its
+// first fields sit beside the heading.
+const RISEN = "xl:mt-[calc(80px-var(--plate-page))]";
+
+function Hours() {
+  return (
+    <div className="flex flex-col gap-3">
+      <h2 className="m-0 text-h4 text-primary">Hours</h2>
+      <dl className="m-0 border-t border-primary">
+        {HOURS.map((hours) => (
+          <div
+            key={hours.id}
+            className="grid grid-cols-[104px_minmax(0,1fr)] gap-x-5 border-b border-border py-3 text-base"
+          >
+            <dt className="text-faint">{hours.label}</dt>
+            <dd className="m-0 text-primary">{hours.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
 
 function ContactSection() {
   const {
@@ -35,151 +56,139 @@ function ContactSection() {
     submitted,
     submitError,
   } = useInquiryForm({ formId: FORM_ID });
+  const sent = useRef(null);
+
+  // The note is far shorter than the form it replaces, so on a phone it would
+  // land above the screen.
+  useEffect(() => {
+    if (!submitted) return;
+    sent.current.focus({ preventScroll: true });
+    sent.current.scrollIntoView({ block: "nearest" });
+  }, [submitted]);
+
+  // The error list arrives above the field that was given focus and pushes it
+  // down, under the call bar on a phone.
+  useEffect(() => {
+    const field = document.activeElement;
+    if (attempted && field?.id.startsWith(FORM_ID)) {
+      field.scrollIntoView({ block: "center" });
+    }
+  }, [attempted]);
 
   const phoneHref = telHref();
 
   return (
-    <Section surface="light" id="contact" aria-label="Contact">
-      <Container>
-        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 md:grid-cols-12 md:gap-x-grid-gutter">
-          <Reveal as="aside" className="flex flex-col gap-7 md:col-span-5">
-            <div className="flex flex-col items-start gap-5">
-              <Eyebrow>Reach the office</Eyebrow>
-              <h2 className="m-0 min-w-0 text-h2-mobile text-primary md:text-h2">
-                Talk to a person who knows the dock.
-              </h2>
-              <p className="m-0 font-body text-lead-mobile text-secondary md:text-lead">
-                Single-barge job or year-long lease, we take both. Phone is
-                fastest. The form reaches whoever is on shift.
+    <Section id="contact" aria-label="Contact" className="pt-7 md:pt-9">
+      <Container className="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-12 md:gap-x-grid-gutter">
+        {submitted ? (
+          <div
+            ref={sent}
+            tabIndex={-1}
+            role="status"
+            className={`flex scroll-mt-anchor animate-rise flex-col items-start justify-center gap-4 outline-none motion-reduce:animate-none ${PANEL}`}
+          >
+            <Confirmation phone={PHONE_NUMBER} />
+            <div className="flex w-full flex-col gap-3 pt-2 xs:w-auto xs:flex-row">
+              <Button href={phoneHref}>Call {PHONE_NUMBER}</Button>
+              <Button href="#before-you-call">What to Have Ready</Button>
+            </div>
+          </div>
+        ) : (
+          <form
+            onSubmit={submit}
+            noValidate
+            aria-label="Quote Request"
+            aria-busy={submitting}
+            className={`flex flex-col gap-5 ${PANEL} ${RISEN}`}
+          >
+            <div className="flex flex-col gap-2">
+              <h2 className="m-0 text-h3 text-primary">Send a Note</h2>
+              <p className="m-0 text-base text-secondary">
+                Tell us the footprint you need and the reach your tow runs. We
+                send terms inside one business day. All fields are required.
               </p>
+              <noscript>
+                <p className="m-0 text-base font-semibold text-primary">
+                  This form needs JavaScript to send. Call{" "}
+                  <a href={phoneHref} className="text-primary">
+                    {PHONE_NUMBER}
+                  </a>{" "}
+                  instead.
+                </p>
+              </noscript>
             </div>
 
-            <dl className="m-0 flex flex-col gap-6 border-t-2 border-highlight p-0 pt-6">
-              <div className="flex flex-col gap-[6px]">
-                <dt className={`${MICRO} text-faint`}>Direct Line</dt>
-                <dd className="m-0">
-                  <a
-                    href={phoneHref}
-                    className="inline-flex items-center rounded-sm font-mono text-figure tabular-nums text-primary no-underline transition-colors duration-quick ease-settle hover:text-highlight focus-visible:shadow-focus focus-visible:outline-none"
+            {attempted ? (
+              <InquiryErrorSummary idPrefix={FORM_ID} errors={errors} />
+            ) : null}
+
+            <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-5 gap-y-6 [text-wrap:pretty] xs:grid-cols-2">
+              <InquiryFields
+                idPrefix={FORM_ID}
+                values={values}
+                errors={errors}
+                shown={showError}
+                onChange={change}
+                onBlur={blur}
+                counter={
+                  <span
+                    className={`${FIELD.counter} text-right md:min-w-[84px]`}
                   >
-                    {PHONE_NUMBER}
-                  </a>
-                </dd>
-              </div>
-              <div className="flex flex-col gap-3">
-                <dt className={`${MICRO} text-faint`}>Hours</dt>
-                <dd className="m-0 flex flex-col gap-3">
-                  {HOURS.map((h) => (
-                    <span key={h.label} className="flex flex-col gap-1">
-                      <span className="font-body text-small-strong text-primary">
-                        {h.label}
-                      </span>
-                      <span className="font-body text-small text-secondary">
-                        {h.value}
-                      </span>
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            </dl>
-
-            <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-5 border-t border-border p-0 pt-6">
-              {FACILITIES.map((f) => (
-                <li
-                  key={f.id}
-                  className="flex min-w-[250px] flex-1 flex-col gap-[6px] border-l-2 border-border-strong pl-3"
-                >
-                  <span className={`${CODE} text-primary`}>{f.name}</span>
-                  <span className="font-body text-small-strong text-secondary">
-                    {f.address}
+                    {values.message.length} / {MESSAGE_CAP}
                   </span>
-                  <span className="font-body text-small text-faint">
-                    {f.region}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+                }
+              />
+            </div>
 
-          <Reveal className="md:col-span-7">
-            {submitted ? (
+            {submitError ? (
               <div
-                role="status"
-                className={`flex animate-rise flex-col gap-3 p-5 motion-reduce:animate-none md:p-7 ${FORM_CARD}`}
+                role="alert"
+                className="flex flex-col items-start gap-3 border border-danger bg-danger-soft p-4 xs:flex-row xs:items-center xs:justify-between"
               >
-                <Confirmation phone={PHONE_NUMBER} />
+                <p className="m-0 text-small-strong text-danger">
+                  {submitError}
+                </p>
+                <Button size="sm" href={phoneHref} className="flex-none">
+                  Call Instead
+                </Button>
               </div>
-            ) : (
-              <form
-                onSubmit={submit}
-                noValidate
-                aria-label="Quote Request"
-                className={`flex flex-col gap-6 p-5 md:p-7 ${FORM_CARD}`}
+            ) : null}
+
+            <div className="flex flex-col gap-3 xs:flex-row-reverse xs:items-center xs:justify-between">
+              <Button
+                variant="primary"
+                type="submit"
+                disabled={submitting}
+                className="w-full disabled:opacity-70 xs:w-auto xs:min-w-[148px]"
               >
-                <div className="flex flex-col gap-[14px]">
-                  <p className="m-0 font-mono text-eyebrow uppercase text-primary">
-                    Send a Note
-                  </p>
-                  <p className="m-0 font-body text-base text-secondary">
-                    Tell us the footprint you need and the reach your tow runs.
-                    We send terms inside one business day.
-                  </p>
-                  <p className="m-0 font-body text-small text-faint">
-                    All fields are required. We do not sell what you send us.
-                  </p>
-                </div>
+                {submitting ? "Sending…" : "Send Request"}
+              </Button>
+              <p className="m-0 text-small text-faint">
+                We do not sell what you send us.
+              </p>
+            </div>
+          </form>
+        )}
 
-                {attempted ? (
-                  <InquiryErrorSummary idPrefix={FORM_ID} errors={errors} />
-                ) : null}
-
-                {/* Fields align to the bottom of each row, so a hint under one
-                    label doesn't put side-by-side boxes at different heights. */}
-                <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-5 xs:grid-cols-2">
-                  <InquiryFields
-                    idPrefix={FORM_ID}
-                    values={values}
-                    errors={errors}
-                    shown={showError}
-                    onChange={change}
-                    onBlur={blur}
-                    counter={
-                      <span className={FIELD.counter}>
-                        {values.message.length} / {MESSAGE_CAP}
-                      </span>
-                    }
-                  />
-                </div>
-
-                <div className="flex flex-col-reverse items-stretch gap-3 xs:flex-row xs:items-center xs:justify-end">
-                  <Button
-                    variant="ghost"
-                    href={phoneHref}
-                    className="w-full xs:w-auto"
-                  >
-                    Call Instead
-                  </Button>
-                  <Button
-                    variant="primary"
-                    type="submit"
-                    disabled={submitting}
-                    className="w-full xs:w-auto"
-                  >
-                    {submitting ? "Sending…" : "Send Request"}
-                  </Button>
-                </div>
-
-                {submitError ? (
-                  <p
-                    role="alert"
-                    className="m-0 font-body text-small text-danger"
-                  >
-                    {submitError}
-                  </p>
-                ) : null}
-              </form>
-            )}
-          </Reveal>
+        <div className="flex flex-col gap-7 md:col-span-6 md:col-start-1 md:row-start-1 xl:pr-7">
+          <Hours />
+          <figure className="m-0 hidden flex-1 flex-col gap-2 md:flex">
+            <div className="relative min-h-[160px] flex-1">
+              <img
+                src="/images/contact-wharf-960.webp"
+                alt="Aerial of a working wharf at Freeport: a barge along the bulkhead and boats in the slip beside it."
+                width={960}
+                height={540}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-bottom"
+              />
+            </div>
+            <figcaption className="flex flex-wrap justify-between gap-x-5 text-caption text-faint">
+              <span>Freeport waterfront</span>
+              <span>{AERIAL_CREDIT}</span>
+            </figcaption>
+          </figure>
         </div>
       </Container>
     </Section>

@@ -11,7 +11,14 @@ import {
   searchSite,
 } from "../../utils/search/SearchIndexUtility";
 import { useRouter } from "../../hooks/routes/useRouter";
+import {
+  PHONE_NUMBER,
+  telHref,
+} from "../../constants/contact/PhoneNumberConstants";
 import { ArrowRightIcon } from "../ui/ArrowRightIcon";
+import Button from "../ui/Button";
+import { CloseIcon } from "../ui/CloseIcon";
+import { PhoneIcon } from "../ui/PhoneIcon";
 import { SearchIcon } from "../ui/SearchIcon";
 import { Dialog } from "../ui/Dialog";
 
@@ -89,7 +96,8 @@ function SiteSearch({ open, onClose }) {
         setCursor((c) => (c + step + results.length) % results.length);
         return;
       }
-      if (event.key === "Enter") {
+      // Enter on the close button or a row belongs to that control.
+      if (event.key === "Enter" && event.target === inputRef.current) {
         event.preventDefault();
         go(results[cursor]);
       }
@@ -108,26 +116,22 @@ function SiteSearch({ open, onClose }) {
         if (e.target === e.currentTarget) onClose();
       }}
       className="items-start justify-center bg-overlay-scrim px-4 pb-8 pt-[10dvh]"
-      panelClassName="flex max-h-full w-full max-w-palette animate-rise flex-col overflow-hidden rounded-md bg-surface shadow-raise outline outline-1 -outline-offset-1 outline-border-strong motion-reduce:animate-none"
+      panelClassName="flex max-h-full w-full max-w-palette animate-rise flex-col overflow-hidden rounded-sm bg-surface shadow-raise outline outline-1 -outline-offset-1 outline-border-strong motion-reduce:animate-none"
       data-surface="light"
     >
       <h2 id={labelId} className="sr-only">
         Search this site
       </h2>
 
-      <div className="flex h-control-lg shrink-0 items-center gap-3 border-b border-border bg-field-surface px-4">
-        <SearchIcon
-          size={16}
-          className="flex-none text-faint"
-          aria-hidden="true"
-        />
+      <div className="flex h-control-lg shrink-0 items-center gap-3 border-b border-border bg-field-surface pl-4 pr-1">
+        <SearchIcon size={18} className="flex-none text-faint" />
         {/* 16px or larger: below that, phones zoom the page to the field and
               stay zoomed after the dialog closes. */}
         <input
           ref={inputRef}
           type="text"
           role="combobox"
-          aria-expanded="true"
+          aria-expanded={results.length > 0}
           aria-controls={listId}
           aria-autocomplete="list"
           aria-label="Search this site"
@@ -139,27 +143,37 @@ function SiteSearch({ open, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close search"
-          className="hidden shrink-0 cursor-pointer rounded-sm px-2 py-1 font-body text-micro font-medium leading-none text-faint shadow-edge transition-colors duration-quick ease-settle hover:bg-layer-2 hover:text-primary focus-visible:shadow-focus focus-visible:outline-none sm:inline-block"
+          aria-label="Close Search"
+          className="inline-flex h-control-md w-control-md flex-none items-center justify-center rounded-sm text-faint transition-colors duration-quick ease-settle hover:text-primary focus-visible:shadow-focus focus-visible:outline-none"
         >
-          Esc
+          <CloseIcon size={20} />
         </button>
       </div>
 
-      <div
-        ref={listRef}
-        id={listId}
-        role="listbox"
-        aria-label="Search results"
-        className="flex min-h-0 flex-col overflow-y-auto overscroll-contain p-2"
-      >
-        {results.length === 0 ? (
-          <p className="m-0 px-5 py-10 text-center text-small leading-relaxed text-muted">
-            Nothing matches that. The line answers anything the site would have
-            told you.
-          </p>
-        ) : (
-          results.map((entry, index) => (
+      {results.length === 0 ? (
+        <div className="flex flex-col items-start gap-4 p-5">
+          <div role="status" className="flex flex-col gap-1">
+            <p className="m-0 font-condensed text-h4 text-primary">
+              Nothing matches that.
+            </p>
+            <p className="m-0 text-base text-secondary">
+              The line answers anything the site would have told you.
+            </p>
+          </div>
+          <Button href={telHref()}>
+            <PhoneIcon className="flex-none" />
+            Call {PHONE_NUMBER}
+          </Button>
+        </div>
+      ) : (
+        <div
+          ref={listRef}
+          id={listId}
+          role="listbox"
+          aria-label="Search results"
+          className="flex min-h-0 flex-col overflow-y-auto overscroll-contain p-2"
+        >
+          {results.map((entry, index) => (
             // Pointer and arrow keys move the same highlight, so Enter always
             // opens the row that looks selected.
             <button
@@ -172,17 +186,11 @@ function SiteSearch({ open, onClose }) {
               onClick={() => go(entry)}
               className="group flex min-h-control-md w-full items-center gap-3 rounded-sm bg-transparent px-3 py-2 text-left transition-colors duration-quick ease-settle focus-visible:shadow-focus focus-visible:outline-none data-[active=false]:hover:bg-layer-2 data-[active=true]:bg-highlight"
             >
-              <span
-                className="w-code-sm flex-none font-mono text-micro font-medium tabular-nums text-muted group-data-[active=true]:text-on-highlight group-data-[active=true]:opacity-70"
-                aria-hidden="true"
-              >
-                {entry.code}
-              </span>
               <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="truncate text-base font-semibold leading-snug text-primary group-data-[active=true]:text-on-highlight">
+                <span className="line-clamp-2 text-base font-semibold leading-snug text-primary group-data-[active=true]:text-on-highlight">
                   <Marked text={entry.label} query={query} />
                 </span>
-                <span className="truncate text-micro font-normal leading-snug text-muted group-data-[active=true]:text-on-highlight group-data-[active=true]:opacity-80">
+                <span className="line-clamp-2 text-small text-faint sm:line-clamp-1 group-data-[active=true]:text-on-highlight group-data-[active=true]:opacity-80">
                   {entry.hint}
                 </span>
               </span>
@@ -191,9 +199,9 @@ function SiteSearch({ open, onClose }) {
                 className="shrink-0 text-on-highlight opacity-0 transition-opacity duration-quick group-data-[active=true]:opacity-100"
               />
             </button>
-          ))
-        )}
-      </div>
+          ))}
+        </div>
+      )}
     </Dialog>
   );
 }

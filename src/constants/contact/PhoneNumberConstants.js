@@ -1,8 +1,8 @@
 export const PHONE_NUMBER = "713-859-0169";
 
 // Every tel: link is built here: the shown number has dashes, the dialer needs digits.
-export function telHref(phone = PHONE_NUMBER) {
-  return `tel:1${String(phone).replace(/[^0-9]/g, "")}`;
+export function telHref() {
+  return `tel:1${PHONE_NUMBER.replace(/[^0-9]/g, "")}`;
 }
 
 // Every map link is built here so all three places spell it the same. The click

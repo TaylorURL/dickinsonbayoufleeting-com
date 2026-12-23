@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV_LINKS } from "../../constants/navigation/NavLinkConstants";
 import { openInquiry } from "../../services/inquiries/InquiryOpenService";
-import { useScrolled } from "../../hooks/scroll/useScrolled";
 import { useRouter } from "../../hooks/routes/useRouter";
 import { normalisePath } from "../../context/routes/RouterContext";
 import { Link } from "../routes/Link";
@@ -10,60 +9,39 @@ import {
   telHref,
 } from "../../constants/contact/PhoneNumberConstants";
 import Button from "../ui/Button";
+import { ChevronDownIcon } from "../ui/ChevronDownIcon";
+import { CloseIcon } from "../ui/CloseIcon";
 import Logo from "../ui/Logo";
+import { MenuIcon } from "../ui/MenuIcon";
 import { PhoneIcon } from "../ui/PhoneIcon";
+import { SearchIcon } from "../ui/SearchIcon";
 import MobileDrawer from "./nav/MobileDrawer";
 import NavMenuPanel from "./nav/NavMenuPanel";
-import UtilityStrip from "./nav/UtilityStrip";
 import { CHROME_ROW } from "../../constants/navigation/NavChromeConstants";
 
-// No blur or see-through ground: a see-through bar can't be read where blur
-// isn't supported. The bar takes the surface of the band behind it.
-const HEADER = [
-  "fixed inset-x-0 top-0 z-nav flex flex-col",
-  "font-body text-primary",
-  "transition-transform duration-settle ease-settle motion-reduce:transition-none",
-  "data-[docked=true]:-translate-y-strip",
-].join(" ");
+// The links fill the bar, so an outer focus ring would be cut off by the window.
+const LINK =
+  "relative inline-flex h-nav select-none items-center gap-1 border-0 bg-transparent -mx-1 px-1 py-0 font-body text-small-strong text-primary no-underline focus-visible:shadow-[inset_0_0_0_2px_var(--color-highlight-ring)]";
 
-const BAR = [
-  "flex h-nav items-center gap-0",
-  "border-b border-border-strong bg-bg",
-  "transition-[background-color,border-color,color] duration-settle ease-settle",
-  "data-[scrolled=true]:bg-bg-deep",
-].join(" ");
-
-// Drawn full width and scaled, so the underline animates without relayout.
+// Sits on the bar's own bottom rule.
 const LINK_RULE =
-  "after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-highlight after:transition-transform after:duration-settle after:ease-settle after:content-[''] hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none";
+  "after:absolute after:inset-x-1 after:-bottom-px after:h-[3px] after:origin-left after:scale-x-0 after:bg-highlight after:transition-transform after:duration-quick after:ease-settle after:content-[''] hover:after:scale-x-100 motion-reduce:after:transition-none";
 
-const LINK = [
-  "relative inline-flex items-center",
-  "font-body text-micro no-underline select-none",
-  "transition-colors duration-quick ease-settle",
-  "hover:text-primary focus-visible:text-primary focus-visible:outline-none",
-].join(" ");
+const ICON_BUTTON =
+  "inline-flex h-control-md w-control-md items-center justify-center rounded-sm border-0 bg-transparent p-0 text-primary";
 
-// The three bars move by transform only, so the morph needs no relayout.
-const TOGGLE_BAR =
-  "absolute left-1/2 top-1/2 h-px w-5 origin-center bg-primary transition-transform duration-settle ease-settle motion-reduce:transition-none";
+// The logo's drawn width: 30px tall on a phone, 40px above 900px.
+const NAV_LOGO_SIZES = "(max-width: 899px) 98px, 130px";
 
-// The logo's drawn width: 26px tall on a phone, 32px above 900px.
-const NAV_LOGO_SIZES = "(max-width: 899px) 85px, 104px";
-
-function NavBar({ surface = "dark", onSearch }) {
+function NavBar({ onSearch }) {
   const [open, setOpen] = useState(false);
   // One open panel at a time.
   const [openMenu, setOpenMenu] = useState(null);
-  const scrolled = useScrolled(12);
+  // The panel the pointer opened and no click has claimed, so the click that
+  // follows a hover doesn't shut it.
+  const hovered = useRef(null);
   const { path } = useRouter();
   const activePath = normalisePath(path);
-
-  // The drawer is always dark, so the bar goes dark while it is open.
-  const effectiveSurface = open ? "dark" : surface;
-
-  // An open panel keeps the header down, so it isn't pulled out from under the pointer.
-  const docked = scrolled && !openMenu;
 
   useEffect(() => {
     setOpen(false);
@@ -90,6 +68,17 @@ function NavBar({ surface = "dark", onSearch }) {
 
   const closeMenu = () => setOpen(false);
 
+  const hoverMenu = (label) => {
+    if (openMenu !== label) hovered.current = label;
+    setOpenMenu(label);
+  };
+
+  const clickMenu = (label) => {
+    const keep = openMenu !== label || hovered.current === label;
+    hovered.current = null;
+    setOpenMenu(keep ? label : null);
+  };
+
   const requestInquiry = (e) => {
     closeMenu();
     openInquiry(e);
@@ -99,149 +88,112 @@ function NavBar({ surface = "dark", onSearch }) {
     <>
       <header
         data-nav
-        data-docked={docked}
-        data-open={open}
-        data-surface={effectiveSurface}
-        className={`group/nav ${HEADER}`}
+        data-surface="light"
+        className="fixed inset-x-0 top-0 z-nav border-b border-border-strong font-body text-primary"
         onMouseLeave={() => setOpenMenu(null)}
       >
-        <UtilityStrip onSearch={onSearch} />
-
-        <div data-scrolled={scrolled || open} className={BAR}>
-          <nav
-            aria-label="Primary"
-            className={`${CHROME_ROW} h-full flex-1 justify-between gap-6`}
+        <nav
+          aria-label="Primary"
+          className={`${CHROME_ROW} h-nav justify-between gap-5`}
+        >
+          <Link
+            to="/"
+            aria-label="Dickinson Bayou Fleeting, Home"
+            onClick={closeMenu}
+            className="inline-flex h-control-md flex-none items-center rounded-sm no-underline"
           >
-            <Link
-              to="/"
-              aria-label="Dickinson Bayou Fleeting, Home"
-              onClick={closeMenu}
-              className="inline-flex items-center no-underline focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-highlight"
-            >
-              {/* The logo box is taller than the bar and overflows it. Let flex
-                  center it; a margin would knock it off center. */}
-              <Logo
-                tone="White"
-                sizes={NAV_LOGO_SIZES}
-                priority
-                className="block h-nav-logo group-data-[surface=light]/nav:hidden"
-              />
-              <Logo
-                tone="Black"
-                sizes={NAV_LOGO_SIZES}
-                priority
-                className="hidden h-nav-logo group-data-[surface=light]/nav:block"
-              />
-            </Link>
+            <Logo
+              tone="Black"
+              sizes={NAV_LOGO_SIZES}
+              priority
+              className="block h-nav-logo"
+            />
+          </Link>
 
-            <ul
-              data-nav-links
-              className="m-0 hidden list-none items-center gap-7 p-0 md:flex"
-            >
-              {NAV_LINKS.map((l) => {
-                const isActive = activePath === normalisePath(l.to);
-                if (!l.groups) {
-                  return (
-                    <li key={l.to} className="flex gap-0">
-                      <Link
-                        to={l.to}
-                        aria-current={isActive ? "page" : undefined}
-                        className={`${LINK} ${LINK_RULE} ${
-                          isActive
-                            ? "text-primary after:scale-x-100"
-                            : "text-secondary"
-                        }`}
-                      >
-                        {l.label}
-                      </Link>
-                    </li>
-                  );
-                }
-                const isOpen = openMenu === l.label;
+          <ul className="m-0 mr-auto hidden list-none items-center gap-5 p-0 md:flex lg:ml-7 lg:gap-6">
+            {NAV_LINKS.map((l) => {
+              const isActive = activePath === normalisePath(l.to);
+              const isOpen = openMenu === l.label;
+              if (!l.groups) {
                 return (
-                  <li
-                    key={l.to}
-                    className="flex gap-0"
-                    onMouseEnter={() => setOpenMenu(l.label)}
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={`nav-menu-${l.label.toLowerCase()}`}
-                      onClick={() => setOpenMenu(isOpen ? null : l.label)}
-                      className={`${LINK} ${LINK_RULE} gap-2 border-0 bg-transparent p-0 ${
-                        isActive || isOpen
-                          ? "text-primary after:scale-x-100"
-                          : "text-secondary"
-                      }`}
+                  <li key={l.to} onMouseEnter={() => setOpenMenu(null)}>
+                    <Link
+                      to={l.to}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`${LINK} ${LINK_RULE} ${isActive ? "after:scale-x-100" : ""}`}
                     >
                       {l.label}
-                      <span
-                        aria-hidden="true"
-                        className={`h-2 w-2 border-b border-r border-current transition-transform duration-settle ease-settle motion-reduce:transition-none ${
-                          isOpen
-                            ? "rotate-[225deg]"
-                            : "-translate-y-px rotate-45"
-                        }`}
-                      />
-                    </button>
+                    </Link>
                   </li>
                 );
-              })}
-            </ul>
+              }
+              return (
+                <li key={l.to} onMouseEnter={() => hoverMenu(l.label)}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`nav-menu-${l.label.toLowerCase()}`}
+                    onClick={() => clickMenu(l.label)}
+                    className={`${LINK} ${LINK_RULE} ${
+                      isActive || isOpen ? "after:scale-x-100" : ""
+                    }`}
+                  >
+                    {l.label}
+                    <ChevronDownIcon
+                      className={`transition-transform duration-quick ease-settle motion-reduce:transition-none ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
 
-            <div className="flex items-center gap-5 md:gap-4">
-              {/* On phones the number sits on the bar, so callers don't have to
-                  open the drawer. */}
-              <a
-                href={telHref()}
-                aria-label={`Call ${PHONE_NUMBER}`}
-                className="inline-flex items-center text-primary transition-colors duration-quick ease-settle hover:text-highlight focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-highlight md:hidden"
-              >
-                <PhoneIcon size={18} />
-              </a>
+          <div className="flex items-center gap-1 md:gap-2 lg:gap-4">
+            <button
+              type="button"
+              onClick={onSearch}
+              aria-label="Search this site"
+              aria-keyshortcuts="Meta+K Control+K"
+              className={`${ICON_BUTTON} hidden md:inline-flex`}
+            >
+              <SearchIcon size={20} />
+            </button>
 
-              <Button
-                variant="primary"
-                size="sm"
-                href="#quote"
-                onClick={requestInquiry}
-                className="hidden md:inline-flex"
-              >
-                Request Quote
-              </Button>
+            {/* On phones the number sits on the bar as an icon, so callers don't
+                have to open the drawer. */}
+            <a
+              href={telHref()}
+              aria-label={`Call ${PHONE_NUMBER}`}
+              className={`${ICON_BUTTON} md:w-auto md:gap-2 md:whitespace-nowrap md:text-small-strong md:tabular-nums md:no-underline`}
+            >
+              <PhoneIcon size={20} className="flex-none md:h-4 md:w-4" />
+              <span className="hidden md:inline">{PHONE_NUMBER}</span>
+            </a>
 
-              <button
-                type="button"
-                aria-expanded={open}
-                aria-controls="nav-mobile-drawer"
-                aria-label={open ? "Close Menu" : "Open Menu"}
-                onClick={() => setOpen((o) => !o)}
-                className="relative -mr-1 inline-flex h-control-md w-control-md items-center justify-center rounded-sm border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-highlight md:hidden"
-              >
-                <span
-                  className={`${TOGGLE_BAR} ${
-                    open
-                      ? "-translate-x-1/2 rotate-45"
-                      : "-translate-x-1/2 -translate-y-[5px]"
-                  }`}
-                />
-                <span
-                  className={`${TOGGLE_BAR} -translate-x-1/2 ${
-                    open ? "opacity-0" : "opacity-100"
-                  }`}
-                />
-                <span
-                  className={`${TOGGLE_BAR} ${
-                    open
-                      ? "-translate-x-1/2 -rotate-45"
-                      : "-translate-x-1/2 translate-y-[5px]"
-                  }`}
-                />
-              </button>
-            </div>
-          </nav>
-        </div>
+            <Button
+              variant="primary"
+              size="sm"
+              href="/contact"
+              onClick={requestInquiry}
+              className="hidden md:inline-flex"
+            >
+              Request Quote
+            </Button>
+
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls="nav-mobile-drawer"
+              aria-label={open ? "Close Menu" : "Open Menu"}
+              onClick={() => setOpen((o) => !o)}
+              className={`${ICON_BUTTON} -mr-2 md:hidden`}
+            >
+              {open ? <CloseIcon size={24} /> : <MenuIcon size={24} />}
+            </button>
+          </div>
+        </nav>
 
         {NAV_LINKS.filter((l) => l.groups).map((l) => (
           <NavMenuPanel key={l.label} link={l} open={openMenu === l.label} />

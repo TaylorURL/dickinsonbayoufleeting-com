@@ -53,7 +53,7 @@ export const PRIVACY_SECTIONS = [
   },
 ];
 
-export const TERMS_UPDATED = "August 2026";
+export const TERMS_UPDATED = "December 2026";
 
 export const TERMS_SECTIONS = [
   {
@@ -76,7 +76,7 @@ export const TERMS_SECTIONS = [
     heading: "Using the site",
     body: [
       "Read it, print it, send it to a colleague. Do not scrape it, republish it as your own, or use the forms to send anything you would not want a person to read.",
-      "The name, the mark and the photography belong to Dickinson Bayou Fleeting.",
+      "The name and the mark belong to Dickinson Bayou Fleeting. Aerial photographs are from the USGS.",
     ],
   },
   {

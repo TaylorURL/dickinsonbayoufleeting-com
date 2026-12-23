@@ -1,7 +1,6 @@
-import { CODE, MICRO } from "../../../constants/ui/LayoutConstants";
 import { Container } from "../../../components/ui/Container";
 import { Section } from "../../../components/ui/Section";
-import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
+import { SectionHead } from "../../../components/ui/SectionHead";
 
 const LEASE_STEPS = [
   {
@@ -40,53 +39,50 @@ const PAPERWORK = [
 function BeforeYouCall() {
   return (
     <Section
-      surface="light"
       id="before-you-call"
       aria-label="Before you call"
       className="bg-bg-deep"
     >
-      <Container className="flex flex-col gap-7 md:gap-9">
-        <Reveal className="flex max-w-head flex-col gap-4 md:gap-5">
-          <h2 className="m-0 text-h2-mobile text-primary md:max-w-[900px] md:text-h2">
-            How a lease actually starts.
-          </h2>
-          <p className="m-0 max-w-plate-lede font-body text-lead-mobile text-secondary md:text-lead">
-            Four steps, none of them a meeting. The paperwork below is all we
-            ask for, and two of the three are ours to send.
-          </p>
-        </Reveal>
+      <Container className="grid grid-cols-[minmax(0,1fr)] gap-x-grid-gutter gap-y-8 md:grid-cols-12 md:gap-y-9">
+        <div className="md:col-span-12">
+          <SectionHead
+            title="How a lease actually starts."
+            subtitle="Four steps, none of them a meeting. The paperwork is all we ask for, and two of the three are ours to send."
+          />
+        </div>
 
-        <Stagger className="grid grid-cols-[minmax(0,1fr)] gap-y-6 md:grid-cols-4 md:gap-x-grid-gutter">
-          {LEASE_STEPS.map((step, i) => (
-            <div
+        <ol className="m-0 list-none border-t border-primary p-0 md:col-span-7">
+          {LEASE_STEPS.map((step, index) => (
+            <li
               key={step.title}
-              className={`flex min-w-0 flex-col gap-3 border-t-2 border-border-strong pt-4 md:gap-[14px] md:pt-5 ${staggerChild(i)}`}
+              className="grid grid-cols-[32px_minmax(0,1fr)] gap-x-3 gap-y-1 border-b border-border py-4 lg:grid-cols-[32px_144px_minmax(0,1fr)]"
             >
-              <p className={`${CODE} m-0 tabular-nums text-primary`}>
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 className="m-0 text-h5 text-primary">{step.title}</h3>
-              <p className="m-0 font-body text-small text-secondary">
+              <span
+                aria-hidden="true"
+                className="font-condensed text-h4 tabular-nums text-faint"
+              >
+                {index + 1}
+              </span>
+              <h3 className="m-0 text-h4 text-primary">{step.title}</h3>
+              <p className="col-start-2 m-0 text-base text-secondary lg:col-start-3">
                 {step.body}
               </p>
-            </div>
+            </li>
           ))}
-        </Stagger>
+        </ol>
 
-        <div className="flex flex-col gap-5 border-t border-border pt-6 md:pt-7">
-          <p className={`${MICRO} m-0 text-faint`}>What to have ready</p>
-          <dl className="m-0 grid grid-cols-[minmax(0,1fr)] gap-y-5 md:grid-cols-3 md:gap-x-8">
+        <div className="border-t border-primary md:col-span-5 md:ml-7">
+          <h3 className="m-0 border-b border-border py-4 text-h4 text-primary">
+            What to have ready
+          </h3>
+          <dl className="m-0">
             {PAPERWORK.map((item) => (
               <div
                 key={item.title}
-                className="flex min-w-0 flex-col gap-2 md:gap-[10px]"
+                className="flex flex-col gap-1 border-b border-border py-4"
               >
-                <dt className="font-condensed text-h5 uppercase text-primary">
-                  {item.title}
-                </dt>
-                <dd className="m-0 font-body text-small text-secondary">
-                  {item.body}
-                </dd>
+                <dt className="text-small-strong text-primary">{item.title}</dt>
+                <dd className="m-0 text-base text-secondary">{item.body}</dd>
               </div>
             ))}
           </dl>

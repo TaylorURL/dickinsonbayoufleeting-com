@@ -2,6 +2,8 @@ import { SITE_ORIGIN } from "../site/SiteConstants";
 
 // Each route's head lives here, not in its view, because the build stamps every
 // page's head before any view runs.
+// `placeholder` shapes the route's loading frame, and its fields are the props
+// of RouteFallback.
 function route({ path, title, description, ...rest }) {
   return {
     path,
@@ -23,12 +25,11 @@ export const ROUTES = [
     description:
       "Five-acre gated waterfront yards, long-term lease: Dickinson on Galveston Bay, Freeport on the GIWW. Bulkhead frontage, shore crew on site, from $4,100 a month.",
   }),
-  // actions: the header has a row of buttons; RouteFallback reserves room for it.
   route({
     path: "/services",
     label: "Services",
     id: "services",
-    actions: true,
+    placeholder: { table: true },
     title: "Dock Lease Rates & Marine Services | Dickinson Bayou Fleeting",
     description:
       "Monthly lease rates for the Dickinson and Freeport yards, what each lease carries, and the seven jobs the shore crew covers on both docks.",
@@ -37,7 +38,7 @@ export const ROUTES = [
     path: "/about",
     label: "About",
     id: "about",
-    actions: true,
+    placeholder: { actions: 2, longTitle: true },
     title: "Who Runs the Yards | Dickinson Bayou Fleeting",
     description:
       "Dickinson Bayou Fleeting is a small coastal fleeting company: two yards on the upper Texas Gulf Coast and a shore crew close enough to reach either dock.",
@@ -46,6 +47,7 @@ export const ROUTES = [
     path: "/contact",
     label: "Contact",
     id: "contact",
+    placeholder: { actions: 1, longLede: true },
     title: "Ask About a Dock Lease | Dickinson Bayou Fleeting",
     description:
       "One number covers both barge fleeting yards, Dickinson and Freeport. Call 713-859-0169 or send the form for lease terms, a yard walk, or whether a slip is open.",

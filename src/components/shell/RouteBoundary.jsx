@@ -3,9 +3,11 @@ import {
   PHONE_NUMBER,
   telHref,
 } from "../../constants/contact/PhoneNumberConstants";
+import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
+import ChartGround from "../charts/ChartGround";
 import Button from "../ui/Button";
 import { Container } from "../ui/Container";
-import { Eyebrow } from "../ui/Eyebrow";
+import { PhoneIcon } from "../ui/PhoneIcon";
 
 // A deploy can replace the route files while a tab is open, so the next route
 // fails to load. One reload fetches the new names; the flag stops a reload loop.
@@ -65,17 +67,19 @@ class RouteBoundary extends Component {
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <div
-        data-surface="dark"
-        className="relative flex min-h-plate-page flex-col gap-0 bg-bg-deep pb-10 pt-plate-top text-primary"
+      <main
+        id={MAIN_ID}
+        tabIndex={-1}
+        data-surface="light"
+        className="relative isolate flex min-h-[60svh] flex-col justify-center overflow-hidden pb-10 pt-plate-top"
       >
-        <Container className="my-auto flex flex-col items-start gap-7">
+        <ChartGround />
+        <Container className="flex flex-col items-start gap-6">
           <div className="flex flex-col items-start gap-4">
-            <Eyebrow>Page did not load</Eyebrow>
-            <h1 className="max-w-display text-h2 text-primary">
+            <h1 className="m-0 max-w-plate-title text-h1-mobile text-primary md:text-h1">
               Something went wrong here.
             </h1>
-            <p className="max-w-prose text-lead text-secondary">
+            <p className="m-0 max-w-plate-lede text-lead-mobile text-secondary md:text-lead">
               Reload the page to try again. If it still will not open, the yard
               can answer anything the site would have told you.
             </p>
@@ -84,12 +88,13 @@ class RouteBoundary extends Component {
             <Button variant="primary" onClick={() => window.location.reload()}>
               Reload the Page
             </Button>
-            <Button variant="ghost" href={telHref()}>
-              {PHONE_NUMBER}
+            <Button href={telHref()}>
+              <PhoneIcon className="flex-none" />
+              Call {PHONE_NUMBER}
             </Button>
           </div>
         </Container>
-      </div>
+      </main>
     );
   }
 }

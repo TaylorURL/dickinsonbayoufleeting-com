@@ -1,107 +1,32 @@
 import {
   ABOUT_STORY,
-  ABOUT_TIMELINE,
-  ABOUT_VALUES,
+  STORY_AERIAL,
 } from "../../../constants/about/AboutConstants";
-import { CODE } from "../../../constants/ui/LayoutConstants";
+import { AerialFigure } from "../../../components/ui/AerialFigure";
 import { Container } from "../../../components/ui/Container";
 import { Section } from "../../../components/ui/Section";
-import { Reveal, Stagger, staggerChild } from "../../../components/ui/Reveal";
-
-function Story() {
-  return (
-    <Section surface="light" id="story" aria-label="How we got here">
-      <Container className="flex flex-col gap-8 md:gap-10">
-        {ABOUT_STORY.map((block) => (
-          <Reveal
-            key={block.heading}
-            className="flex flex-col gap-[14px] md:grid md:grid-cols-12 md:gap-x-grid-gutter"
-          >
-            <h2 className="m-0 min-w-0 text-h4 text-primary md:col-span-4 md:text-right">
-              {block.heading}
-            </h2>
-            <p className="m-0 min-w-0 font-body text-base text-secondary md:col-span-7 md:text-lead">
-              {block.body}
-            </p>
-          </Reveal>
-        ))}
-      </Container>
-    </Section>
-  );
-}
-
-function Values() {
-  return (
-    <Section surface="dark" id="values" aria-label="How we work">
-      <Container className="flex flex-col gap-7 md:gap-9">
-        <Reveal>
-          <h2 className="m-0 text-h2-mobile text-primary md:max-w-[900px] md:text-h2">
-            Four things we hold to.
-          </h2>
-        </Reveal>
-
-        <Stagger className="grid grid-cols-[minmax(0,1fr)] gap-x-9 md:grid-cols-2">
-          {ABOUT_VALUES.map((v, i) => (
-            <div
-              key={v.code}
-              className={`flex min-w-0 flex-col gap-4 border-t border-border py-7 ${staggerChild(i)}`}
-            >
-              <p className={`${CODE} m-0 text-faint`}>{v.code}</p>
-              <h3 className="m-0 text-h3 text-primary">{v.title}</h3>
-              <p className="m-0 font-body text-small text-secondary">
-                {v.body}
-              </p>
-            </div>
-          ))}
-        </Stagger>
-      </Container>
-    </Section>
-  );
-}
-
-function Timeline() {
-  return (
-    <Section surface="light" id="timeline" aria-label="The yards over time">
-      <Container className="flex flex-col gap-7 md:gap-9">
-        <Reveal>
-          <h2 className="m-0 text-h2-mobile text-primary md:max-w-[900px] md:text-h2">
-            The yards over time.
-          </h2>
-        </Reveal>
-
-        <Stagger
-          as="ul"
-          className="m-0 flex list-none flex-col border-l border-border p-0"
-        >
-          {ABOUT_TIMELINE.map((entry, i) => (
-            <li
-              key={entry.period}
-              className={`relative flex min-w-0 flex-col gap-3 py-6 pl-6 before:absolute before:left-[-4px] before:top-[30px] before:h-[7px] before:w-[7px] before:bg-highlight before:content-[''] md:flex-row md:gap-8 md:py-[28px] md:pl-8 md:before:top-[34px] ${staggerChild(i)}`}
-            >
-              <p className="m-0 font-body text-micro text-faint md:w-[200px] md:flex-none">
-                {entry.period}
-              </p>
-              <div className="flex min-w-0 flex-1 flex-col gap-3">
-                <h3 className="m-0 text-h5 text-primary">{entry.title}</h3>
-                <p className="m-0 font-body text-small text-secondary">
-                  {entry.body}
-                </p>
-              </div>
-            </li>
-          ))}
-        </Stagger>
-      </Container>
-    </Section>
-  );
-}
 
 function AboutStory() {
   return (
-    <>
-      <Story />
-      <Values />
-      <Timeline />
-    </>
+    <Section id="story" aria-label="How we got here">
+      <Container className="grid grid-cols-[minmax(0,1fr)] gap-7 lg:grid-cols-12 lg:gap-x-grid-gutter">
+        <AerialFigure
+          aerial={STORY_AERIAL}
+          sizes="(max-width: 1079.98px) 92vw, 520px"
+          className="lg:order-last lg:col-span-5 lg:col-start-8"
+        />
+        <div className="flex flex-col gap-6 lg:col-span-6 lg:justify-between lg:gap-8">
+          {ABOUT_STORY.map((block) => (
+            <div key={block.heading} className="flex flex-col gap-2 lg:gap-3">
+              <h2 className="m-0 text-h3 text-primary">{block.heading}</h2>
+              <p className="m-0 max-w-prose text-base text-secondary lg:text-lead">
+                {block.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </Section>
   );
 }
 

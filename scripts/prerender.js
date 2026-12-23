@@ -12,6 +12,8 @@ const ROOT_DIV = '<div id="root"></div>';
 
 // vercel.json names this file in its 404 rewrite.
 const NOT_FOUND_FILE = "404.html";
+// Any path with no route renders the same page.
+const UNKNOWN_PATH = "/404";
 
 function fail(why) {
   console.error(`prerender: ${why}`);
@@ -101,6 +103,24 @@ function stampHead(html, meta) {
   return setCanonical(out, meta.canonical);
 }
 
+function pageFor(shell, markup, { path: route, meta }) {
+  // An unresolved Suspense boundary would ship the loading frame and hide
+  // the page until the whole document is read.
+  if (markup.includes('<template id="B:') || markup.includes("<!--$?-->")) {
+    fail(`${route} rendered with an unresolved boundary, not its page`);
+  }
+  // The shell always draws the footer, so no footer means the route's
+  // chunk never resolved.
+  if (!markup.includes("<footer")) {
+    fail(`${route} rendered without its page - the route chunk never came`);
+  }
+  const root = `<div id="root">${markup}</div>`;
+  return stampHead(
+    shell.replace(ROOT_DIV, () => root),
+    meta,
+  );
+}
+
 async function main() {
   if (!fs.existsSync(INDEX)) fail("no build/index.html to render into");
   const shell = fs.readFileSync(INDEX, "utf8");
@@ -115,26 +135,7 @@ async function main() {
     // Safe to prerender only while no route's first screen depends on a
     // request, a session or the page before it.
     for (const route of ROUTES) {
-      const markup = await renderRoute(route.path);
-      // An unresolved Suspense boundary would ship the loading frame and hide
-      // the page until the whole document is read.
-      if (markup.includes('<template id="B:') || markup.includes("<!--$?-->")) {
-        fail(
-          `${route.path} rendered with an unresolved boundary, not its page`,
-        );
-      }
-      // The shell always draws the footer, so no footer means the route's
-      // chunk never resolved.
-      if (!markup.includes("<footer")) {
-        fail(
-          `${route.path} rendered without its page - the route chunk never came`,
-        );
-      }
-      const root = `<div id="root">${markup}</div>`;
-      const html = stampHead(
-        shell.replace(ROOT_DIV, () => root),
-        route.meta,
-      );
+      const html = pageFor(shell, await renderRoute(route.path), route);
       const file = documentFor(route.path);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, html);
@@ -145,7 +146,10 @@ async function main() {
     }
     fs.writeFileSync(
       path.join(BUILD, NOT_FOUND_FILE),
-      stampHead(shell, NOT_FOUND_META),
+      pageFor(shell, await renderRoute(UNKNOWN_PATH), {
+        path: UNKNOWN_PATH,
+        meta: NOT_FOUND_META,
+      }),
     );
   } finally {
     fs.rmSync(outfile, { force: true });
@@ -153,7 +157,7 @@ async function main() {
   }
 
   console.log(
-    `prerendered ${rendered} route(s); unknown paths keep the shell in ${NOT_FOUND_FILE}`,
+    `prerendered ${rendered} route(s); unknown paths get ${NOT_FOUND_FILE}`,
   );
 }
 

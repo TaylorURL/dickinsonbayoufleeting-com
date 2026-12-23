@@ -1,12 +1,8 @@
-import { forwardRef } from "react";
 import { useRouter } from "../../hooks/routes/useRouter";
 
 // Modifier keys and middle clicks are left to the browser, so "open in new tab"
 // still works.
-export const Link = forwardRef(function Link(
-  { to, onClick, replace = false, scroll = true, children, ...rest },
-  ref,
-) {
+export function Link({ to, onClick, children, ...rest }) {
   const { navigate } = useRouter();
 
   const handle = (e) => {
@@ -15,12 +11,12 @@ export const Link = forwardRef(function Link(
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (e.button !== 0 && e.button !== undefined) return;
     e.preventDefault();
-    navigate(to, { replace, scroll });
+    navigate(to);
   };
 
   return (
-    <a ref={ref} href={to} onClick={handle} {...rest}>
+    <a href={to} onClick={handle} {...rest}>
       {children}
     </a>
   );
-});
+}

@@ -1,5 +1,3 @@
-import { PHONE_NUMBER } from "../contact/PhoneNumberConstants";
-
 // Both yards; pages and structured data read from here. Addresses are kept in
 // parts for search engines.
 function addressLine({ street, city, state, postalCode }) {
@@ -15,7 +13,6 @@ function positionLine(lat, lng) {
 const YARDS = [
   {
     id: "dickinson",
-    code: "F-01",
     name: "Dickinson Facility",
     shortName: "Dickinson",
     street: "2629 Avenue R",
@@ -28,10 +25,9 @@ const YARDS = [
     lat: 29.471936,
     lng: -94.962547,
     acreage: "5 Acres",
-    acres: 5,
     price: 4100,
     included: [
-      "Five gated acres of bulkhead frontage",
+      "Five gated acres of bulkhead frontage, not a slip you share",
       "A barge slip held for the lease",
       "Shore crew on site, and a watched gate overnight",
       "Out to the Houston Ship Channel, then the bay",
@@ -39,7 +35,6 @@ const YARDS = [
   },
   {
     id: "freeport",
-    code: "F-02",
     name: "Freeport Facility",
     shortName: "Freeport",
     street: "906 Marlin Ln",
@@ -52,10 +47,9 @@ const YARDS = [
     lat: 28.967116,
     lng: -95.289374,
     acreage: "5 Acres",
-    acres: 5,
     price: 4800,
     included: [
-      "Five gated acres of bulkhead frontage",
+      "Five gated acres of bulkhead frontage, not a slip you share",
       "A barge slip held for the lease",
       "Shore crew on site, and a watched gate overnight",
       "Straight onto the GIWW and the Freeport ship channel",
@@ -65,13 +59,11 @@ const YARDS = [
 
 export const FACILITIES = YARDS.map((yard) => ({
   ...yard,
-  phone: PHONE_NUMBER,
   address: addressLine(yard),
   coord: positionLine(yard.lat, yard.lng),
 }));
 
-// The chart's spec sheet and the rate table both use these rows, so they always
-// match. The rate is left out because each shows it differently.
+// The lease table's rows. The rate is left out because it is set larger.
 export const FACILITY_SPEC_ROWS = [
   { label: "Waterway", read: (f) => f.waterway },
   { label: "Reaches", read: (f) => f.reach },
