@@ -14,7 +14,6 @@ function PrivacyView() {
   return (
     <main id={MAIN_ID} tabIndex={-1}>
       <PagePlate
-        eyebrow="Privacy"
         title="What we hold, and why."
         subtitle="Two forms, a page counter and an error log. This is the whole of it, in the order it happens."
       />
@@ -25,6 +24,7 @@ function PrivacyView() {
         id="privacy-body"
       />
       <CTAStrip
+        picture={false}
         title="Want something removed?"
         body="Call the direct line and ask. There is no form for this and no ticket queue. Whoever picks up handles it."
         primary={{ label: "Get in Touch", to: "/contact" }}

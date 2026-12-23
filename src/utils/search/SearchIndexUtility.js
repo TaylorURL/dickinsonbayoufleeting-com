@@ -6,6 +6,7 @@ import {
   PHONE_NUMBER,
   telHref,
 } from "../../constants/contact/PhoneNumberConstants";
+import { rate } from "../rates/RateUtility";
 
 // Built from the same data as the pages, so the index never goes stale. `terms`
 // holds extra match words, so "rate" finds the lease sheet.
@@ -15,7 +16,6 @@ const PAGES = [
   {
     id: "page-home",
     group: "Pages",
-    code: "P/01",
     label: "Home",
     hint: "The offer, the two yards, and what the lease carries",
     to: "/",
@@ -24,7 +24,6 @@ const PAGES = [
   {
     id: "page-services",
     group: "Pages",
-    code: "P/02",
     label: "Services & Lease Rates",
     hint: "Monthly rates for both yards, and the seven jobs the crew covers",
     to: "/services",
@@ -33,7 +32,6 @@ const PAGES = [
   {
     id: "page-about",
     group: "Pages",
-    code: "P/03",
     label: "About",
     hint: "Who runs the yards, and how the operation got here",
     to: "/about",
@@ -42,7 +40,6 @@ const PAGES = [
   {
     id: "page-contact",
     group: "Pages",
-    code: "P/04",
     label: "Contact",
     hint: "Ask for lease terms, book a yard walk, or check a slip",
     to: "/contact",
@@ -51,7 +48,6 @@ const PAGES = [
   {
     id: "page-terms",
     group: "Pages",
-    code: "P/05",
     label: "Terms of Use",
     hint: "What using this site commits either of us to",
     to: "/terms",
@@ -60,7 +56,6 @@ const PAGES = [
   {
     id: "page-privacy",
     group: "Pages",
-    code: "P/06",
     label: "Privacy Policy",
     hint: "What the forms collect and how long it is kept",
     to: "/privacy",
@@ -68,18 +63,12 @@ const PAGES = [
   },
 ];
 
-// en-US, so the build and every browser print the same number.
-const MONEY = new Intl.NumberFormat("en-US");
-
-const money = (n) => `$${MONEY.format(n)}`;
-
 const SEARCH_ENTRIES = [
   ...PAGES,
 
   ...SERVICES.map((s) => ({
     id: `service-${s.id}`,
     group: "Services",
-    code: s.code,
     label: s.name,
     hint: s.summary,
     to: `/services#${s.id}`,
@@ -89,8 +78,7 @@ const SEARCH_ENTRIES = [
   ...FACILITIES.map((f) => ({
     id: `yard-${f.id}`,
     group: "Yards",
-    code: f.code,
-    label: `${f.shortName} · ${f.acreage} at ${money(f.price)} a month`,
+    label: `${f.shortName} · ${f.acreage} at ${rate(f.price)} a month`,
     hint: `${f.waterway} · ${f.address}`,
     to: `/contact#${f.id}`,
     terms: `${f.shortName} ${f.name} ${f.address} ${f.waterway} ${f.reach} ${f.acreage} ${f.price} rate lease`,
@@ -99,7 +87,6 @@ const SEARCH_ENTRIES = [
   ...FAQ_ITEMS.map((item, i) => ({
     id: `faq-${i}`,
     group: "Questions",
-    code: `Q/${String(i + 1).padStart(2, "0")}`,
     label: item.q,
     hint: item.a,
     to: "/services#faq",
@@ -109,7 +96,6 @@ const SEARCH_ENTRIES = [
   ...SERVICE_AREA_CITIES.map((city, i) => ({
     id: `city-${i}`,
     group: "Coverage",
-    code: `C/${String(i + 1).padStart(2, "0")}`,
     label: city.name,
     hint: `${city.county} · within the reach both yards work`,
     to: "/about#service-area",
@@ -119,7 +105,6 @@ const SEARCH_ENTRIES = [
   {
     id: "action-call",
     group: "Pages",
-    code: "TEL",
     label: `Call the Yard · ${PHONE_NUMBER}`,
     hint: "Answered through the working day, on call the rest of the time",
     href: telHref(),
@@ -136,7 +121,7 @@ export function searchSite(query) {
   const scored = [];
   for (const entry of SEARCH_ENTRIES) {
     const label = entry.label.toLowerCase();
-    const hay = `${label} ${entry.code} ${entry.terms}`.toLowerCase();
+    const hay = `${label} ${entry.terms}`.toLowerCase();
     if (!words.every((w) => hay.includes(w))) continue;
 
     // Label hits beat term hits; a label that starts with the query beats both.

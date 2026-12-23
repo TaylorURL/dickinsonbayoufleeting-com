@@ -20,16 +20,15 @@ function upsertMeta(attr, key, content) {
 // One index.html serves every route, so each view rewrites the head for its route.
 export function useSEOMeta(meta) {
   useEffect(() => {
-    const { title, description, canonical, robots, openGraph } = meta;
-    const og = openGraph || {};
+    const { title, description, canonical, robots } = meta;
     document.title = title;
     upsertMeta("name", "description", description);
     upsertMeta("name", "robots", robots || DEFAULT_ROBOTS);
-    upsertMeta("property", "og:title", og.title || title);
-    upsertMeta("property", "og:description", og.description || description);
-    upsertMeta("property", "og:url", "url" in og ? og.url : canonical);
-    upsertMeta("name", "twitter:title", og.title || title);
-    upsertMeta("name", "twitter:description", og.description || description);
+    upsertMeta("property", "og:title", title);
+    upsertMeta("property", "og:description", description);
+    upsertMeta("property", "og:url", canonical);
+    upsertMeta("name", "twitter:title", title);
+    upsertMeta("name", "twitter:description", description);
     let link = document.head.querySelector('link[rel="canonical"]');
     if (canonical) {
       if (!link) {

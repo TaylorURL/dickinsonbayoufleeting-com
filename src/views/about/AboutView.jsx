@@ -1,5 +1,7 @@
 import PagePlate from "../../components/page-bands/PagePlate";
 import AboutStory from "./parts/AboutStory";
+import AboutTimeline from "./parts/AboutTimeline";
+import AboutValues from "./parts/AboutValues";
 import ServiceArea from "./parts/ServiceArea";
 import CTAStrip from "../../components/page-bands/CTAStrip";
 import Button from "../../components/ui/Button";
@@ -12,7 +14,6 @@ function AboutView() {
   return (
     <main id={MAIN_ID} tabIndex={-1}>
       <PagePlate
-        eyebrow="About"
         title="The people who will be on your dock."
         subtitle="Two yards on the upper Texas Gulf Coast, and a shore crew already on site at both of them."
       >
@@ -24,6 +25,8 @@ function AboutView() {
         </Button>
       </PagePlate>
       <AboutStory />
+      <AboutValues />
+      <AboutTimeline />
       <ServiceArea />
       <CTAStrip
         title="Come and walk the yard."

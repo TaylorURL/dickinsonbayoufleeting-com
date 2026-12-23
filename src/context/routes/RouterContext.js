@@ -88,8 +88,7 @@ export function RouterProvider({ children, path: initialPath }) {
     };
   }, []);
 
-  const navigate = useCallback((to, options = {}) => {
-    const { replace = false, scroll = true } = options;
+  const navigate = useCallback((to) => {
     const url = new URL(to, window.location.origin);
     const samePath = url.pathname === window.location.pathname;
     const sameHash = url.hash === window.location.hash;
@@ -104,7 +103,7 @@ export function RouterProvider({ children, path: initialPath }) {
             block: "start",
           });
         }
-      } else if (scroll) {
+      } else {
         window.scrollTo({
           top: 0,
           behavior: stillness() ? "instant" : "smooth",
@@ -113,14 +112,13 @@ export function RouterProvider({ children, path: initialPath }) {
       return;
     }
 
-    const method = replace ? "replaceState" : "pushState";
-    window.history[method]({}, "", url.pathname + url.search + url.hash);
+    window.history.pushState({}, "", url.pathname + url.search + url.hash);
     setLocation({ path: url.pathname, hash: url.hash });
     window.dispatchEvent(new Event("routerchange"));
 
     if (url.hash) {
       scrollToAnchor(url.hash.slice(1), !samePath);
-    } else if (scroll) {
+    } else {
       // Dropping the anchor means the top of the page.
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }

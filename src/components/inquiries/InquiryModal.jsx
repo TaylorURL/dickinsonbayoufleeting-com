@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   PHONE_NUMBER,
   telHref,
@@ -6,25 +6,25 @@ import {
 import InquiryFields from "./InquiryFields";
 import InquiryErrorSummary from "./InquiryErrorSummary";
 import Button from "../ui/Button";
+import { CloseIcon } from "../ui/CloseIcon";
 import Confirmation from "../ui/Confirmation";
 import { Dialog } from "../ui/Dialog";
 import { FIELD } from "../../constants/themes/FieldStyleConstants";
-import { Eyebrow } from "../ui/Eyebrow";
 import { MESSAGE_CAP } from "../../services/inquiries/InquiryFormService";
 import { useInquiryForm } from "../../hooks/inquiries/useInquiryForm";
 
 // The panel animates in; focusing before it lands scrolls to a moving field.
 const FOCUS_SETTLE_MS = 40;
 const FORM_ID = "inqForm";
-// Long enough for the panel to finish closing before its fields are cleared.
-const CLEAR_AFTER_CLOSE_MS = 250;
 
 const PANEL =
-  "relative flex max-h-[calc(100dvh-theme(spacing.10))] w-[min(640px,100%)] animate-rise flex-col gap-6 overflow-y-auto overscroll-contain rounded-md border border-border bg-surface p-5 xs:p-7 motion-reduce:animate-none";
+  "relative flex max-h-[calc(100dvh-theme(spacing.10))] w-[min(640px,100%)] animate-rise flex-col gap-6 overflow-y-auto overscroll-contain rounded-sm border border-border bg-surface p-5 xs:p-7 motion-reduce:animate-none";
 
-function InquiryModal({ open, onClose, onSubmit }) {
+function InquiryModal({ open, yard, onClose }) {
+  const title = yard ? `${yard} Lease Inquiry` : "Lease Inquiry";
   const firstFieldRef = useRef(null);
   const discardRef = useRef(null);
+  const sentRef = useRef(null);
   const [confirmingDiscard, setConfirmingDiscard] = useState(false);
   const {
     values,
@@ -39,7 +39,7 @@ function InquiryModal({ open, onClose, onSubmit }) {
     submitError,
     hasContent,
     reset,
-  } = useInquiryForm({ formId: FORM_ID, onSubmit });
+  } = useInquiryForm({ formId: FORM_ID });
 
   useEffect(() => {
     if (!open) return undefined;
@@ -49,9 +49,19 @@ function InquiryModal({ open, onClose, onSubmit }) {
     return () => clearTimeout(timer);
   }, [open]);
 
+  // Each opening starts clean, before it paints.
+  useLayoutEffect(() => {
+    if (open) reset(yard ? `About the ${yard} yard: ` : "");
+  }, [open, yard, reset]);
+
   useEffect(() => {
     if (confirmingDiscard) discardRef.current?.focus();
   }, [confirmingDiscard]);
+
+  // The form leaves with the send button, so focus goes to what replaced it.
+  useEffect(() => {
+    if (submitted) sentRef.current?.focus();
+  }, [submitted]);
 
   // Ask before closing over unsent text: the note is the only copy.
   function requestClose() {
@@ -65,7 +75,6 @@ function InquiryModal({ open, onClose, onSubmit }) {
   function resetAndClose() {
     setConfirmingDiscard(false);
     onClose();
-    setTimeout(reset, CLEAR_AFTER_CLOSE_MS);
   }
 
   // While the discard question is up, Escape means "keep editing".
@@ -81,11 +90,9 @@ function InquiryModal({ open, onClose, onSubmit }) {
     <Dialog
       open={open}
       onEscape={onEscape}
-      label="Lease Inquiry"
+      label={title}
       className="items-center justify-center gap-0 p-5"
       panelClassName={PANEL}
-      data-done={submitted}
-      data-phase={submitted ? "done" : "form"}
       scrim={
         // A real button, so the keyboard can close the dialog too.
         <button
@@ -104,26 +111,16 @@ function InquiryModal({ open, onClose, onSubmit }) {
           tabIndex={-1}
           role="alertdialog"
           aria-label="Discard Note"
-          className="sticky top-0 z-overlay -mx-5 -mt-5 flex flex-wrap items-center justify-between gap-4 border-b border-danger bg-surface px-5 py-5 outline-none xs:-mx-7 xs:-mt-7 xs:px-7"
+          className="sticky -top-5 z-overlay -mx-5 -mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-danger bg-surface px-5 py-4 outline-none xs:-top-7 xs:-mx-7 xs:-mt-7 xs:px-7"
         >
-          <p className="m-0 font-condensed text-h5 uppercase text-primary">
+          <p className="m-0 font-condensed text-h5 text-primary">
             Discard this note?
           </p>
           <div className="flex gap-3">
-            <Button
-              variant="ghost"
-              size="sm"
-              arrow={false}
-              onClick={() => setConfirmingDiscard(false)}
-            >
+            <Button variant="ghost" onClick={() => setConfirmingDiscard(false)}>
               Keep Editing
             </Button>
-            <Button
-              variant="primary"
-              size="sm"
-              arrow={false}
-              onClick={resetAndClose}
-            >
+            <Button variant="primary" onClick={resetAndClose}>
               Discard
             </Button>
           </div>
@@ -133,9 +130,8 @@ function InquiryModal({ open, onClose, onSubmit }) {
       {!submitted && (
         <form onSubmit={submit} noValidate className="flex flex-col gap-6">
           <header className="flex items-start justify-between gap-5">
-            <div className="flex min-w-0 flex-col gap-4">
-              <Eyebrow>Get a Quote</Eyebrow>
-              <h2 className="m-0 text-h3 text-primary">Lease Inquiry</h2>
+            <div className="flex min-w-0 flex-col gap-3">
+              <h2 className="m-0 text-h3 text-primary">{title}</h2>
               <p className="m-0 font-body text-base text-secondary">
                 Tell us the footprint you need and the reach your tow runs. We
                 send terms inside one business day.
@@ -151,10 +147,7 @@ function InquiryModal({ open, onClose, onSubmit }) {
               aria-label="Close Lease Inquiry"
               className="-mr-2 -mt-2 inline-flex h-control-md w-control-md flex-none items-center justify-center rounded-sm bg-transparent text-faint transition-colors duration-quick ease-settle hover:enabled:text-primary focus-visible:shadow-focus focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <span
-                aria-hidden="true"
-                className="relative block h-4 w-4 before:absolute before:left-0 before:top-1/2 before:h-px before:w-full before:rotate-45 before:bg-current before:content-[''] after:absolute after:left-0 after:top-1/2 after:h-px after:w-full after:-rotate-45 after:bg-current after:content-['']"
-              />
+              <CloseIcon size={22} />
             </button>
           </header>
 
@@ -162,7 +155,7 @@ function InquiryModal({ open, onClose, onSubmit }) {
             <InquiryErrorSummary idPrefix={FORM_ID} errors={errors} />
           ) : null}
 
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xs:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-5 gap-y-6 xs:grid-cols-2">
             <InquiryFields
               idPrefix={FORM_ID}
               values={values}
@@ -179,15 +172,19 @@ function InquiryModal({ open, onClose, onSubmit }) {
             />
           </div>
 
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center justify-end gap-3">
-              <Button variant="inline" size="sm" href={telHref()}>
-                Call Instead
-              </Button>
+          <div className="flex flex-col gap-4">
+            {submitError ? (
+              <p
+                role="alert"
+                className="m-0 rounded-sm border border-danger bg-danger-soft px-4 py-3 text-base font-semibold text-danger"
+              >
+                {submitError}
+              </p>
+            ) : null}
+            <div className="grid grid-cols-2 gap-3 xs:flex xs:justify-end">
+              <Button href={telHref()}>Call Instead</Button>
               <Button
                 variant="ghost"
-                size="sm"
-                arrow={false}
                 disabled={submitting}
                 onClick={requestClose}
               >
@@ -195,27 +192,26 @@ function InquiryModal({ open, onClose, onSubmit }) {
               </Button>
               <Button
                 variant="primary"
-                size="sm"
-                arrow={false}
                 type="submit"
                 disabled={submitting}
+                className="order-first col-span-2 disabled:opacity-80 xs:order-none"
               >
                 {submitting ? "Sending…" : "Send Request"}
               </Button>
             </div>
-            {submitError ? (
-              <p role="alert" className="m-0 font-body text-small text-danger">
-                {submitError}
-              </p>
-            ) : null}
           </div>
         </form>
       )}
 
       {submitted && (
-        <div className="relative flex animate-rise flex-col items-start gap-4 motion-reduce:animate-none">
+        <div
+          ref={sentRef}
+          tabIndex={-1}
+          role="status"
+          className="relative flex animate-rise flex-col items-start gap-4 outline-none motion-reduce:animate-none"
+        >
           <Confirmation phone={PHONE_NUMBER} />
-          <Button variant="primary" arrow={false} onClick={resetAndClose}>
+          <Button variant="primary" onClick={resetAndClose}>
             Close
           </Button>
         </div>

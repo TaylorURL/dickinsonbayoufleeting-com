@@ -21,6 +21,3 @@ export const HOURS = [
     closes: "23:59",
   },
 ];
-
-// The strip has one line, so it gets a shorter version.
-export const HOURS_SHORT = "Mon-Fri 7a-5p CT · Shore crew 24/7";

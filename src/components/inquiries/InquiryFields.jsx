@@ -30,10 +30,8 @@ function InquiryFields({
     const inputId = `${idPrefix}-${field.key}`;
     const errorId = `${inputId}-error`;
     const hintId = `${inputId}-hint`;
-    const describedBy =
-      [field.hint ? hintId : null, invalid ? errorId : null]
-        .filter(Boolean)
-        .join(" ") || undefined;
+    const hinted = Boolean(field.hint) && !invalid;
+    const describedBy = invalid ? errorId : hinted ? hintId : undefined;
     const Tag = field.multiline ? "textarea" : "input";
     return (
       <div
@@ -43,11 +41,6 @@ function InquiryFields({
         <label className={FIELD.label} htmlFor={inputId}>
           {field.label}
         </label>
-        {field.hint ? (
-          <span className={FIELD.hint} id={hintId}>
-            {field.hint}
-          </span>
-        ) : null}
         <Tag
           id={inputId}
           name={field.key}
@@ -59,7 +52,6 @@ function InquiryFields({
           rows={field.multiline ? 5 : undefined}
           inputMode={field.inputMode}
           autoComplete={field.autoComplete}
-          placeholder={field.placeholder}
           value={values[field.key]}
           required
           aria-required="true"
@@ -71,10 +63,17 @@ function InquiryFields({
           aria-invalid={invalid ? true : undefined}
           aria-describedby={describedBy}
         />
-        {field.multiline && counter ? counter : null}
-        <span className={FIELD.error} id={errorId} role="alert">
-          {invalid ? errors[field.key] : ""}
-        </span>
+        <div className={FIELD.note}>
+          {hinted ? (
+            <span className={FIELD.hint} id={hintId}>
+              {field.hint}
+            </span>
+          ) : null}
+          <span className={FIELD.error} id={errorId} role="alert">
+            {invalid ? errors[field.key] : ""}
+          </span>
+          {field.multiline ? counter : null}
+        </div>
       </div>
     );
   });

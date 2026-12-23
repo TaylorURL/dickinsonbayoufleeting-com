@@ -11,12 +11,20 @@ import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
 import { useSEOMeta } from "../../hooks/seo/useSEOMeta";
 import { NOT_FOUND_META } from "../../constants/routes/RouteConstants";
 
+const PAGE_NOTES = {
+  "/services":
+    "Monthly rates for both yards, and the seven jobs the crew covers.",
+  "/contact#location":
+    "Dickinson on Galveston Bay, Freeport on the Gulf Intracoastal Waterway.",
+  "/about": "Who runs the yards, and how the operation got here.",
+  "/contact": "Ask for lease terms, book a yard walk, or check a slip.",
+};
+
 function NotFoundView() {
   useSEOMeta(NOT_FOUND_META);
   return (
     <main id={MAIN_ID} tabIndex={-1}>
       <PagePlate
-        eyebrow="404"
         title="That page is not at this dock."
         subtitle="The address does not match anything on the site. Everything we publish is one of the four below."
       >
@@ -28,35 +36,26 @@ function NotFoundView() {
         </Button>
       </PagePlate>
 
-      <Section surface="light" aria-label="Site Pages">
-        <Container className="flex flex-col gap-7 md:gap-9">
+      <Section aria-label="Site Pages">
+        <Container className="flex flex-col gap-6 md:gap-8">
           <SectionHead title="Every page on the site." />
-          {/* On phones the whole row is the tap target, so the arrow shows on desktop only. */}
-          <ul
-            aria-label="Pages"
-            className="m-0 list-none border-t border-border p-0"
-          >
-            {NAV_LINKS.map((link, idx) => (
-              <li key={link.to} className="flex gap-0 border-b border-border">
+          <ul className="m-0 list-none border-t border-border-strong p-0">
+            {NAV_LINKS.map((link) => (
+              <li key={link.to} className="border-b border-border-strong">
                 <Link
                   to={link.to}
-                  className="group grid w-full grid-cols-[theme(spacing.7)_minmax(0,1fr)] items-center gap-4 py-5 text-secondary no-underline transition-colors duration-quick ease-settle hover:text-primary hover:[--arrow-live:1] focus-visible:text-primary focus-visible:shadow-focus focus-visible:outline-none focus-visible:[--arrow-live:1] md:grid-cols-[theme(spacing.9)_minmax(0,1fr)_auto] md:gap-6 md:py-6"
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 rounded-sm py-4 no-underline md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)_auto] md:gap-x-grid-gutter md:py-5"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-code text-muted"
-                  >
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-condensed text-h4 uppercase text-primary [overflow-wrap:anywhere]">
+                  <span className="font-condensed text-h3 text-primary underline-offset-4 group-hover:underline">
                     {link.label}
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="hidden items-center text-faint md:inline-flex"
-                  >
-                    <ArrowRightIcon size={16} />
+                  <span className="col-start-1 text-base text-secondary md:col-start-2">
+                    {PAGE_NOTES[link.to]}
                   </span>
+                  <ArrowRightIcon
+                    size={20}
+                    className="col-start-2 row-span-2 row-start-1 text-primary transition-transform duration-quick ease-settle group-hover:translate-x-1 motion-reduce:transition-none md:col-start-3 md:row-span-1"
+                  />
                 </Link>
               </li>
             ))}
@@ -65,8 +64,10 @@ function NotFoundView() {
       </Section>
 
       <CTAStrip
+        picture={false}
         title="Tell us what you were after."
         body="If a link sent you here, say where it was and we will fix it. The direct line is faster than the form."
+        primary={{ label: "Get in Touch", to: "/contact" }}
       />
     </main>
   );

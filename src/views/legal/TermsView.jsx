@@ -14,7 +14,6 @@ function TermsView() {
   return (
     <main id={MAIN_ID} tabIndex={-1}>
       <PagePlate
-        eyebrow="Terms"
         title="Terms of use for this website."
         subtitle="What the pages here mean and what they do not. The lease itself is a separate document, signed for the job."
       />
@@ -25,6 +24,7 @@ function TermsView() {
         id="terms-body"
       />
       <CTAStrip
+        picture={false}
         title="Looking for the lease terms?"
         body="Those live in the written agreement for your facility. Call and we will send you the current one."
       />

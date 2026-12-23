@@ -1,9 +1,11 @@
-// Used by both the Services page and the Home teaser.
+// `hint` is the one-line form, for the menu and Home; `summary` and `detail` are
+// for the Services page.
 export const SERVICES = [
   {
     id: "fleeting",
-    code: "S/01",
+    group: "water",
     name: "Long-Term Barge Fleeting",
+    hint: "A slip held for your barges between loads.",
     summary:
       "Dedicated slip assignments for loaded or empty barges with a known crew on the dock, built around recurring tow schedules.",
     detail:
@@ -12,8 +14,9 @@ export const SERVICES = [
   },
   {
     id: "shifting",
-    code: "S/02",
+    group: "water",
     name: "Barge Shifting & Handling",
+    hint: "Moves between slips, docks and terminals.",
     summary:
       "On-water shifting between slips, loading docks and adjacent terminals using local towboat partners.",
     detail:
@@ -22,8 +25,9 @@ export const SERVICES = [
   },
   {
     id: "mooring",
-    code: "S/03",
+    group: "water",
     name: "Vessel Mooring & Lay Berth",
+    hint: "Fendered, lit mooring between jobs.",
     summary:
       "Safe overnight or extended mooring for towboats, push boats and project vessels along our coastal waterfront.",
     detail:
@@ -32,8 +36,9 @@ export const SERVICES = [
   },
   {
     id: "cleaning",
-    code: "S/04",
+    group: "dock",
     name: "Barge Cleaning Coordination",
+    hint: "We book the contractor and host the job.",
     summary:
       "We book the cleaning contractor and host the job at our slip, so the boxes come back ready for the next product.",
     detail:
@@ -42,8 +47,9 @@ export const SERVICES = [
   },
   {
     id: "repair",
-    code: "S/05",
+    group: "dock",
     name: "Repair & Survey Coordination",
+    hint: "Slip and laydown room for vendors.",
     summary:
       "Slip space and shore access for marine surveyors, drydock movements and repair vendors working your boats.",
     detail:
@@ -52,8 +58,9 @@ export const SERVICES = [
   },
   {
     id: "logistics",
-    code: "S/06",
+    group: "dock",
     name: "Marine Logistics Support",
+    hint: "Line handling, escort and crew changes.",
     summary:
       "Local hands at the dock: line handling, gangway, escort and small-boat support for visiting crews.",
     detail:
@@ -62,12 +69,21 @@ export const SERVICES = [
   },
   {
     id: "leasing",
-    code: "S/07",
+    group: "dock",
     name: "Waterfront Dock Leasing",
+    hint: "Five gated acres on a long-term lease.",
     summary:
       "Five-acre coastal yards available for long-term lease with dedicated bulkhead frontage and direct GIWW or bay access.",
     detail:
-      "Operators who need their own footprint can lease dock and yard space at Dickinson or Freeport long-term. Each yard has bulkhead frontage, gated entry and room to lay down spuds, deck barges and small project equipment. Power drops go in on request.",
+      "Operators who need their own footprint can lease dock and yard space at Dickinson or Freeport long-term. Each yard has bulkhead frontage, gated entry and room to lay down spuds, deck barges and small project equipment. Power drops go in on request. The crew is on site, so nobody has to hire line handlers.",
     meta: "Long-term lease",
   },
 ];
+
+export const JOB_GROUPS = [
+  { id: "water", heading: "On the Water" },
+  { id: "dock", heading: "On the Dock" },
+].map((group) => ({
+  ...group,
+  jobs: SERVICES.filter((service) => service.group === group.id),
+}));

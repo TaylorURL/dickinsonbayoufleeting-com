@@ -1,52 +1,53 @@
-import {
-  PHONE_NUMBER,
-  telHref,
-} from "../../../constants/contact/PhoneNumberConstants";
 import { Link } from "../../routes/Link";
 import { ArrowRightIcon } from "../../ui/ArrowRightIcon";
-import { PhoneIcon } from "../../ui/PhoneIcon";
 import {
   CHROME_ROW,
   PANEL_HEADING,
 } from "../../../constants/navigation/NavChromeConstants";
 
-// Always laid out and switched by opacity, transform and visibility, so opening
-// it doesn't relayout the page. Opaque, because text showing through is unreadable.
+// Always laid out and switched by opacity and visibility, so opening it doesn't
+// relayout the page.
 const MENU_PANEL = [
-  "invisible absolute inset-x-0 top-full hidden -translate-y-1 opacity-0",
+  "invisible absolute inset-x-0 top-full hidden opacity-0",
   "border-b border-border-strong bg-surface shadow-lg",
-  "transition-[opacity,transform,visibility] delay-[0ms,0ms,280ms] duration-quick ease-settle",
-  "data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100 data-[open=true]:delay-0",
+  "transition-[opacity,visibility] delay-[0ms,150ms] duration-quick ease-settle",
+  "data-[open=true]:visible data-[open=true]:opacity-100 data-[open=true]:delay-0",
   "motion-reduce:transition-none md:block",
 ].join(" ");
 
 // A closed panel stays in the document, so its links leave the tab order.
 function NavMenuPanel({ link, open }) {
   const stop = open ? undefined : -1;
+  // One long group splits them all, so the two halves match.
+  const split = link.groups.some((group) => group.items.length > 3);
   return (
     <div
       id={`nav-menu-${link.label.toLowerCase()}`}
       data-open={open}
-      data-surface="dark"
+      data-surface="light"
       className={MENU_PANEL}
     >
-      <div className={`${CHROME_ROW} flex-col items-stretch gap-7 py-7`}>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-x-9 gap-y-7">
+      <div className={`${CHROME_ROW} flex-col items-stretch gap-6 py-6`}>
+        <div className="grid grid-cols-2 gap-x-9">
           {link.groups.map((group) => (
-            <section key={group.heading} className="flex flex-col gap-4">
+            <section key={group.heading} className="flex flex-col gap-3">
               <p className={PANEL_HEADING}>{group.heading}</p>
-              <ul className="m-0 flex list-none flex-col gap-0 p-0">
+              <ul
+                className={`m-0 grid list-none gap-x-5 border-t border-border-strong p-0 pt-2 ${
+                  split ? "grid-cols-2" : ""
+                }`}
+              >
                 {group.items.map((item) => (
-                  <li key={item.to} className="flex gap-0">
+                  <li key={item.to}>
                     <Link
                       to={item.to}
                       tabIndex={stop}
-                      className="flex w-full flex-col gap-1 rounded-sm px-3 py-3 no-underline transition-colors duration-quick ease-settle hover:bg-bg focus-visible:shadow-focus focus-visible:outline-none"
+                      className="group flex flex-col rounded-sm py-2 no-underline"
                     >
-                      <span className="font-body text-micro text-primary">
+                      <span className="text-base font-semibold text-primary decoration-1 underline-offset-4 group-hover:underline">
                         {item.label}
                       </span>
-                      <span className="font-body text-small text-faint [overflow-wrap:anywhere]">
+                      <span className="text-small text-faint [overflow-wrap:anywhere]">
                         {item.hint}
                       </span>
                     </Link>
@@ -57,24 +58,14 @@ function NavMenuPanel({ link, open }) {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-          <Link
-            to={link.footTo}
-            tabIndex={stop}
-            className="inline-flex items-center gap-2 rounded-sm font-body text-micro text-primary no-underline transition-colors duration-quick ease-settle hover:[--arrow-live:1] focus-visible:shadow-focus focus-visible:outline-none"
-          >
-            {link.footLabel}
-            <ArrowRightIcon />
-          </Link>
-          <a
-            href={telHref()}
-            tabIndex={stop}
-            className="inline-flex items-center gap-2 rounded-sm font-mono text-data tabular-nums text-secondary no-underline transition-colors duration-quick ease-settle hover:text-primary focus-visible:shadow-focus focus-visible:outline-none"
-          >
-            <PhoneIcon size={14} className="flex-none" />
-            {PHONE_NUMBER}
-          </a>
-        </div>
+        <Link
+          to={link.footTo}
+          tabIndex={stop}
+          className="inline-flex min-h-control-md items-center gap-2 self-start rounded-sm text-small-strong text-primary no-underline"
+        >
+          {link.footLabel}
+          <ArrowRightIcon />
+        </Link>
       </div>
     </div>
   );
