@@ -11,9 +11,8 @@ const place = (position) => {
   return { left: `${x}%`, top: `${y}%` };
 };
 
-// The browser scrolls to a mark that takes focus outside the closer view, and
-// the drawing then moves to it, so that scroll is undone. overflow: clip would
-// send the same scroll to the page instead.
+// Undoes the browser's scroll to a focused mark, since the drawing moves to it.
+// overflow: clip would send that scroll to the page instead.
 const holdStill = ({ currentTarget }) => {
   currentTarget.scrollTop = 0;
   currentTarget.scrollLeft = 0;

@@ -16,15 +16,13 @@ import RouteBoundary, {
   clearChunkReloadFlag,
 } from "./components/shell/RouteBoundary";
 import HomeView from "./views/home/HomeView";
-import { RouterProvider, normalisePath } from "./context/routes/RouterContext";
+import { RouterProvider } from "./context/routes/RouterContext";
+import { findRoute, normalisePath } from "./utils/routes/RouteUtility";
 import { useRouter } from "./hooks/routes/useRouter";
-import { findRoute } from "./constants/routes/RouteConstants";
 import { MAIN_ID } from "./constants/landmarks/LandmarkConstants";
 import { INQUIRY_OPEN } from "./services/inquiries/InquiryOpenService";
-import {
-  PHONE_NUMBER,
-  telHref,
-} from "./constants/contact/PhoneNumberConstants";
+import { PHONE_NUMBER } from "./constants/contact/PhoneNumberConstants";
+import { telHref } from "./utils/contact/ContactLinkUtility";
 import { PhoneIcon } from "./components/ui/PhoneIcon";
 import { useSearchShortcut } from "./hooks/search/useSearchShortcut";
 
@@ -65,7 +63,7 @@ function RouteLanded({ path, onLanded }) {
   return null;
 }
 
-function PageOutlet({ onLanded }) {
+function PageOutlet({ onLanded, holdsNote }) {
   const { path } = useRouter();
   const View = viewFor(normalisePath(path));
   const { placeholder } = findRoute(normalisePath(path));
@@ -80,7 +78,7 @@ function PageOutlet({ onLanded }) {
     : undefined;
 
   return (
-    <RouteBoundary path={path}>
+    <RouteBoundary path={path} holdsNote={holdsNote}>
       <Suspense fallback={<RouteFallback {...placeholder} />}>
         {/* Keyed to the route so the entrance plays once per landing. */}
         <div key={path} className={entrance}>
@@ -97,6 +95,14 @@ function AppShell() {
   const [inquiryYard, setInquiryYard] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const { path } = useRouter();
+
+  // Whether the inquiry dialog holds text that has not been sent. A ref, so
+  // typing does not draw the page again.
+  const unsentNote = useRef(false);
+  const holdsNote = useCallback(() => unsentNote.current, []);
+  const onUnsentChange = useCallback((unsent) => {
+    unsentNote.current = unsent;
+  }, []);
 
   // Focus moves to main on each route change for keyboard and screen-reader
   // users. The opening path counts as already handled.
@@ -131,7 +137,7 @@ function AppShell() {
         Skip to Main Content
       </a>
       <NavBar onSearch={() => setSearchOpen(true)} />
-      <PageOutlet onLanded={onRouteLanded} />
+      <PageOutlet onLanded={onRouteLanded} holdsNote={holdsNote} />
       <Footer>
         <SplitRail />
       </Footer>
@@ -150,6 +156,7 @@ function AppShell() {
         open={inquiryOpen}
         yard={inquiryYard}
         onClose={() => setInquiryOpen(false)}
+        onUnsentChange={onUnsentChange}
       />
     </div>
   );

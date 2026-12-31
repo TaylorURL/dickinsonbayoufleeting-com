@@ -1,4 +1,4 @@
-import { INQUIRY_FIELDS } from "../../services/inquiries/InquiryFormService";
+import { INQUIRY_FIELDS } from "../../constants/inquiries/InquiryFormConstants";
 
 // Shown after a failed submit when two or more fields need work, with a link to each.
 function InquiryErrorSummary({ idPrefix, errors }) {

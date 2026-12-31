@@ -5,7 +5,7 @@ import {
   AERIAL_CREDIT,
   YARD_AERIALS,
 } from "../../../constants/facilities/AerialConstants";
-import { buildMapsHref } from "../../../constants/contact/PhoneNumberConstants";
+import { buildMapsHref } from "../../../utils/contact/ContactLinkUtility";
 import { FACILITIES } from "../../../constants/facilities/FacilityConstants";
 
 const NOTES = {

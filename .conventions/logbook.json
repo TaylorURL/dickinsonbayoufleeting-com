@@ -1,0 +1,25 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 103,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "public/llms.txt": "stays a hand copy, named in .agents/Project.md, because its sentences are written by hand",
+    "src/constants/routes/RouteConstants.js": "the lowest rate and the phone number come from the constants",
+    "src/utils/facilities/FacilityUtility.js": "the address and position lines are helpers, so they leave the constants file",
+    "src/components/inquiries/InquiryModal.jsx": "sending closes the discard question, so no way to discard is left during a send or after it",
+    "src/components/shell/RouteBoundary.jsx": "with a note typed in the dialog, the page shows its own error and Reload button, and never reloads by itself",
+    "public/index.html": "a reload to recover needs a mark that reads back; without one the failure is only reported",
+    "rounds": "run by hand against step 3's end conditions, with no Ralph loop and no workers",
+    "src/services/inquiries/InquiryFormService.js": "only the send talks to something else, so the fields and the rules leave it",
+    "src/constants/contact/PhoneNumberConstants.js": "only the number stays; functions that build links are helpers, so they go to utils",
+    "scripts/PrerenderRouteUtility.jsx": "it takes a path and returns markup, so Utility, and it starts with Prerender like the script that bundles it",
+    ".conventions/conventions.json": "the keep entry for api stays; Vercel serves api/version.js at the address its path spells"
+  },
+  "misses": []
+}

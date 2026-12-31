@@ -1,9 +1,12 @@
+import { rate } from "../../utils/rates/RateUtility";
+import { PHONE_NUMBER } from "../contact/PhoneNumberConstants";
+import { FACILITIES } from "../facilities/FacilityConstants";
 import { SITE_ORIGIN } from "../site/SiteConstants";
 
-// Each route's head lives here, not in its view, because the build stamps every
-// page's head before any view runs.
-// `placeholder` shapes the route's loading frame, and its fields are the props
-// of RouteFallback.
+const LOWEST_RATE = rate(Math.min(...FACILITIES.map((yard) => yard.price)));
+
+// Heads live here, not in the views, because the build stamps them before any view
+// runs. `placeholder` holds the props of RouteFallback, the route's loading frame.
 function route({ path, title, description, ...rest }) {
   return {
     path,
@@ -22,8 +25,7 @@ export const ROUTES = [
     label: "Home",
     id: "home",
     title: "Gulf Coast Dock Space for Lease | Dickinson Bayou Fleeting",
-    description:
-      "Five-acre gated waterfront yards, long-term lease: Dickinson on Galveston Bay, Freeport on the GIWW. Bulkhead frontage, shore crew on site, from $4,100 a month.",
+    description: `Five-acre gated waterfront yards, long-term lease: Dickinson on Galveston Bay, Freeport on the GIWW. Bulkhead frontage, shore crew on site, from ${LOWEST_RATE} a month.`,
   }),
   route({
     path: "/services",
@@ -49,8 +51,7 @@ export const ROUTES = [
     id: "contact",
     placeholder: { actions: 1, longLede: true },
     title: "Ask About a Dock Lease | Dickinson Bayou Fleeting",
-    description:
-      "One number covers both barge fleeting yards, Dickinson and Freeport. Call 713-859-0169 or send the form for lease terms, a yard walk, or whether a slip is open.",
+    description: `One number covers both barge fleeting yards, Dickinson and Freeport. Call ${PHONE_NUMBER} or send the form for lease terms, a yard walk, or whether a slip is open.`,
   }),
   route({
     path: "/privacy",
@@ -81,12 +82,3 @@ export const NOT_FOUND_META = {
   canonical: null,
   robots: "noindex,follow",
 };
-
-export function findRoute(pathname) {
-  if (!pathname) return ROUTES[0];
-  const clean =
-    pathname.length > 1 && pathname.endsWith("/")
-      ? pathname.slice(0, -1)
-      : pathname;
-  return ROUTES.find((r) => r.path === clean) || ROUTES[0];
-}

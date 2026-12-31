@@ -1,15 +1,10 @@
+import {
+  addressLine,
+  positionLine,
+} from "../../utils/facilities/FacilityUtility";
+
 // Both yards; pages and structured data read from here. Addresses are kept in
 // parts for search engines.
-function addressLine({ street, city, state, postalCode }) {
-  return `${street}, ${city}, ${state} ${postalCode}`;
-}
-
-// Built from the same lat/lng as the structured data so the two can't disagree.
-// Both yards are north and west, so N and W are fixed.
-function positionLine(lat, lng) {
-  return `${lat.toFixed(3)}° N · ${Math.abs(lng).toFixed(3)}° W`;
-}
-
 const YARDS = [
   {
     id: "dickinson",

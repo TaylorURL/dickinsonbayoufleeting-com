@@ -2,10 +2,8 @@ import { SERVICES } from "../../constants/services/ServiceConstants";
 import { FACILITIES } from "../../constants/facilities/FacilityConstants";
 import { FAQ_ITEMS } from "../../constants/faqs/FAQConstants";
 import { SERVICE_AREA_CITIES } from "../../constants/areas/ServiceAreaConstants";
-import {
-  PHONE_NUMBER,
-  telHref,
-} from "../../constants/contact/PhoneNumberConstants";
+import { PHONE_NUMBER } from "../../constants/contact/PhoneNumberConstants";
+import { telHref } from "../../utils/contact/ContactLinkUtility";
 import { rate } from "../rates/RateUtility";
 
 // Built from the same data as the pages, so the index never goes stale. `terms`

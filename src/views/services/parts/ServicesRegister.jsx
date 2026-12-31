@@ -11,9 +11,8 @@ import {
 } from "../../../constants/services/ServiceConstants";
 import { useRouter } from "../../../hooks/routes/useRouter";
 
-// The nav and the search link straight to a job by its id, so arriving on one
-// opens it. Opening it closes another row, which moves the page, so the scroll
-// is set again after.
+// Opens the job a nav or search link names. That closes another row, which moves
+// the page, so the scroll is set again after.
 function useOpenedByAnchor() {
   const { hash } = useRouter();
   useEffect(() => {

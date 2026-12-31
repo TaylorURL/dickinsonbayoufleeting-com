@@ -222,9 +222,8 @@
     cursor: not-allowed;
   }
 
-  /* Fallback hover, press and focus for any control without its own; component
- * rules win, which takes :where, since a[href]:hover outranks a class. Hover is for a mouse only: a tap leaves it on, and a filled button
- * would keep the color of its own ground. */
+  /* Fallback hover, press and focus. :where lets a class win over a[href]:hover;
+   * hover is for a mouse only, because a tap leaves it on. */
   @media (hover: hover) and (pointer: fine) {
     :where(
       a[href],
@@ -317,10 +316,8 @@
   }
 }
 
-/* Coast chart. The drawing is placed by the yards, not by its edges: both marks
- * keep their spot in the band at every width. Closing in on a yard scales the
- * drawing about that yard's mark and moves the mark by the shift; the names and
- * marks are scaled back by the same factor, so they keep their size. */
+/* Coast chart. Placed by the yards, not the drawing's edges, so both marks stay in
+ * the band at every width. Names and marks are scaled back to keep their size. */
 @property --chart-k {
   syntax: "<number>";
   inherits: true;

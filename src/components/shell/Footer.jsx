@@ -1,10 +1,7 @@
 import { NAV_LINKS } from "../../constants/navigation/NavLinkConstants";
 import { FACILITIES } from "../../constants/facilities/FacilityConstants";
-import {
-  buildMapsHref,
-  PHONE_NUMBER,
-  telHref,
-} from "../../constants/contact/PhoneNumberConstants";
+import { buildMapsHref, telHref } from "../../utils/contact/ContactLinkUtility";
+import { PHONE_NUMBER } from "../../constants/contact/PhoneNumberConstants";
 import { HOURS } from "../../constants/hours/HoursConstants";
 import { Link } from "../routes/Link";
 import { Container } from "../ui/Container";

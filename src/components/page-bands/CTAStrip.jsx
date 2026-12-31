@@ -1,7 +1,5 @@
-import {
-  PHONE_NUMBER,
-  telHref,
-} from "../../constants/contact/PhoneNumberConstants";
+import { PHONE_NUMBER } from "../../constants/contact/PhoneNumberConstants";
+import { telHref } from "../../utils/contact/ContactLinkUtility";
 import Button from "../ui/Button";
 import { Container } from "../ui/Container";
 import Film from "../ui/Film";

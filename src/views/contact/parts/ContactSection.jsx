@@ -1,8 +1,6 @@
 import { useEffect, useRef } from "react";
-import {
-  PHONE_NUMBER,
-  telHref,
-} from "../../../constants/contact/PhoneNumberConstants";
+import { PHONE_NUMBER } from "../../../constants/contact/PhoneNumberConstants";
+import { telHref } from "../../../utils/contact/ContactLinkUtility";
 import { AERIAL_CREDIT } from "../../../constants/facilities/AerialConstants";
 import { HOURS } from "../../../constants/hours/HoursConstants";
 import InquiryFields from "../../../components/inquiries/InquiryFields";
@@ -12,7 +10,7 @@ import Confirmation from "../../../components/ui/Confirmation";
 import { Container } from "../../../components/ui/Container";
 import { Section } from "../../../components/ui/Section";
 import { FIELD } from "../../../constants/themes/FieldStyleConstants";
-import { MESSAGE_CAP } from "../../../services/inquiries/InquiryFormService";
+import { MESSAGE_CAP } from "../../../constants/inquiries/InquiryFormConstants";
 import { useInquiryForm } from "../../../hooks/inquiries/useInquiryForm";
 
 const FORM_ID = "contactForm";
@@ -130,6 +128,7 @@ function ContactSection() {
                 shown={showError}
                 onChange={change}
                 onBlur={blur}
+                readOnly={submitting}
                 counter={
                   <span
                     className={`${FIELD.counter} text-right md:min-w-[84px]`}

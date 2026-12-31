@@ -17,7 +17,8 @@ function upsertMeta(attr, key, content) {
   tag.setAttribute("content", content);
 }
 
-// One index.html serves every route, so each view rewrites the head for its route.
+// Moving between routes keeps the document that was opened, so each view rewrites
+// its head.
 export function useSEOMeta(meta) {
   useEffect(() => {
     const { title, description, canonical, robots } = meta;

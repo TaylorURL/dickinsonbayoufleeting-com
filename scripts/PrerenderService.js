@@ -24,7 +24,7 @@ function fail(why) {
 // browser-only chunk loads, so esbuild bundles a Node copy first.
 async function bundle(outfile) {
   await esbuild.build({
-    entryPoints: [path.join(__dirname, "prerender-entry.jsx")],
+    entryPoints: [path.join(__dirname, "PrerenderRouteUtility.jsx")],
     outfile,
     bundle: true,
     platform: "node",

@@ -1,8 +1,6 @@
 import { Component } from "react";
-import {
-  PHONE_NUMBER,
-  telHref,
-} from "../../constants/contact/PhoneNumberConstants";
+import { PHONE_NUMBER } from "../../constants/contact/PhoneNumberConstants";
+import { telHref } from "../../utils/contact/ContactLinkUtility";
 import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
 import ChartGround from "../charts/ChartGround";
 import Button from "../ui/Button";
@@ -28,17 +26,23 @@ function readFlag() {
   }
 }
 
-function writeFlag(value) {
+// False when the flag did not stick, as in private browsing. A reload then would
+// leave no trace and repeat without end.
+function markReload() {
   try {
-    if (value) window.sessionStorage.setItem(RELOAD_FLAG, "1");
-    else window.sessionStorage.removeItem(RELOAD_FLAG);
+    window.sessionStorage.setItem(RELOAD_FLAG, "1");
+    return window.sessionStorage.getItem(RELOAD_FLAG) === "1";
   } catch (unavailable) {
-    // Private browsing refuses the write; readFlag then treats the reload as used.
+    return false;
   }
 }
 
 export function clearChunkReloadFlag() {
-  writeFlag(false);
+  try {
+    window.sessionStorage.removeItem(RELOAD_FLAG);
+  } catch (unavailable) {
+    // Without storage no flag was ever set.
+  }
 }
 
 class RouteBoundary extends Component {
@@ -52,10 +56,10 @@ class RouteBoundary extends Component {
   }
 
   componentDidCatch(error) {
-    if (isMissingChunk(error) && !readFlag()) {
-      writeFlag(true);
-      window.location.reload();
-    }
+    if (!isMissingChunk(error) || readFlag()) return;
+    // A reload would throw away the only copy of an unsent note.
+    if (this.props.holdsNote()) return;
+    if (markReload()) window.location.reload();
   }
 
   componentDidUpdate(prevProps) {
