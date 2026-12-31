@@ -10,10 +10,8 @@ export function panelId(facility) {
   return `yard-${facility.id}`;
 }
 
-// The two slices share one height between them, so opening one aerial closes
-// the other and the stack never changes size. On phones only the chosen yard
-// shows its aerial. Only the chart opens one: a panel that grew as it was pressed
-// would move its own button out from under the press.
+// Opening one aerial shuts the other, so the stack keeps its height. Only the chart
+// opens one: a panel that grew when pressed would move its button off the press.
 const SLICE = {
   idle: "hidden xl:block xl:h-slice",
   open: "block h-slice-open",

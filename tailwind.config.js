@@ -14,10 +14,9 @@ const CURVE = {
 
 const ms = (n) => `${n}ms`;
 
-// Each style sets size, leading, tracking and weight. -mobile pairs hand over
-// at 900 instead of clamps.
+// Size, leading, tracking and weight; hero to figure are Barlow Condensed, the rest
+// IBM Plex Sans. -mobile pairs hand over at 900px.
 const TYPE = {
-  // Barlow Condensed, sentence case.
   hero: ["3.75rem", "60px", "-0.01em", "600"],
   "hero-mobile": ["2.375rem", "39px", "-0.005em", "600"],
   h1: ["3.25rem", "54px", "-0.005em", "600"],
@@ -29,7 +28,6 @@ const TYPE = {
   h5: ["1.1875rem", "24px", "0.005em", "600"],
   figure: ["2.25rem", "38px", "0em", "600"],
 
-  // IBM Plex Sans.
   lead: ["1.125rem", "28px", "0em", "400"],
   "lead-mobile": ["1.0625rem", "26px", "0em", "400"],
   base: ["1rem", "25px", "0em", "400"],
@@ -74,8 +72,8 @@ module.exports = {
       border: colour("border"),
       "border-strong": colour("border-strong"),
       "field-border": colour("field-border"),
-      // The well a field sits in; separate from bg-deep, which sets how dark
-      // the hull is.
+      // The well a field sits in; separate from bg-deep, the ground of alternate
+      // bands.
       "field-surface": colour("field-surface"),
 
       primary: colour("text-primary"),

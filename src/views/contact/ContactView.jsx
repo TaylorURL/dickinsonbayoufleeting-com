@@ -3,10 +3,8 @@ import { PhoneIcon } from "../../components/ui/PhoneIcon";
 import ContactSection from "./parts/ContactSection";
 import BeforeYouCall from "./parts/BeforeYouCall";
 import Location from "./parts/Location";
-import {
-  PHONE_NUMBER,
-  telHref,
-} from "../../constants/contact/PhoneNumberConstants";
+import { PHONE_NUMBER } from "../../constants/contact/PhoneNumberConstants";
+import { telHref } from "../../utils/contact/ContactLinkUtility";
 import { MAIN_ID } from "../../constants/landmarks/LandmarkConstants";
 import { useSEOMeta } from "../../hooks/seo/useSEOMeta";
 import { ROUTE_META } from "../../constants/routes/RouteConstants";

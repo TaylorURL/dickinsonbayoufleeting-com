@@ -3,10 +3,8 @@ import CoastChart from "../../../components/charts/CoastChart";
 import Button from "../../../components/ui/Button";
 import { Container } from "../../../components/ui/Container";
 import { PhoneIcon } from "../../../components/ui/PhoneIcon";
-import {
-  PHONE_NUMBER,
-  telHref,
-} from "../../../constants/contact/PhoneNumberConstants";
+import { PHONE_NUMBER } from "../../../constants/contact/PhoneNumberConstants";
+import { telHref } from "../../../utils/contact/ContactLinkUtility";
 import { FACILITIES } from "../../../constants/facilities/FacilityConstants";
 import { openInquiry } from "../../../services/inquiries/InquiryOpenService";
 import YardPanel, { panelId } from "./YardPanel";

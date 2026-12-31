@@ -1,7 +1,7 @@
 import { Link } from "../routes/Link";
 import { ROUTES } from "../../constants/routes/RouteConstants";
 import { useRouter } from "../../hooks/routes/useRouter";
-import { normalisePath } from "../../context/routes/RouterContext";
+import { normalisePath } from "../../utils/routes/RouteUtility";
 import { useBreadcrumbSchema } from "../../hooks/seo/useBreadcrumbSchema";
 
 // A path with no route shows no trail: the 404 uses this header too.

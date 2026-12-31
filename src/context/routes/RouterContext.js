@@ -132,9 +132,3 @@ export function RouterProvider({ children, path: initialPath }) {
     <RouterContext.Provider value={value}>{children}</RouterContext.Provider>
   );
 }
-
-export function normalisePath(p) {
-  if (!p) return "/";
-  if (p.length > 1 && p.endsWith("/")) return p.slice(0, -1);
-  return p;
-}

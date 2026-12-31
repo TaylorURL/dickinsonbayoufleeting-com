@@ -1,8 +1,7 @@
 import { COAST_CHART } from "../../constants/charts/ChartConstants";
 
-// The still chart behind a page header, placed from the same edge as the words
-// so the shore keeps clear of them. Phones have no room for it. The band it
-// sits in needs `relative isolate overflow-hidden`.
+// Placed from the same edge as the words, so the shore keeps clear of them. The
+// band it sits in needs `relative isolate overflow-hidden`.
 function ChartGround() {
   return (
     <img

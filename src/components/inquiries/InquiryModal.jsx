@@ -1,8 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import {
-  PHONE_NUMBER,
-  telHref,
-} from "../../constants/contact/PhoneNumberConstants";
+import { PHONE_NUMBER } from "../../constants/contact/PhoneNumberConstants";
+import { telHref } from "../../utils/contact/ContactLinkUtility";
 import InquiryFields from "./InquiryFields";
 import InquiryErrorSummary from "./InquiryErrorSummary";
 import Button from "../ui/Button";
@@ -10,7 +8,7 @@ import { CloseIcon } from "../ui/CloseIcon";
 import Confirmation from "../ui/Confirmation";
 import { Dialog } from "../ui/Dialog";
 import { FIELD } from "../../constants/themes/FieldStyleConstants";
-import { MESSAGE_CAP } from "../../services/inquiries/InquiryFormService";
+import { MESSAGE_CAP } from "../../constants/inquiries/InquiryFormConstants";
 import { useInquiryForm } from "../../hooks/inquiries/useInquiryForm";
 
 // The panel animates in; focusing before it lands scrolls to a moving field.
@@ -20,7 +18,7 @@ const FORM_ID = "inqForm";
 const PANEL =
   "relative flex max-h-[calc(100dvh-theme(spacing.10))] w-[min(640px,100%)] animate-rise flex-col gap-6 overflow-y-auto overscroll-contain rounded-sm border border-border bg-surface p-5 xs:p-7 motion-reduce:animate-none";
 
-function InquiryModal({ open, yard, onClose }) {
+function InquiryModal({ open, yard, onClose, onUnsentChange }) {
   const title = yard ? `${yard} Lease Inquiry` : "Lease Inquiry";
   const firstFieldRef = useRef(null);
   const discardRef = useRef(null);
@@ -54,6 +52,11 @@ function InquiryModal({ open, yard, onClose }) {
     if (open) reset(yard ? `About the ${yard} yard: ` : "");
   }, [open, yard, reset]);
 
+  const unsent = open && hasContent && !submitted;
+  useLayoutEffect(() => {
+    onUnsentChange(unsent);
+  }, [unsent, onUnsentChange]);
+
   useEffect(() => {
     if (confirmingDiscard) discardRef.current?.focus();
   }, [confirmingDiscard]);
@@ -77,8 +80,15 @@ function InquiryModal({ open, yard, onClose }) {
     onClose();
   }
 
+  // Sending answers the discard question: the note can no longer be called back.
+  function send(event) {
+    setConfirmingDiscard(false);
+    submit(event);
+  }
+
   // While the discard question is up, Escape means "keep editing".
   function onEscape() {
+    if (submitting) return;
     if (confirmingDiscard) {
       setConfirmingDiscard(false);
       return;
@@ -128,7 +138,7 @@ function InquiryModal({ open, yard, onClose }) {
       ) : null}
 
       {!submitted && (
-        <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+        <form onSubmit={send} noValidate className="flex flex-col gap-6">
           <header className="flex items-start justify-between gap-5">
             <div className="flex min-w-0 flex-col gap-3">
               <h2 className="m-0 text-h3 text-primary">{title}</h2>
@@ -163,6 +173,7 @@ function InquiryModal({ open, yard, onClose }) {
               shown={showError}
               onChange={change}
               onBlur={blur}
+              readOnly={submitting}
               firstFieldRef={firstFieldRef}
               counter={
                 <span aria-live="polite" className={FIELD.counter}>

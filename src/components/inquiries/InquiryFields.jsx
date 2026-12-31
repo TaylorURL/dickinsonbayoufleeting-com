@@ -1,4 +1,4 @@
-import { INQUIRY_FIELDS } from "../../services/inquiries/InquiryFormService";
+import { INQUIRY_FIELDS } from "../../constants/inquiries/InquiryFormConstants";
 import { FIELD } from "../../constants/themes/FieldStyleConstants";
 
 // The message box grows with its text. Browsers with field-sizing do it in CSS;
@@ -14,7 +14,8 @@ function growToFit(el) {
   el.style.height = `${el.scrollHeight}px`;
 }
 
-// Renders into the parent form's grid, so both forms share the labels and error wiring.
+// Renders into the parent form's grid. `readOnly` holds the fields during a send,
+// because the form closes on success and text added by then would be lost.
 function InquiryFields({
   idPrefix,
   values,
@@ -24,6 +25,7 @@ function InquiryFields({
   onBlur,
   counter,
   firstFieldRef,
+  readOnly,
 }) {
   return INQUIRY_FIELDS.map((field) => {
     const invalid = shown(field.key);
@@ -53,6 +55,7 @@ function InquiryFields({
           inputMode={field.inputMode}
           autoComplete={field.autoComplete}
           value={values[field.key]}
+          readOnly={readOnly}
           required
           aria-required="true"
           onChange={(event) => {

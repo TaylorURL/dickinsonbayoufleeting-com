@@ -1,11 +1,11 @@
-import { useCallback, useLayoutEffect, useMemo, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { MESSAGE_CAP } from "../../constants/inquiries/InquiryFormConstants";
 import {
-  MESSAGE_CAP,
   formatPhone,
   inquiryErrorMessage,
-  submitInquiry,
   validateInquiry,
-} from "../../services/inquiries/InquiryFormService";
+} from "../../utils/inquiries/InquiryFormUtility";
+import { submitInquiry } from "../../services/inquiries/InquiryFormService";
 
 // Form state shared by the inquiry dialog and the contact page.
 
@@ -34,6 +34,8 @@ export function useInquiryForm({ formId }) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  // Counts resets, so a send that ends after one leaves the new note alone.
+  const resets = useRef(0);
 
   // The note a yard's button opens with says nothing about the job, so on its
   // own it is still an empty message.
@@ -86,11 +88,14 @@ export function useInquiryForm({ formId }) {
         return;
       }
       setSubmitting(true);
+      const startedAt = resets.current;
       try {
         await submitInquiry(values);
+        if (startedAt !== resets.current) return;
         setSubmitting(false);
         setSubmitted(true);
       } catch (error) {
+        if (startedAt !== resets.current) return;
         setSubmitting(false);
         setSubmitError(inquiryErrorMessage(error));
       }
@@ -99,6 +104,7 @@ export function useInquiryForm({ formId }) {
   );
 
   const reset = useCallback((note = "") => {
+    resets.current += 1;
     setValues({ ...EMPTY, message: note });
     setStartNote(note);
     setTouched({});

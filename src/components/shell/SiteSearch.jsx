@@ -11,10 +11,8 @@ import {
   searchSite,
 } from "../../utils/search/SearchIndexUtility";
 import { useRouter } from "../../hooks/routes/useRouter";
-import {
-  PHONE_NUMBER,
-  telHref,
-} from "../../constants/contact/PhoneNumberConstants";
+import { PHONE_NUMBER } from "../../constants/contact/PhoneNumberConstants";
+import { telHref } from "../../utils/contact/ContactLinkUtility";
 import { ArrowRightIcon } from "../ui/ArrowRightIcon";
 import Button from "../ui/Button";
 import { CloseIcon } from "../ui/CloseIcon";

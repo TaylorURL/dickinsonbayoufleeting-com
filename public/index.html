@@ -27,7 +27,7 @@
     <meta content="en-US" name="language" />
     <meta content="US-TX" name="geo.region" />
     <meta content="Dickinson, Texas" name="geo.placename" />
-    <!-- Filled by scripts/build-jsonld.js from the records the pages use. The
+    <!-- Filled by scripts/JSONLDService.js from the records the pages use. The
          dev server shows the placeholder. -->
     <meta content="stamped at build time" name="geo.position" />
     <meta content="stamped at build time" name="ICBM" />
@@ -314,8 +314,16 @@
             ) === 0
           );
         }
+        // A reload would throw away text typed into a form and not sent.
+        function holdsNote() {
+          var fields = document.querySelectorAll("form input, form textarea");
+          for (var i = 0; i < fields.length; i += 1) {
+            if (fields[i].value.trim()) return true;
+          }
+          return false;
+        }
         // A built file failed three times: reload once per page if the server
-        // answers; a quick repeat reports.
+        // answers; a quick repeat reports, and so does a mark that did not stick.
         var RECOVERED = "reporter-recovered";
         var LOOP_WINDOW = 30000;
         var reloading = false;
@@ -338,21 +346,24 @@
             if (reloading) return;
             var now = Date.now();
             var here = location.pathname;
-            var looping = false;
+            var marked = false;
             try {
               var written = String(sessionStorage.getItem(RECOVERED) || "");
               var mark = written.indexOf(" ");
               var page = mark > -1 ? written.slice(mark + 1) : "";
               var at = parseInt(written.slice(0, mark > -1 ? mark : 0), 10);
-              looping =
+              var looping =
                 page === here &&
                 !isNaN(at) &&
                 now - at >= 0 &&
                 now - at < LOOP_WINDOW;
-              if (!looping)
-                sessionStorage.setItem(RECOVERED, String(now) + " " + here);
+              var fresh = String(now) + " " + here;
+              if (!looping && !holdsNote()) {
+                sessionStorage.setItem(RECOVERED, fresh);
+                marked = sessionStorage.getItem(RECOVERED) === fresh;
+              }
             } catch (ignored) {}
-            if (looping) return unreachable();
+            if (!marked) return unreachable();
             reloading = true;
             // The worker dies with the page and the beacon does not, so this
             // report travels the way one on the way out travels.
@@ -485,8 +496,8 @@
             if (!loud) event.preventDefault();
           }
         });
-        // Library messages here are meant for the site's maintainer, not the
-        // reader, so they go to the Pi instead of the console.
+        // Library messages mean nothing to a visitor, so they are reported
+        // instead of printed.
         ["error", "warn", "trace"].forEach(function (level) {
           var original = console[level];
           console[level] = function () {
@@ -550,7 +561,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <!-- Schema.org graph, written by scripts/build-jsonld.js from the facility
+    <!-- Schema.org graph, written by scripts/JSONLDService.js from the facility
          records. Empty in dev. -->
     <script type="application/ld+json">
       {}

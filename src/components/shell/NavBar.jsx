@@ -2,12 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { NAV_LINKS } from "../../constants/navigation/NavLinkConstants";
 import { openInquiry } from "../../services/inquiries/InquiryOpenService";
 import { useRouter } from "../../hooks/routes/useRouter";
-import { normalisePath } from "../../context/routes/RouterContext";
+import { normalisePath } from "../../utils/routes/RouteUtility";
 import { Link } from "../routes/Link";
-import {
-  PHONE_NUMBER,
-  telHref,
-} from "../../constants/contact/PhoneNumberConstants";
+import { PHONE_NUMBER } from "../../constants/contact/PhoneNumberConstants";
+import { telHref } from "../../utils/contact/ContactLinkUtility";
 import Button from "../ui/Button";
 import { ChevronDownIcon } from "../ui/ChevronDownIcon";
 import { CloseIcon } from "../ui/CloseIcon";
@@ -35,7 +33,6 @@ const NAV_LOGO_SIZES = "(max-width: 899px) 98px, 130px";
 
 function NavBar({ onSearch }) {
   const [open, setOpen] = useState(false);
-  // One open panel at a time.
   const [openMenu, setOpenMenu] = useState(null);
   // The panel the pointer opened and no click has claimed, so the click that
   // follows a hover doesn't shut it.

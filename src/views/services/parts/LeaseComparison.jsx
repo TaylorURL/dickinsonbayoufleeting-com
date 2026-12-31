@@ -14,9 +14,8 @@ const SHARED_TERMS = FACILITIES[0].included.filter((term) =>
   FACILITIES.every((facility) => facility.included.includes(term)),
 );
 
-// Below 720px each row's name takes its own line above the two values, so both
-// yards stay side by side on a phone. The roles keep it a table to a screen
-// reader once its display changes.
+// Below 720px each row's name sits above its values, so both yards fit side by
+// side. The roles keep it a table to a screen reader once its display changes.
 const ROW =
   "grid grid-cols-2 gap-x-5 border-b border-border py-3 sm:table-row sm:p-0";
 const ROW_HEAD =

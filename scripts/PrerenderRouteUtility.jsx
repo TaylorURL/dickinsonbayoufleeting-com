@@ -1,4 +1,4 @@
-// Bundled for Node by scripts/prerender.js and called once per route. The App is
+// Bundled for Node by scripts/PrerenderService.js and called once per route. The App is
 // handed the path because a render with no address bar can't know it otherwise.
 import { prerenderToNodeStream } from "react-dom/static";
 import App from "../src/App";

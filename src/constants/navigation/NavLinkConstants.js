@@ -1,8 +1,7 @@
 import { FACILITIES } from "../facilities/FacilityConstants";
 import { JOB_GROUPS } from "../services/ServiceConstants";
 
-// An entry with `groups` opens a panel. Don't make a group of one item. Hints
-// are one line, sized for the panel.
+// An entry with `groups` opens a panel. Hints are one line, sized for the panel.
 export const NAV_LINKS = [
   {
     label: "Services",

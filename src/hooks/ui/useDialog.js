@@ -9,6 +9,24 @@ const FOCUSABLE = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(",");
 
+// Dialogs can overlap and close in any order, so the first lock saves the page's
+// overflow and only the last release restores it.
+let scrollLocks = 0;
+let pageOverflow = "";
+
+function lockPageScroll() {
+  if (scrollLocks === 0) {
+    pageOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+  }
+  scrollLocks += 1;
+}
+
+function releasePageScroll() {
+  scrollLocks -= 1;
+  if (scrollLocks === 0) document.body.style.overflow = pageOverflow;
+}
+
 /**
  * Handles Escape, the Tab trap, the scroll lock and giving focus back on close.
  *
@@ -27,10 +45,9 @@ export function useDialog({ open, onEscape, lockScroll = false }) {
     // Read the panel now: by cleanup time it may already be gone.
     const panel = panelRef.current;
     returnTo.current = document.activeElement;
-    const { overflow } = document.body.style;
-    if (lockScroll) document.body.style.overflow = "hidden";
+    if (lockScroll) lockPageScroll();
     return () => {
-      if (lockScroll) document.body.style.overflow = overflow;
+      if (lockScroll) releasePageScroll();
       const back = returnTo.current;
       if (!back || typeof back.focus !== "function") return;
       // Give focus back only if it was left on the body or in the panel;

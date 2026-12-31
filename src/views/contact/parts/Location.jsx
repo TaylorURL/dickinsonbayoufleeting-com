@@ -4,7 +4,7 @@ import { AERIAL_CREDIT } from "../../../constants/facilities/AerialConstants";
 import {
   buildEmbedSrc,
   buildMapsHref,
-} from "../../../constants/contact/PhoneNumberConstants";
+} from "../../../utils/contact/ContactLinkUtility";
 import { openInquiry } from "../../../services/inquiries/InquiryOpenService";
 import Button from "../../../components/ui/Button";
 import { MapPinIcon } from "../../../components/ui/MapPinIcon";
@@ -65,9 +65,8 @@ function useSeen(ref) {
   return seen;
 }
 
-// An iframe reports "load" for the browser's own error page too, so the map
-// service is asked first and the frame is only mounted once it answers. Google
-// answers a HEAD request here with a 404, so this is a GET.
+// An iframe reports "load" for the browser's error page too, so the frame mounts
+// only once the map service answers. A GET, because Google answers HEAD with a 404.
 function useReachable(src, enabled) {
   const [reachable, setReachable] = useState(false);
   useEffect(() => {
@@ -86,9 +85,8 @@ function useReachable(src, enabled) {
   return reachable;
 }
 
-// The aerial is the resting state and stays for good if the map never comes.
-// The map fades in 2.5 seconds after its frame loads: on a slow line its tiles
-// are still blank until then.
+// The aerial stays if the map never comes. The map fades in 2.5 seconds after its
+// frame loads, because on a slow line its tiles are blank until then.
 function YardMap({ facility }) {
   const box = useRef(null);
   const src = buildEmbedSrc(facility.address);

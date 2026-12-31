@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Fills the geo meta and the Schema.org graph from the facility records, so the
-// coordinates are written once. Must run before prerender.js.
+// coordinates are written once. Must run before PrerenderService.js.
 const fs = require("fs");
 const path = require("path");
 const esbuild = require("esbuild");
@@ -31,7 +31,8 @@ async function content() {
     stdin: {
       contents: [
         'export { FACILITIES } from "../src/constants/facilities/FacilityConstants";',
-        'export { PHONE_NUMBER, buildMapsHref } from "../src/constants/contact/PhoneNumberConstants";',
+        'export { PHONE_NUMBER } from "../src/constants/contact/PhoneNumberConstants";',
+        'export { buildMapsHref } from "../src/utils/contact/ContactLinkUtility";',
         'export { HOURS } from "../src/constants/hours/HoursConstants";',
       ].join("\n"),
       resolveDir: __dirname,
@@ -116,7 +117,7 @@ const YARD_COPY = {
 // office hours go on the contact point.
 function hoursFor(hours, id) {
   const row = hours.find((h) => h.id === id);
-  if (!row) fail(`hours.js holds no "${id}" row`);
+  if (!row) fail(`HoursConstants.js holds no "${id}" row`);
   return {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: row.days,

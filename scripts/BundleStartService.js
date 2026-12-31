@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Starts the bundle one frame after first paint, so it doesn't slow the first
-// screen. Must run before prerender.js, which copies this document per route.
+// screen. Must run before PrerenderService.js, which copies this document per route.
 const fs = require("fs");
 const path = require("path");
 
