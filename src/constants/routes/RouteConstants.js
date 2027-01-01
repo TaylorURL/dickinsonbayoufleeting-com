@@ -24,15 +24,15 @@ export const ROUTES = [
     path: "/",
     label: "Home",
     id: "home",
-    title: "Gulf Coast Dock Space for Lease | Dickinson Bayou Fleeting",
-    description: `Five-acre gated waterfront yards, long-term lease: Dickinson on Galveston Bay, Freeport on the GIWW. Bulkhead frontage, shore crew on site, from ${LOWEST_RATE} a month.`,
+    title: "Barge Fleeting & Dock Leases | Dickinson Bayou Fleeting",
+    description: `Barge fleeting and dock leases at two gated five-acre waterfront yards: Dickinson on Galveston Bay and Freeport on the GIWW, from ${LOWEST_RATE} a month.`,
   }),
   route({
     path: "/services",
     label: "Services",
     id: "services",
     placeholder: { table: true },
-    title: "Dock Lease Rates & Marine Services | Dickinson Bayou Fleeting",
+    title: "Dock Lease Rates, Marine Services | Dickinson Bayou Fleeting",
     description:
       "Monthly lease rates for the Dickinson and Freeport yards, what each lease carries, and the seven jobs the shore crew covers on both docks.",
   }),
@@ -51,7 +51,7 @@ export const ROUTES = [
     id: "contact",
     placeholder: { actions: 1, longLede: true },
     title: "Ask About a Dock Lease | Dickinson Bayou Fleeting",
-    description: `One number covers both barge fleeting yards, Dickinson and Freeport. Call ${PHONE_NUMBER} or send the form for lease terms, a yard walk, or whether a slip is open.`,
+    description: `One number covers both barge fleeting yards, Dickinson and Freeport. Call ${PHONE_NUMBER} or send the form for lease terms, a yard walk or an open slip.`,
   }),
   route({
     path: "/privacy",

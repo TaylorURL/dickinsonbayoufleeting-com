@@ -4,6 +4,10 @@ import { prerenderToNodeStream } from "react-dom/static";
 import App from "../src/App";
 
 export { ROUTES, NOT_FOUND_META } from "../src/constants/routes/RouteConstants";
+export {
+  BREADCRUMB_SCRIPT_ID,
+  breadcrumbSchema,
+} from "../src/utils/seo/BreadcrumbSchemaUtility";
 
 // Never stream a boundary apart: in a static file the swap only delays first paint.
 const NEVER_STREAM_SEPARATELY = Number.MAX_SAFE_INTEGER;
