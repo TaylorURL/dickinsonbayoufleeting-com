@@ -6,7 +6,7 @@ import { HOURS } from "../../constants/hours/HoursConstants";
 import { Link } from "../routes/Link";
 import { Container } from "../ui/Container";
 import Logo from "../ui/Logo";
-import { currentYear } from "../../utils/time/LocalTimeUtility";
+import { useCurrentYear, YEAR_ID } from "../../hooks/time/useCurrentYear";
 
 const FOOTER_LEGAL = [
   { label: "Privacy", to: "/privacy" },
@@ -19,6 +19,8 @@ const FOOT_LINK =
   "inline-flex min-h-control-md items-center rounded-sm border-0 bg-transparent p-0 text-base text-secondary no-underline underline-offset-4 hover:underline";
 
 function Footer({ children }) {
+  const year = useCurrentYear();
+
   // Reduced motion is handled by the root's scroll-behavior.
   const toTop = () => window.scrollTo({ top: 0, left: 0 });
 
@@ -101,7 +103,7 @@ function Footer({ children }) {
       <Container>
         <div className="flex flex-col items-start justify-between gap-x-6 border-t border-border py-4 xs:flex-row xs:items-center">
           <p className="m-0 text-small text-faint">
-            © {currentYear()} Dickinson Bayou Fleeting
+            © <span id={YEAR_ID}>{year}</span> Dickinson Bayou Fleeting
           </p>
           <ul
             aria-label="Legal"
