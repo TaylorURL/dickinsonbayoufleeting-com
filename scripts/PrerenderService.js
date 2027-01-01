@@ -121,6 +121,14 @@ function pageFor(shell, markup, { path: route, meta }) {
   );
 }
 
+// Home is the trail's first step, so it has no trail of its own.
+function stampTrail(html, route, { BREADCRUMB_SCRIPT_ID, breadcrumbSchema }) {
+  if (route.path === "/") return html;
+  const trail = JSON.stringify(breadcrumbSchema(route));
+  const tag = `<script id="${BREADCRUMB_SCRIPT_ID}" type="application/ld+json">${trail}</script>`;
+  return html.replace("</head>", () => `${tag}</head>`);
+}
+
 async function main() {
   if (!fs.existsSync(INDEX)) fail("no build/index.html to render into");
   const shell = fs.readFileSync(INDEX, "utf8");
@@ -131,11 +139,13 @@ async function main() {
 
   let rendered = 0;
   try {
-    const { renderRoute, ROUTES, NOT_FOUND_META } = require(outfile);
+    const site = require(outfile);
+    const { renderRoute, ROUTES, NOT_FOUND_META } = site;
     // Safe to prerender only while no route's first screen depends on a
     // request, a session or the page before it.
     for (const route of ROUTES) {
-      const html = pageFor(shell, await renderRoute(route.path), route);
+      const page = pageFor(shell, await renderRoute(route.path), route);
+      const html = stampTrail(page, route, site);
       const file = documentFor(route.path);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, html);

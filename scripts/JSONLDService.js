@@ -74,7 +74,7 @@ const COAST = [
   city("Freeport, Texas"),
 ];
 
-const LOGO = `${SITE}/images/DBF-Logo-White.png`;
+const LOGO = `${SITE}/images/DBF-Logo-Black.png`;
 const SERVICE_TYPE =
   "Coastal barge fleeting, marine services and waterfront dock leasing";
 
